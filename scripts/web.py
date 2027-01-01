@@ -3,6 +3,10 @@
 
 python3 scripts/web.py          build
 python3 scripts/web.py --serve  build, then preview on http://127.0.0.1:8765
+python3 scripts/web.py --release  build for the public site; stops if operator.json is missing
+
+operator.json is never committed. It holds the legal notice:
+{"name": "", "address": ["", ""], "email": "", "host": {"name": "", "privacy": "https://"}}
 """
 import functools, hashlib, html, http.server, json, re, shutil, sys
 from build import CATS, KIND, LANGS, LEVEL, NAME, ROOT, SCOPE, STATUS, TAGLINE, USE, gains, load, status
@@ -10,6 +14,8 @@ from build import CATS, KIND, LANGS, LEVEL, NAME, ROOT, SCOPE, STATUS, TAGLINE, 
 SITE = "https://embodiedaimap.dev"
 REPO = "https://github.com/weijt606/embodied-ai-map"
 OUT = ROOT / "_site"
+LEGAL_DATE = "2027-01-01"  # change together with the text of terms() or privacy()
+OPERATOR = json.loads((ROOT / "operator.json").read_text("utf-8")) if (ROOT / "operator.json").exists() else None
 e = functools.partial(html.escape, quote=True)
 JOINTS = {"model": (15.1, 55.19, 8.71), "dataset": (30.41, 37.33, 7.91), "simulator": (45.09, 53.2, 7.05), "framework": (58.67, 37.04, 6.4), "hardware": (71.52, 50.63, 5.76)}  # left, top and width in percent of the stage, rest pose
 ZH_LICENCE = {"Not stated": "未说明", "Varies by model": "各模型不同", "BSD-3-Clause (package metadata only)": "BSD-3-Clause（仅包元数据）", "Per package": "各软件包分别声明", "See model LICENSE": "见模型附带的 LICENSE"}
@@ -28,13 +34,17 @@ def asset(name):
 
 def page(t, path, title, desc, body, kind="page", crumbs=()):
     """Shared frame. path is the English path, such as /projects/lerobot/."""
-    url = SITE + t.pre + path; other = ("" if t.pre else "/zh") + path
+    url = SITE + t.pre + path
     data = [{"@context": "https://schema.org", "@type": "WebSite", "name": NAME[t.i], "alternateName": NAME[1 - t.i], "url": SITE + t.pre + "/", "description": TAGLINE[t.i], "inLanguage": t("zh-Hans", "en"), "sameAs": [REPO]}] if kind == "home" else []
     if crumbs:
         data.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n, "name": a, "item": SITE + b} for n, (a, b) in enumerate([(NAME[t.i], t.pre + "/"), *crumbs], 1)]})
     ld = "".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("<", "\\u003c") + "</script>" for d in data)
     nav = [(t.pre + "/#projects", t("项目", "Projects")), (t.pre + "/#robots", t("机器人", "Robots")), (t.pre + "/stars/", t("星标榜", "Star gains")), (t.pre + "/about/", t("说明", "About"))]
-    here = ' aria-current="page"'
+    here = ' aria-current="page"'; now = ' aria-current="true"'
+    switch = f'<div class="lang" role="group" aria-label="{t("语言", "Language")}">' + "".join(f'<a href="{pre}{path}" lang="{h}" hreflang="{h}"{now if pre == t.pre else ""}>{n}</a>' for pre, h, n in (("", "en", "EN"), ("/zh", "zh-Hans", "中文"))) + "</div>"
+    links = lambda title, rows: f'<nav aria-label="{title}"><h2>{title}</h2>' + "".join(f'<a href="{h}">{n}</a>' for h, n in rows) + "</nav>"
+    legal = [(t.pre + "/terms/", t("使用条款", "Terms")), (t.pre + "/privacy/", t("隐私说明", "Privacy"))] + ([(t.pre + "/imprint/", t("法律声明（Impressum）", "Legal notice (Impressum)"))] if OPERATOR else [])
+    foot = links(t("浏览", "Browse"), nav) + links(t("参与", "Contribute"), [(REPO + "/issues/new?template=suggest-project.yml", t("推荐项目", "Suggest a project")), (REPO + "/issues/new?template=correction.yml", t("纠错", "Send a correction")), (REPO, "GitHub")]) + links(t("条款", "Legal"), legal)
     return f"""<!DOCTYPE html>
 <html lang="{t('zh-Hans', 'en')}">
 <head>
@@ -63,14 +73,15 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 <header class="bar"><div class="wrap">
 <a class="brand" href="{t.pre}/">{ICON}<span>{NAME[t.i]}</span></a>
 <nav aria-label="{t('主导航', 'Main')}">{''.join(f'<a href="{h}"{here if h == t.pre + path else ""}>{n}</a>' for h, n in nav)}</nav>
-<a class="lang" href="{other}" lang="{t('en', 'zh-Hans')}" hreflang="{t('en', 'zh-Hans')}">{t('English', '中文')}</a>
+{switch}
 </div></header>
 <main id="main">
 {body}
 </main>
 <footer><div class="wrap">
-<p>{t('许可证摘要是我们的理解，不是法律意见。兼容情况来自官方文档，我们没有实测。', 'Licence summaries are our reading, not legal advice. Compatibility comes from official documentation; we have not tested it.')}</p>
-<p><a href="{t.pre}/about/">{t('说明与免责声明', 'About and disclaimer')}</a><a href="{REPO}">GitHub</a><a href="{REPO}/issues/new/choose">{t('纠错或推荐项目', 'Correct or suggest')}</a></p>
+<div><a class="brand" href="{t.pre}/">{ICON}<span>{NAME[t.i]}</span></a>
+<p>{t('许可证摘要是我们的理解，不是法律意见。兼容情况来自官方文档，我们没有实测。名称和商标归其所有者。', 'Licence summaries are our reading, not legal advice. Compatibility comes from official documentation; we have not tested it. Names and trademarks belong to their owners.')}</p></div>
+{foot}
 </div></footer>
 </body>
 </html>
@@ -180,9 +191,6 @@ def robot(t, c, ids):
 
 
 def about(t, ps, ms):
-    md = (ROOT / t("zh/DISCLAIMER.md", "DISCLAIMER.md")).read_text("utf-8")
-    bold = lambda x: re.sub(r"[*][*](.+?)[*][*]", r"<b>\1</b>", e(x))
-    items = "".join(f"<li>{bold(x)}</li>" for x in re.findall(r"^- (.+)$", md, re.M))
     who = ""
     for m in sorted(ms.values(), key=lambda m: m["name"]["en"].lower()):
         own = [p for p in ps if m["id"] in p["maintainers"]]
@@ -191,12 +199,55 @@ def about(t, ps, ms):
     body = f"""<article class="wrap detail"><img class="logo" src="/logo.svg" alt="" width="112" height="112"><h1>{t('说明', 'About')}</h1><p class="lead">{TAGLINE[t.i]}</p>
 <h2>{t('怎么收录', 'What is listed')}</h2><p>{t('代码、权重、数据或硬件设计至少有一项公开的项目。公开不等于开源：有些项目禁止商用，有些没写许可证。个人和公司用同一标准。', 'Projects that publish at least one of these: code, weights, data or hardware designs. Public does not always mean open source: some forbid commercial use and some state no licence. Individuals and companies follow the same standard.')}</p>
 <p>{t('全部数据和依据都在', 'All data and sources are on')} <a href="{REPO}">GitHub</a>{t('，采用 MIT 许可。', ' under the MIT licence.')}</p>
-<h2 id="maintainers">{t('维护方', 'Maintainers')}</h2><p>{t('按英文名排序，不是排名，也不代表认可。', 'In alphabetical order. Not a ranking or an endorsement.')}</p><ul class="who">{who}</ul>
-<h2 id="disclaimer">{t('免责声明', 'Disclaimer')}</h2><ul class="terms">{items}</ul></article>"""
-    return page(t, "/about/", f"{t('说明与免责声明', 'About and disclaimer')} | {NAME[t.i]}", t("收录标准、维护方目录和免责声明。", "What is listed, who maintains it, and the disclaimer."), body)
+<h2 id="maintainers">{t('维护方', 'Maintainers')}</h2><p>{t('按英文名排序，不是排名，也不代表认可。', 'In alphabetical order. Not a ranking or an endorsement.')}</p><ul class="who">{who}</ul></article>"""
+    return page(t, "/about/", f"{t('说明', 'About')} | {NAME[t.i]}", t("收录标准和维护方目录。", "What is listed and who maintains it."), body)
+
+
+def law(t, path, title, lead, rows):
+    body = "".join(f"<section><h2>{h}</h2><div>{''.join(f'<p>{x}</p>' for x in ps)}</div></section>" for h, *ps in rows)
+    return page(t, path, f"{title} | {NAME[t.i]}", lead, f'<article class="wrap detail"><h1>{title}</h1><p class="lead">{lead}</p><p class="fine">{t("更新日期：", "Updated ")}{LEGAL_DATE}</p><div class="law">{body}</div></article>')
+
+
+def reach(t):
+    mail = f'<a href="mailto:{e(OPERATOR["email"])}">{e(OPERATOR["email"])}</a>' if OPERATOR else ""
+    issue = f'<a href="{REPO}/issues/new/choose">GitHub issue</a>'
+    return t(f"请提交 {issue}（公开可见，不要写个人信息）", f"Open a {issue} (public, so leave out personal data)") + (t(f"，或写信到 {mail}", f" or write to {mail}") if mail else "") + t("。", ".")
+
+
+def terms(t):
+    md = (ROOT / t("zh/DISCLAIMER.md", "DISCLAIMER.md")).read_text("utf-8")  # the disclaimer has one source
+    rows = [(e(h.rstrip("。.")), e(x)) for h, x in re.findall(r"^- [*][*](.+?)[*][*] *(.+)$", md, re.M)]
+    return law(t, "/terms/", t("使用条款与免责声明", "Terms and disclaimer"), t("使用本站内容前请了解这些。", "What to know before you rely on this site."), rows + [
+        (t("使用本站内容", "Using this content"), t(f'本项目自己编写的文字、数据和代码采用 <a href="{REPO}/blob/main/LICENSE">MIT 许可</a>，可以商用，但要保留版权和许可声明。', f'Text, data and code written for this project are under the <a href="{REPO}/blob/main/LICENSE">MIT licence</a>. Commercial use is allowed if you keep the copyright and licence notice.'),
+         t('第三方的名称、商标和引用内容不在此许可范围内。网站使用的 <a href="/licenses/three.txt">three.js</a>（MIT）和 <a href="/fonts/OFL.txt">Archivo 字体</a>（SIL OFL 1.1）适用各自的许可。', 'Third-party names, trademarks and quotations are not covered. The site uses <a href="/licenses/three.txt">three.js</a> (MIT) and the <a href="/fonts/OFL.txt">Archivo font</a> (SIL OFL 1.1) under their own licences.'),
+         t("插图是通用造型，不代表任何真实产品。自动抓取请控制频率，不要影响网站运行。", "Illustrations are generic designs and do not show real products. If you crawl the site, keep the rate low enough not to disrupt it.")),
+        (t("责任范围", "Liability"), t("本站免费提供一般信息。因故意或重大过失造成的损害、对生命、身体或健康的伤害，以及法律规定不得排除的责任，我们依法承担。", "This site offers general information free of charge. We are liable under the law for intent and gross negligence, for harm to life, body or health, and wherever liability cannot be excluded by law."),
+         t("一般过失时，只有违反了使用本站所必需的基本义务，我们才承担责任，并以可预见的典型损失为限。除此之外，对依赖本站内容或第三方项目造成的损失，我们不承担责任。", "In cases of slight negligence we are liable only for breach of a duty that is essential to using the site, and only up to the foreseeable, typical loss. Beyond that we are not liable for losses from relying on this content or on third-party projects.")),
+        (t("联系", "Contact"), reach(t))])
+
+
+def privacy(t):
+    host = (OPERATOR or {}).get("host"); who = f'<a href="{e(host["privacy"])}">{e(host["name"])}</a>' if host else t("网站托管商", "our hosting provider")
+    rows = [
+        (t("我们不做什么", "What we do not do"), t("不需要注册，我们不设置 Cookie，不做访问统计，不投广告，也不在你的浏览器里存储数据。字体、图片和程序都由本站提供，打开页面不会请求其他网站。", "No accounts, no cookies set by us, no analytics and no advertising, and we store nothing in your browser. Fonts, images and scripts come from this site, so opening a page contacts no other website.")),
+        (t("访问日志", "Access logs"), t(f"为了传送页面和防范攻击，{who}会处理 IP 地址、浏览器类型、访问时间和所访问的网址。", f"To deliver pages and stop attacks, {who} processes your IP address, browser type, time of visit and the address you open."),
+         t("法律依据是 GDPR 第 6 条第 1 款 (f) 项：安全、稳定地运行网站。", "The legal basis is GDPR Article 6(1)(f): running the site safely and reliably.")),
+        (t("搜索和筛选", "Search and filters"), t("筛选在你的浏览器里完成。条件会写进网址，方便分享；刷新页面、切换语言或打开分享的链接时，网址会随请求发给托管商。请不要在搜索框里填写个人信息。", "Filtering happens in your browser. Your choices are added to the page address so you can share it; when you reload, switch language or open such a link, that address reaches the host. Please do not type personal data into the search box.")),
+        (t("外部链接", "Links to other sites"), t("打开 GitHub、Hugging Face 等链接后，适用对方的隐私政策。在 GitHub 提交的内容是公开的。", "Once you open a link to GitHub, Hugging Face or another site, its own policy applies. Anything you submit on GitHub is public.")),
+        (t("你的权利", "Your rights"), t("根据 GDPR，你可以要求查阅、更正、删除或限制处理你的个人数据，也可以向数据保护机构投诉。", "Under the GDPR you can ask for access, correction, deletion or restriction of your personal data, and you can complain to a data protection authority."),
+         t("<b>你有权基于自身情况，随时反对依据第 6 条第 1 款 (f) 项进行的处理。</b>", "<b>You can object at any time, on grounds relating to your situation, to processing based on Article 6(1)(f).</b>"))]
+    if OPERATOR: rows.append((t("负责人", "Controller"), t(f'负责人见<a href="/zh/imprint/">法律声明</a>。', f'The controller is named in the <a href="/imprint/">legal notice</a>.'), t("行使权利请写信到 ", "To use your rights, write to ") + f'<a href="mailto:{e(OPERATOR["email"])}">{e(OPERATOR["email"])}</a>' + t("。", ".")))
+    return law(t, "/privacy/", t("隐私说明", "Privacy"), t("本站不跟踪你，也不收集账号信息。", "This site does not track you and needs no account."), rows)
+
+
+def imprint(t):
+    o = OPERATOR
+    return law(t, "/imprint/", t("法律声明（Impressum）", "Legal notice (Impressum)"), t("网站运营者和联系方式。", "Who runs this site and how to reach them."), [
+        (t("运营者", "Operator"), "<br>".join(e(x) for x in [o["name"], *o["address"]])), (t("联系", "Contact"), f'<a href="mailto:{e(o["email"])}">{e(o["email"])}</a>'), (t("内容负责人", "Responsible for content"), e(o["name"]))])
 
 
 def main():
+    if "--release" in sys.argv and not OPERATOR: sys.exit("operator.json is missing: the public site needs a legal notice")
     ps, cs = load(); history = json.loads((ROOT / "data/stars.json").read_text("utf-8"))
     ms = {m["id"]: m for m in json.loads((ROOT / "data/maintainers.json").read_text("utf-8"))}; ids = {p["id"] for p in ps}
     for p in ps: p["who"] = [n for m in p["maintainers"] for n in ms[m]["name"].values()]
@@ -207,7 +258,8 @@ def main():
     def put(t, path, text):
         f = OUT / (t.pre + path).lstrip("/") / "index.html"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(text, "utf-8"); paths.append(path)
     for t in (Lang("en"), Lang("zh")):
-        put(t, "/", home(t, ps, cs, history)); put(t, "/about/", about(t, ps, ms))
+        put(t, "/", home(t, ps, cs, history)); put(t, "/about/", about(t, ps, ms)); put(t, "/terms/", terms(t)); put(t, "/privacy/", privacy(t))
+        if OPERATOR: put(t, "/imprint/", imprint(t))
         put(t, "/stars/", page(t, "/stars/", f"{t('新增星标榜', 'Star gains')} | {NAME[t.i]}", t("具身智能项目每周净新增的 GitHub 星数。", "Net GitHub stars gained each week by embodied AI projects."),
             f'<article class="wrap detail"><h1>{t("新增星标榜", "Star gains")}</h1><div>{board_html(t, ps, history)}</div><p class="fine">{t("每周自动更新。星标反映关注度，不代表质量、安全或适用性。有的仓库还包含与机器人无关的内容，星数按整个仓库计。", "Updated automatically every week. Stars show attention, not quality, safety or fit. Some repositories also hold work unrelated to robots; stars cover the whole repository.")}</p></article>'))
         for p in ps: put(t, f"/projects/{p['id']}/", project(t, p, cs, ms))
@@ -216,7 +268,7 @@ def main():
     alt = lambda p: "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{x}{p}"/>' for h, x in (("en", ""), ("zh-Hans", "/zh")))
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(f"<url><loc>{SITE}{x}{p}</loc>{alt(p)}</url>\n" for p in dict.fromkeys(paths) for x in ("", "/zh")) + "</urlset>\n", "utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", "utf-8")
-    print(f"built {len(paths)} pages")
+    print(f"built {len(paths)} pages" + ("" if OPERATOR else ", without a legal notice (operator.json)"))
 
 
 if __name__ == "__main__":

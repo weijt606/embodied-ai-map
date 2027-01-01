@@ -1,3 +1,6 @@
+// Switching language keeps the current filters and position.
+document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => { a.search = location.search; a.hash = location.hash; }));
+
 (() => {
   const form = document.querySelector('.filters');
   if (!form) return;
