@@ -28,6 +28,8 @@
       history.replaceState(null, '', location.pathname + (p.size ? '?' + p : '') + location.hash);
     }
   };
+  // An empty value does not select the "All" radio button, so check it directly.
+  const clear = () => { for (const k of keys) form.elements[k].value = ''; form.elements.cat[0].checked = true; apply(true); };
   for (const g of groups) g.querySelector('.all').addEventListener('click', () => { g.dataset.open = 1; apply(false); g.querySelectorAll('.row h4 a')[5].focus(); });
   const start = new URLSearchParams(location.search);
   for (const k of keys) if (start.has(k)) form.elements[k].value = start.get(k);
@@ -38,7 +40,9 @@
   // A joint or category link must always land on a visible group.
   addEventListener('click', ev => {
     const a = ev.target.closest('a[href^="#"]'), g = a && document.getElementById(a.hash.slice(1));
-    if (g && g.hidden) { for (const k of keys) form.elements[k].value = ''; apply(true); }
+    if (g && g.hidden) { clear(); }
   });
   apply(false);
+  const aim = location.hash && document.getElementById(location.hash.slice(1));
+  if (aim && aim.hidden) { clear(); aim.scrollIntoView(); }
 })();

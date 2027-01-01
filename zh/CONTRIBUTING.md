@@ -7,7 +7,7 @@
 页面由脚本生成，请修改 `data/` 里的文件，不要直接改 Markdown 页面。
 
 1. 修改或新增 `data/projects/`、`data/compat/` 里的文件。如果是新的维护方，还要在 `data/maintainers.json` 里加一条。
-2. 运行 `python3 scripts/build.py`。
+2. 运行 `python3 scripts/build.py`。想预览网站，运行 `python3 scripts/web.py --serve`。
 3. 把数据和生成的页面一起提交 PR。
 
 提交记录是公开的，其中包括你的邮箱。可以在 GitHub 邮箱设置里打开 “Keep my email addresses private”，并使用它提供的 noreply 地址。

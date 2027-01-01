@@ -15,7 +15,21 @@ SITE = "https://embodiedaimap.dev"
 REPO = "https://github.com/weijt606/embodied-ai-map"
 OUT = ROOT / "_site"
 LEGAL_DATE = "2027-01-01"  # change together with the text of terms() or privacy()
-OPERATOR = json.loads(os.environ.get("OPERATOR_JSON") or ((ROOT / "operator.json").read_text("utf-8") if (ROOT / "operator.json").exists() else "null"))
+
+
+def operator():
+    """Who runs the site, for the legal notice. Errors never print the values."""
+    f = ROOT / "operator.json"; raw = os.environ.get("OPERATOR_JSON") or (f.read_text("utf-8") if f.exists() else "")
+    if not raw: return None
+    try: o = json.loads(raw)
+    except ValueError: sys.exit("Legal notice: not valid JSON")
+    text = lambda x: isinstance(x, str) and bool(x.strip())
+    if not (isinstance(o, dict) and text(o.get("name")) and text(o.get("email")) and "@" in o["email"] and isinstance(o.get("address"), list) and o["address"] and all(map(text, o["address"]))):
+        sys.exit("Legal notice: needs name, email and address (a list of lines), none of them empty")
+    return o
+
+
+OPERATOR = operator()
 e = functools.partial(html.escape, quote=True)
 JOINTS = {"model": (15.1, 55.19, 8.71), "dataset": (30.41, 37.33, 7.91), "simulator": (45.09, 53.2, 7.05), "framework": (58.67, 37.04, 6.4), "hardware": (71.52, 50.63, 5.76)}  # left, top and width in percent of the stage, rest pose
 ZH_LICENCE = {"Not stated": "未说明", "Varies by model": "各模型不同", "BSD-3-Clause (package metadata only)": "BSD-3-Clause（仅包元数据）", "Per package": "各软件包分别声明", "See model LICENSE": "见模型附带的 LICENSE"}
@@ -85,7 +99,7 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 <button type="button" class="ib burger" popovertarget="menu" aria-label="{t('菜单', 'Menu')}">{BURGER}</button>
 <nav id="menu" popover aria-label="{t('菜单', 'Menu')}">{items}<div>{switch}<a href="{REPO}">GitHub</a></div></nav>
 </header>
-<dialog class="palette" aria-label="{t('搜索', 'Search')}"><label>{FIND}<input type="text" autocomplete="off" spellcheck="false" autofocus aria-label="{t('搜索', 'Search')}" placeholder="{t('搜索项目、厂商或机器人', 'Search projects, makers or robots')}"></label><ul></ul><p hidden>{t('没有找到，换个词试试。', 'Nothing found. Try another word.')}</p></dialog>
+<dialog class="palette" aria-label="{t('搜索', 'Search')}"><label>{FIND}<input type="text" role="combobox" aria-expanded="true" aria-controls="hits" aria-autocomplete="list" autocomplete="off" spellcheck="false" autofocus aria-label="{t('搜索', 'Search')}" placeholder="{t('搜索项目、厂商或机器人', 'Search projects, makers or robots')}"></label><ul id="hits" role="listbox" aria-label="{t('结果', 'Results')}"></ul><p role="status" hidden>{t('没有找到，换个词试试。', 'Nothing found. Try another word.')}</p></dialog>
 <main id="main">
 {body}
 </main>
@@ -120,7 +134,7 @@ def row(t, p):
     if all(v == "yes" for v in have.values()): tags += " all-yes"
     s = status(p)
     cells = "".join(f'<li class="g {have[k]}">{v[t.i]}<span class="sr">{t("：", ": ")}{USE[have[k]][t.i]}</span></li>' for k, v in SCOPE.items() if k in have)
-    old = f' <span class="st {s}">{STATUS[s][t.i]}</span>' if s in ("stale", "discontinued") else ""
+    old = f' <span class="st {s}">{STATUS[s][t.i]}</span>' if s != "active" else ""
     return f"""<li class="row" data-cat="{p['category']}" data-use="{tags}" data-status="{s}" data-text="{e((p['name'] + ' ' + p['repo'] + ' ' + ' '.join(p['summary'].values()) + ' ' + ' '.join(p['who'])).lower())}">
 <div class="what"><h4><a href="{t.pre}/projects/{p['id']}/">{e(p['name'])}</a></h4><p>{e(p['summary'][t.lang])}{old}</p></div>
 <ul class="marks">{cells}</ul><p class="meta">{p['snapshot']['stars']:,} <span class="u">{t('星', 'stars')}</span></p>
@@ -232,7 +246,7 @@ def terms(t):
     md = (ROOT / t("zh/DISCLAIMER.md", "DISCLAIMER.md")).read_text("utf-8")  # the disclaimer has one source
     rows = [(e(h.rstrip("。.")), e(x)) for h, x in re.findall(r"^- [*][*](.+?)[*][*] *(.+)$", md, re.M)]
     return law(t, "/terms/", t("使用条款与免责声明", "Terms and disclaimer"), t("使用本站内容前请了解这些。", "What to know before you rely on this site."), rows + [
-        (t("使用本站内容", "Using this content"), t(f'本项目自己编写的文字、数据和代码采用 <a href="{REPO}/blob/main/LICENSE">MIT 许可</a>，可以商用，但要保留版权和许可声明。', f'Text, data and code written for this project are under the <a href="{REPO}/blob/main/LICENSE">MIT licence</a>. Commercial use is allowed if you keep the copyright and licence notice.'),
+        (t("使用本站内容", "Using this content"), t(f'本项目自己编写的文字、数据、代码和配图采用 <a href="{REPO}/blob/main/LICENSE">MIT 许可</a>，可以商用，但要保留版权和许可声明。', f'Text, data, code and images made for this project are under the <a href="{REPO}/blob/main/LICENSE">MIT licence</a>. Commercial use is allowed if you keep the copyright and licence notice.'),
          t('第三方的名称、商标和引用内容不在此许可范围内。网站使用的 <a href="/licenses/three.txt">three.js</a>（MIT）和 <a href="/fonts/OFL.txt">Hanken Grotesk 字体</a>（SIL OFL 1.1）适用各自的许可。', 'Third-party names, trademarks and quotations are not covered. The site uses <a href="/licenses/three.txt">three.js</a> (MIT) and the <a href="/fonts/OFL.txt">Hanken Grotesk font</a> (SIL OFL 1.1) under their own licences.'),
          t("插图是通用造型，不代表任何真实产品。自动抓取请控制频率，不要影响网站运行。", "Illustrations are generic designs and do not show real products. If you crawl the site, keep the rate low enough not to disrupt it.")),
         (t("责任范围", "Liability"), t("本站免费提供一般信息。因故意或重大过失造成的损害、对生命、身体或健康的伤害，以及法律规定不得排除的责任，我们依法承担。", "This site offers general information free of charge. We are liable under the law for intent and gross negligence, for harm to life, body or health, and wherever liability cannot be excluded by law."),
@@ -248,7 +262,7 @@ def privacy(t):
          t("连接失败时，浏览器可能向 Cloudflare 发送网络错误报告。Cloudflare 说明，它只用 IP 地址判断大致位置和网络，不会保存。", "If a connection fails, your browser may send Cloudflare a network error report. Cloudflare says it uses the IP address only to find the rough location and network, and does not store it."),
          t("法律依据是 GDPR 第 6 条第 1 款 (f) 项：安全、稳定地运行网站。", "The legal basis is GDPR Article 6(1)(f): running the site safely and reliably.")),
         (t("数据传输到欧盟以外", "Transfers outside the EU"), t("Cloudflare 是美国公司，数据可能在欧盟以外处理。它声明依据欧盟-美国数据隐私框架的认证传输数据，认证失效时改用标准合同条款。详见 ", "Cloudflare is a US company, so data may be processed outside the EU. It states that it relies on its EU-US Data Privacy Framework certification and, if that lapses, on standard contractual clauses. See the ") + cf(t("Cloudflare 隐私政策", "Cloudflare privacy policy")) + t("。", ".")),
-        (t("搜索和筛选", "Search and filters"), t("筛选在你的浏览器里完成。条件会写进网址，方便分享；刷新页面、切换语言或打开分享的链接时，网址会随请求发给 Cloudflare。请不要在搜索框里填写个人信息。", "Filtering happens in your browser. Your choices are added to the page address so you can share it; when you reload, switch language or open such a link, that address reaches Cloudflare. Please do not type personal data into the search box.")),
+        (t("搜索和筛选", "Search and filters"), t("筛选在你的浏览器里完成。条件会写进网址，方便分享；再次加载这个网址时，例如刷新、返回、切换语言或打开分享的链接，它会随请求发给 Cloudflare。请不要在搜索框里填写个人信息。", "Filtering happens in your browser. Your choices are added to the page address so you can share it; whenever that address is loaded again, for example when you reload, go back, switch language or open such a link, it reaches Cloudflare. Please do not type personal data into the search box.")),
         (t("外部链接", "Links to other sites"), t("打开 GitHub、Hugging Face 等链接后，适用对方的隐私政策。在 GitHub 提交的内容是公开的。", "Once you open a link to GitHub, Hugging Face or another site, its own policy applies. Anything you submit on GitHub is public.")),
         (t("你的权利", "Your rights"), t("根据 GDPR，你可以要求查阅、更正、删除或限制处理你的个人数据，也可以向数据保护机构投诉。", "Under the GDPR you can ask for access, correction, deletion or restriction of your personal data, and you can complain to a data protection authority."),
          t("<b>你有权基于自身情况，随时反对依据第 6 条第 1 款 (f) 项进行的处理。</b>", "<b>You can object at any time, on grounds relating to your situation, to processing based on Article 6(1)(f).</b>"))]

@@ -7,7 +7,7 @@
 Pages are generated. Edit the files in `data/`, not the Markdown pages.
 
 1. Edit or add a file in `data/projects/` or `data/compat/`. For a new maintainer, also add an entry to `data/maintainers.json`.
-2. Run `python3 scripts/build.py`.
+2. Run `python3 scripts/build.py`. To preview the website, run `python3 scripts/web.py --serve`.
 3. Open a pull request with the data and the generated pages.
 
 Your commits will be public, including the email address in them. GitHub can hide it: turn on "Keep my email addresses private" in your email settings and use the noreply address it gives you.

@@ -1,7 +1,8 @@
 {
-  // Static site on Cloudflare Workers. Build command: python3 scripts/web.py --release
+  // Static site on Cloudflare Workers. The build stops if the legal notice is missing.
   "name": "embodied-ai-map",
   "compatibility_date": "2026-12-01",
+  "build": { "command": "python3 scripts/web.py --release" },
   "assets": { "directory": "./_site", "not_found_handling": "404-page" },
   "routes": [{ "pattern": "embodiedaimap.dev", "custom_domain": true }],
   // Serve the site only on its own domain.
