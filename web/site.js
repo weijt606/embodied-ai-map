@@ -9,12 +9,12 @@
   let index, at = 0;
   const draw = () => {
     const words = input.value.toLowerCase().split(/\s+/).filter(Boolean), score = r => words.every(w => r.name.toLowerCase().includes(w)) ? 0 : 1;
-    const hits = index.filter(r => words.every(w => r.text.includes(w))).sort((a, b) => score(a) - score(b)).slice(0, 12);
+    const found = index.filter(r => words.every(w => r.text.includes(w))).sort((a, b) => score(a) - score(b)), hits = found.slice(0, 12);
     list.replaceChildren(...hits.map((r, i) => {
       const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('span');
       a.href = r.url; b.textContent = r.name; s.textContent = r.kind; a.append(b, s); li.append(a); li.role = 'presentation'; a.role = 'option'; a.id = 'hit' + i; a.tabIndex = -1; li.onpointermove = () => mark(i); return li;
     }));
-    none.hidden = hits.length > 0; said.textContent = said.dataset.text.replace('{n}', hits.length); mark(0);
+    none.hidden = hits.length > 0; said.textContent = said.dataset.text.replace('{n}', found.length); mark(0);
   };
   const mark = i => { at = i; [...list.children].forEach((li, k) => { li.firstChild.classList.toggle('on', k === i); li.firstChild.ariaSelected = k === i; }); if (list.children[i]) input.setAttribute('aria-activedescendant', 'hit' + i); else input.removeAttribute('aria-activedescendant'); list.children[i]?.scrollIntoView({ block: 'nearest' }); };
   const show = async () => {
