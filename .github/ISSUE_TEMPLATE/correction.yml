@@ -1,6 +1,7 @@
 name: Correction / 纠错
 description: Report a wrong licence, compatibility level, link or description. / 报告许可证、兼容等级、链接或描述的错误。
 title: "Correction: "
+labels: [bug]
 body:
   - type: markdown
     attributes:
@@ -35,3 +36,12 @@ body:
         - "Yes / 是"
     validations:
       required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit / 提交前确认
+      options:
+        - label: I searched existing issues and found no duplicate. / 我搜过已有 issue，没有重复。
+          required: true
+        - label: This contains no personal data, credentials or confidential material. / 内容不含个人信息、密钥或保密材料。
+          required: true

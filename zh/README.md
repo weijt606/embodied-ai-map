@@ -4,6 +4,8 @@
 [![EN](https://img.shields.io/badge/EN-English-2563eb?style=for-the-badge&labelColor=1d4ed8)](../README.md)
 [![LICENSE](https://img.shields.io/badge/LICENSE-MIT-16a34a?style=for-the-badge&labelColor=166534)](../LICENSE)
 
+<img src="../assets/banner-zh.svg" alt="具身智能地图：一只机械臂，每个关节是一类项目及其数量" width="100%">
+
 盘点具身智能的软件和硬件项目，从开源做起：每个项目是什么、还在不在维护、代码、权重、数据和硬件分别能不能商用、能和哪些机器人一起用。
 
 现有 37 个项目。
@@ -96,4 +98,4 @@
 - 各项目的名称和商标归其所有者，本项目与它们没有隶属或合作关系。
 - 完整说明见[免责声明](DISCLAIMER.md)。
 
-发现错误或想推荐项目，见[贡献说明](CONTRIBUTING.md)。本仓库采用 [MIT 许可](../LICENSE)，被收录的项目各有自己的许可证。
+发现错误或想推荐项目，见[贡献说明](CONTRIBUTING.md)。本仓库的代码、数据、文字和配图采用 [MIT 许可](../LICENSE)；被收录的项目各有自己的许可证，它们的名称和商标不在此许可范围内。
