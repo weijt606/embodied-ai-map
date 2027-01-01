@@ -6,12 +6,18 @@
 
 A map of embodied AI software and hardware, starting with open source: what each project is, whether it is maintained, whether its code, weights, data and hardware allow commercial use, and which robots it works with.
 
-34 projects so far.
+37 projects so far.
 
 ## Start from a robot
 
 - [SO-101 / SO-100](robots/so-101.md) (open-source arm)
 - [Unitree G1](robots/unitree-g1.md) (commercial humanoid, not open hardware)
+
+## Star gain ranking
+
+Recording started on 2027-01-01. The first ranking follows about a week later.
+
+Stars show attention, not quality, safety or fit.
 
 ## Models
 
@@ -27,6 +33,8 @@ A map of embodied AI software and hardware, starting with open source: what each
 | [Galaxea G0.5](https://github.com/OpenGalaxea/GalaxeaVLA) | Galaxea's VLA model, with an SO-100/101 checkpoint and deployment scripts. | Code: No<br>Weights: No | Active | 838 |
 | [X-VLA](https://github.com/2toinf/X-VLA) | Adapts to different robots with a small set of learned prompts; integrated in LeRobot. | Code: Yes<br>Weights: Yes | Active | 769 |
 | [UnifoLM-VLA-0](https://github.com/unitreerobotics/unifolm-vla) | Unitree's VLA model for humanoid manipulation, released with 12 G1 datasets. | Code: Unclear<br>Weights: No<br>Data: With conditions | Slow | 663 |
+| [Pen spinning in beating-neural-nets](https://github.com/Trinkle23897/beating-neural-nets) | A pen-spinning program for the Dex5s hand that uses no neural network, written with a coding agent and tested only in simulation. The repository also holds experiments unrelated to robots, and its stars cover all of them. | Code: Unclear | Active | 480 |
+| [Unitree Dex5s Pen Spin](https://github.com/unitreerobotics/unitree_dex5s_pen_spin) | A reinforcement learning policy that spins a pen with the Unitree Dex5s hand, with a checkpoint, simulation and on-robot deployment code. | Code: Yes<br>Weights: Yes | Active | 120 |
 
 ## Datasets
 
@@ -56,8 +64,9 @@ A map of embodied AI software and hardware, starting with open source: what each
 | [Dora](https://github.com/dora-rs/dora) | Dataflow middleware for robots, written in Rust. | Code: Yes | Active | 4,161 |
 | [StarVLA](https://github.com/starVLA/starVLA) | A modular codebase for developing VLA models. | Code: Yes | Active | 4,065 |
 | [GR00T Whole-Body Control](https://github.com/NVlabs/GR00T-WholeBodyControl) | A humanoid whole-body control platform, including the SONIC controller for G1. | Code: Yes<br>Weights: With conditions | Active | 4,052 |
-| [XR Teleoperate](https://github.com/unitreerobotics/xr_teleoperate) | Teleoperation of Unitree humanoids with XR devices. | Code: Yes | Active | 1,769 |
+| [XR Teleoperate](https://github.com/unitreerobotics/xr_teleoperate) | Teleoperation of Unitree humanoids with XR devices. | Code: Yes | Active | 1,770 |
 | [Unitree RL Lab](https://github.com/unitreerobotics/unitree_rl_lab) | Reinforcement learning environments on Isaac Lab for Go2, H1 and the 29-DoF G1. | Code: Yes | No commits for a year | 1,512 |
+| [Unitree Dex5-S Vision Teleoperation](https://github.com/unitreerobotics/unitree_dex5s_vision_teleop) | Teleoperates the Unitree Dex5-S hand by tracking a human hand with a standard USB camera. | Code: Yes | Active | 39 |
 
 ## Hardware and SDKs
 

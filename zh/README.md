@@ -6,12 +6,18 @@
 
 盘点具身智能的软件和硬件项目，从开源做起：每个项目是什么、还在不在维护、代码、权重、数据和硬件分别能不能商用、能和哪些机器人一起用。
 
-现有 34 个项目。
+现有 37 个项目。
 
 ## 从机器人开始找
 
 - [SO-101 / SO-100](robots/so-101.md) (开源机械臂)
 - [Unitree G1](robots/unitree-g1.md) (商用人形机器人，本体不开源)
+
+## 新增星标榜
+
+从 2027-01-01 开始记录，约一周后公布第一期。
+
+星标反映关注度，不代表质量、安全或适用性。
 
 ## 模型
 
@@ -27,6 +33,8 @@
 | [Galaxea G0.5](https://github.com/OpenGalaxea/GalaxeaVLA) | 星海图的 VLA 模型，提供 SO-100/101 现成权重和部署脚本。 | 代码：不可商用<br>权重：不可商用 | 活跃 | 838 |
 | [X-VLA](https://github.com/2toinf/X-VLA) | 用少量可学习参数适配不同机器人，已接入 LeRobot。 | 代码：可商用<br>权重：可商用 | 活跃 | 769 |
 | [UnifoLM-VLA-0](https://github.com/unitreerobotics/unifolm-vla) | 宇树面向人形机器人操作的 VLA 模型，附 12 个 G1 数据集。 | 代码：不明确<br>权重：不可商用<br>数据：有条件 | 更新放缓 | 663 |
+| [Pen spinning in beating-neural-nets](https://github.com/Trinkle23897/beating-neural-nets) | 不用神经网络的 Dex5s 转笔程序，由编程智能体生成，只在仿真里测过。仓库还包含与机器人无关的实验，星数按整个仓库计。 | 代码：不明确 | 活跃 | 480 |
+| [Unitree Dex5s Pen Spin](https://github.com/unitreerobotics/unitree_dex5s_pen_spin) | 让宇树 Dex5s 灵巧手转笔的强化学习策略，附权重、仿真和实机部署代码。 | 代码：可商用<br>权重：可商用 | 活跃 | 120 |
 
 ## 数据集
 
@@ -56,8 +64,9 @@
 | [Dora](https://github.com/dora-rs/dora) | 用 Rust 写的机器人数据流中间件。 | 代码：可商用 | 活跃 | 4,161 |
 | [StarVLA](https://github.com/starVLA/starVLA) | 模块化的 VLA 模型开发代码库。 | 代码：可商用 | 活跃 | 4,065 |
 | [GR00T Whole-Body Control](https://github.com/NVlabs/GR00T-WholeBodyControl) | 人形机器人全身控制平台，包含用于 G1 的 SONIC 控制器。 | 代码：可商用<br>权重：有条件 | 活跃 | 4,052 |
-| [XR Teleoperate](https://github.com/unitreerobotics/xr_teleoperate) | 用 XR 设备遥操作宇树人形机器人。 | 代码：可商用 | 活跃 | 1,769 |
+| [XR Teleoperate](https://github.com/unitreerobotics/xr_teleoperate) | 用 XR 设备遥操作宇树人形机器人。 | 代码：可商用 | 活跃 | 1,770 |
 | [Unitree RL Lab](https://github.com/unitreerobotics/unitree_rl_lab) | 基于 Isaac Lab 的强化学习环境，支持 Go2、H1 和 G1 29 自由度版。 | 代码：可商用 | 超过一年没更新 | 1,512 |
+| [Unitree Dex5-S Vision Teleoperation](https://github.com/unitreerobotics/unitree_dex5s_vision_teleop) | 用普通 USB 摄像头跟踪人手，遥操作宇树 Dex5-S 灵巧手。 | 代码：可商用 | 活跃 | 39 |
 
 ## 硬件和 SDK
 

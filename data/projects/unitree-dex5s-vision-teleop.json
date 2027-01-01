@@ -1,0 +1,29 @@
+{
+  "id": "unitree-dex5s-vision-teleop",
+  "repo": "unitreerobotics/unitree_dex5s_vision_teleop",
+  "category": "framework",
+  "name": "Unitree Dex5-S Vision Teleoperation",
+  "maintainer": "Unitree / 宇树",
+  "summary": {
+    "zh": "用普通 USB 摄像头跟踪人手，遥操作宇树 Dex5-S 灵巧手。",
+    "en": "Teleoperates the Unitree Dex5-S hand by tracking a human hand with a standard USB camera."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "BSD-3-Clause",
+      "commercial": "yes",
+      "source": "https://github.com/unitreerobotics/unitree_dex5s_vision_teleop/blob/0f03004a27989426322119fad9180624e1605288/README.md",
+      "note": {
+        "zh": "控制实物手还需要宇树的闭源硬件桥接程序，仓库不包含。可选的 HaMeR 后端依赖 MANO 手部模型，后者另有许可。",
+        "en": "Controlling a physical hand also needs Unitree's closed-source hardware bridge, which is not included. The optional HaMeR backend requires the MANO hand model, which has its own licence."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 39,
+    "last_commit": "2026-12-25"
+  },
+  "checked": "2027-01-01"
+}

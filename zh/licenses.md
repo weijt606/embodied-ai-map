@@ -47,6 +47,7 @@
 | openpi (π0 / π0-FAST / π0.5) | 权重 | [Gemma](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/LICENSE_GEMMA.txt) | 有条件 | 仓库附有 Gemma 使用条款，但 README 没说明它如何适用于权重。LeRobot 转换版的模型页标 Gemma，LeRobot 文档却写 Apache 2.0。这里按较严的 Gemma 条款处理，该条款含用途限制。 |
 | OpenVLA | 代码 | [MIT](https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/LICENSE) | 可商用 |  |
 | OpenVLA | 权重 | [MIT + Llama Community License](https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/README.md) | 有条件 | README 说明预训练模型源自 Llama 2，受 Llama 社区许可约束；模型页标签只写 MIT。 |
+| Pen spinning in beating-neural-nets | 代码 | [未说明](https://github.com/Trinkle23897/beating-neural-nets/blob/534a76f5f96d96003623579c8688f964e093af1e/unitree/README.md) | 不明确 | 仓库没有给作者自己的代码写许可证；unitree/licenses 里的两份 BSD-3-Clause 只对应所用的宇树项目和机器人模型。 |
 | Reachy Mini | 代码 | [Apache-2.0](https://github.com/pollen-robotics/reachy_mini/blob/fe14837461da4048ad28dad2bb016f6aae427c68/LICENSE) | 可商用 |  |
 | Reachy Mini | 硬件 | [CC BY-NC-SA](https://github.com/pollen-robotics/reachy_mini/blob/fe14837461da4048ad28dad2bb016f6aae427c68/README.md) | 不可商用 | 软件可商用，硬件设计文件不可商用。 |
 | RLinf | 代码 | [Apache-2.0](https://github.com/RLinf/RLinf/blob/ddb24157b2c94f74a145d2c7ba739df7b9561f9c/LICENSE) | 可商用 |  |
@@ -58,6 +59,9 @@
 | UnifoLM-VLA-0 | 数据 | [Apache-2.0](https://huggingface.co/datasets/unitreerobotics/G1_Stack_Block/blob/0b3905f83f5ef5fe64a44af3a1d829830192e7e5/README.md) | 有条件 | README 列出的 12 个 G1 数据集中，11 个的页面标 Apache 2.0（此处链接其中一个）；G1_Clean_Table 在核实当日无法公开访问。使用前请逐个核对。 |
 | UnifoLM-WMA-0 | 代码 | [CC BY-NC-SA 4.0](https://github.com/unitreerobotics/unifolm-world-model-action/blob/3e198de68de55f93f24b3ad623dd499390aaee45/LICENSE) | 不可商用 |  |
 | UnifoLM-WMA-0 | 权重 | [Apache-2.0 / CC BY-NC-SA 4.0](https://huggingface.co/unitreerobotics/UnifoLM-WMA-0-Dual/blob/88e73c19d72bead94da3d7fc2433ade6d468167c/README.md) | 不明确 | 同一模型页自相矛盾：标签写 Apache 2.0，正文写 CC BY-NC-SA 4.0（非商用）。Base 权重需登录并同意共享账号信息才能下载。 |
+| Unitree Dex5-S Vision Teleoperation | 代码 | [BSD-3-Clause](https://github.com/unitreerobotics/unitree_dex5s_vision_teleop/blob/0f03004a27989426322119fad9180624e1605288/README.md) | 可商用 | 控制实物手还需要宇树的闭源硬件桥接程序，仓库不包含。可选的 HaMeR 后端依赖 MANO 手部模型，后者另有许可。 |
+| Unitree Dex5s Pen Spin | 代码 | [BSD-3-Clause](https://github.com/unitreerobotics/unitree_dex5s_pen_spin/blob/3f11f6ecd60caf33df4acaa15f22f1a0933143ef/LICENSE) | 可商用 | 实机部署要另装 FoundationPose 等第三方组件，它们各有许可证，商用前请单独核对。 |
+| Unitree Dex5s Pen Spin | 权重 | [BSD-3-Clause](https://github.com/unitreerobotics/unitree_dex5s_pen_spin/blob/3f11f6ecd60caf33df4acaa15f22f1a0933143ef/README.md) | 可商用 | 权重随仓库发布，README 写整个项目采用 BSD-3-Clause。 |
 | Unitree RL Lab | 代码 | [Apache-2.0](https://github.com/unitreerobotics/unitree_rl_lab/blob/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/LICENCE) | 可商用 |  |
 | Unitree SDK2 | 代码 | [BSD-3-Clause](https://github.com/unitreerobotics/unitree_sdk2/blob/be1afa825809fab7b0f1ebd42db6c25a6e080cdb/LICENSE) | 可商用 | 核心库以预编译二进制文件提供，仓库里没有它的源码。 |
 | Wall-X / WALL-OSS | 代码 | [Apache-2.0](https://github.com/X-Square-Robot/wall-x/blob/fbd9a8809f563c05ad2ebbcb1da4108e0d01ebd5/LICENSE) | 可商用 |  |

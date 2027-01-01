@@ -70,7 +70,19 @@ def status(p):
     return "active" if days <= 180 else "slow" if days <= 365 else "stale"
 
 
-def pages(ps, cs):
+def gains(history):
+    """Newest snapshot against the latest one at least six days older; None until both exist."""
+    d = datetime.date.fromisoformat
+    if not history: return None
+    new = history[-1]
+    old = [h for h in history if (d(new["date"]) - d(h["date"])).days >= 6]
+    if not old: return None
+    old = old[-1]
+    rows = [(i, n - old["stars"][i]) for i, n in new["stars"].items() if i in old["stars"]]
+    return old["date"], new["date"], sorted(rows, key=lambda r: (-r[1], r[0]))
+
+
+def pages(ps, cs, history):
     out = {}
     for i, lang in enumerate(LANGS):
         z = lang == "zh"; t = lambda zh, en: zh if z else en
@@ -80,6 +92,17 @@ def pages(ps, cs):
                "A map of embodied AI software and hardware, starting with open source: what each project is, whether it is maintained, whether its code, weights, data and hardware allow commercial use, and which robots it works with."), "",
              t(f"现有 {len(ps)} 个项目。", f"{len(ps)} projects so far."), "", t("## 从机器人开始找", "## Start from a robot"), ""]
         o += [f"- [{c['name']}](robots/{c['id']}.md) ({c['kind'][lang]})" for c in cs]
+        o += ["", t("## 新增星标榜", "## Star gain ranking"), ""]
+        board = gains(history)
+        if board:
+            by = {p["id"]: p for p in ps}; cat = {c[0]: t(c[1], c[2]) for c in CATS}
+            o += [t(f"按 {board[0]} 到 {board[1]} 的净新增星数排列，取前 10 名。", f"Top 10 by net stars gained from {board[0]} to {board[1]}."), "",
+                  t("| 名次 | 项目 | 类别 | 新增 | 总星数 |", "| Rank | Project | Category | Gained | Stars |"), "| ---: | --- | --- | ---: | ---: |"]
+            o += [f"| {n} | [{by[pid]['name']}](https://github.com/{by[pid]['repo']}) | {cat[by[pid]['category']]} | {g:+,} | {by[pid]['snapshot']['stars']:,} |"
+                  for n, (pid, g) in enumerate([r for r in board[2] if r[0] in by][:10], 1)]
+        elif history:
+            o.append(t(f"从 {history[-1]['date']} 开始记录，约一周后公布第一期。", f"Recording started on {history[-1]['date']}. The first ranking follows about a week later."))
+        o += ["", t("星标反映关注度，不代表质量、安全或适用性。", "Stars show attention, not quality, safety or fit.")]
         for cid, zh, en in CATS:
             rows = sorted((p for p in ps if p["category"] == cid), key=lambda p: -p["snapshot"]["stars"])
             o += ["", f"## {t(zh, en)}", "", t("| 项目 | 简介 | 能否商用 | 状态 | 星数 |", "| Project | What it is | Commercial use | Status | Stars |"), "| --- | --- | --- | --- | ---: |"]
@@ -124,10 +147,11 @@ def pages(ps, cs):
 
 if __name__ == "__main__":
     ps, cs = load()
+    history = json.loads((ROOT / "data/stars.json").read_text("utf-8"))
     bad = validate(ps, cs)
     if bad: sys.exit("\n".join(bad))
     old = []
-    for name, body in pages(ps, cs).items():
+    for name, body in pages(ps, cs, history).items():
         f = ROOT / name
         if "--check" in sys.argv:
             if not f.exists() or f.read_text("utf-8") != body: old.append(name)

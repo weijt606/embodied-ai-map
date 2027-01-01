@@ -1,0 +1,39 @@
+{
+  "id": "unitree-dex5s-pen-spin",
+  "repo": "unitreerobotics/unitree_dex5s_pen_spin",
+  "category": "model",
+  "name": "Unitree Dex5s Pen Spin",
+  "maintainer": "Unitree / 宇树",
+  "summary": {
+    "zh": "让宇树 Dex5s 灵巧手转笔的强化学习策略，附权重、仿真和实机部署代码。",
+    "en": "A reinforcement learning policy that spins a pen with the Unitree Dex5s hand, with a checkpoint, simulation and on-robot deployment code."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "BSD-3-Clause",
+      "commercial": "yes",
+      "source": "https://github.com/unitreerobotics/unitree_dex5s_pen_spin/blob/3f11f6ecd60caf33df4acaa15f22f1a0933143ef/LICENSE",
+      "note": {
+        "zh": "实机部署要另装 FoundationPose 等第三方组件，它们各有许可证，商用前请单独核对。",
+        "en": "On-robot deployment needs third-party components such as FoundationPose, which carry their own licences. Check them before commercial use."
+      }
+    },
+    {
+      "scope": "weights",
+      "license": "BSD-3-Clause",
+      "commercial": "yes",
+      "source": "https://github.com/unitreerobotics/unitree_dex5s_pen_spin/blob/3f11f6ecd60caf33df4acaa15f22f1a0933143ef/README.md",
+      "note": {
+        "zh": "权重随仓库发布，README 写整个项目采用 BSD-3-Clause。",
+        "en": "The checkpoint ships in the repository, and the README puts the project under BSD-3-Clause."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 120,
+    "last_commit": "2026-12-29"
+  },
+  "checked": "2027-01-01"
+}
