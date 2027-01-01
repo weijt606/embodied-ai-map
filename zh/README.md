@@ -19,7 +19,7 @@
 | 栏目 | 内容 |
 | --- | --- |
 | [项目](https://embodiedaimap.dev/zh/#projects) | 搜索、筛选，并分别查看代码、权重、数据和硬件的许可 |
-| [机器人](https://embodiedaimap.dev/zh/robots/) | 查某款机器人能用哪些模型和仿真器，每条附来源 |
+| [机器人](https://embodiedaimap.dev/zh/robots/) | 查某款机器人能用哪些模型和仿真平台，每条附来源 |
 | [星标榜](https://embodiedaimap.dev/zh/stars/) | 每周记录的星标变化，不代表质量 |
 | [本周动态](https://embodiedaimap.dev/zh/weekly/) | 看附来源的开源更新和使用前要留意的事 |
 

@@ -175,8 +175,8 @@
       "level": "sim",
       "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/envhub.mdx",
       "note": {
-        "zh": "官方示例场景有 MuJoCo 和 Isaac Sim 两种，文档给出在里面评测和运行模型的命令。Isaac Sim 场景需要 NVIDIA RTX 显卡。",
-        "en": "Official example scenes in MuJoCo and Isaac Sim; the docs give commands to evaluate and run a model in them. The Isaac Sim scene needs an NVIDIA RTX GPU."
+        "zh": "官方示例场景有 MuJoCo 和 Isaac Sim 两种，文档给出在里面评测和运行模型的命令。Isaac Sim 场景的 README 说明需要 NVIDIA RTX 显卡。",
+        "en": "Official example scenes in MuJoCo and Isaac Sim; the docs give commands to evaluate and run a model in them. According to the README of the Isaac Sim scene, it needs an NVIDIA RTX GPU."
       }
     }
   ]

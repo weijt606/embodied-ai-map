@@ -19,7 +19,7 @@ Starting with open source, it shows what each project is, whether it is maintain
 | Section | What you will find |
 | --- | --- |
 | [Projects](https://embodiedaimap.dev/#projects) | Search and filter, and check the terms for code, weights, data and hardware separately |
-| [Robots](https://embodiedaimap.dev/robots/) | See which models and simulators work with a robot, each with its source |
+| [Robots](https://embodiedaimap.dev/robots/) | See which models and simulation platforms work with a robot, each with its source |
 | [Star gains](https://embodiedaimap.dev/stars/) | Star changes recorded each week, not a quality ranking |
 | [Weekly](https://embodiedaimap.dev/weekly/) | Read sourced updates on open projects and what to know before using them |
 

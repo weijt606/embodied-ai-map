@@ -53,5 +53,5 @@ We aim to check claims against their sources and normally say why an issue is cl
 - Needs training or fine-tuning: official documentation shows how, but you train or fine-tune first.
 - Third-party: a port from neither the model's authors nor the framework's official code.
 - Nothing found: the linked source does not show support. It does not mean the model cannot work.
-- Simulation: the simulation platform, its official model library or its official examples include this robot or a close version. Say in the note whether official docs show how to run a model there.
+- Simulation: the simulation platform, its official model library or its official examples include this robot or a close version. If official docs show how to run a model there, say so in the note.
 - List models with nothing found as well. In every note, say what is missing or limited, such as a non-commercial licence or a single tested task.
