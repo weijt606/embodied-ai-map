@@ -1,0 +1,29 @@
+{
+  "id": "dora",
+  "repo": "dora-rs/dora",
+  "category": "framework",
+  "name": "Dora",
+  "maintainer": "dora-rs",
+  "summary": {
+    "zh": "用 Rust 写的机器人数据流中间件。",
+    "en": "Dataflow middleware for robots, written in Rust."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/dora-rs/dora/blob/fc66bce552e35ee7d1a4b004400d1d742fcfff4a/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 4161,
+    "last_commit": "2026-12-23"
+  },
+  "checked": "2027-01-01"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "agibot-world",
+  "repo": "OpenDriveLab/AgiBot-World",
+  "category": "dataset",
+  "name": "AgiBot World",
+  "maintainer": "AgiBot / 智元, OpenDriveLab",
+  "summary": {
+    "zh": "智元的双臂操作数据集，约 100 万条轨迹，附 GO-1 模型。",
+    "en": "AgiBot's bimanual manipulation dataset of about 1 million trajectories, with the GO-1 model."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "CC BY-NC-SA 4.0",
+      "commercial": "no",
+      "source": "https://github.com/OpenDriveLab/AgiBot-World/blob/98f136ea6b345db1a08451a2f543d67c1789a809/README.md",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "scope": "data",
+      "license": "CC BY-NC-SA 4.0",
+      "commercial": "no",
+      "source": "https://github.com/OpenDriveLab/AgiBot-World/blob/98f136ea6b345db1a08451a2f543d67c1789a809/README.md",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "scope": "weights",
+      "license": "CC BY-NC-SA 4.0",
+      "commercial": "no",
+      "source": "https://huggingface.co/agibot-world/GO-1",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 3240,
+    "last_commit": "2026-05-29"
+  },
+  "checked": "2027-01-01"
+}

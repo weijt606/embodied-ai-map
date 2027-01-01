@@ -1,0 +1,39 @@
+{
+  "id": "galaxea-g05",
+  "repo": "OpenGalaxea/GalaxeaVLA",
+  "category": "model",
+  "name": "Galaxea G0.5",
+  "maintainer": "Galaxea / 星海图",
+  "summary": {
+    "zh": "星海图的 VLA 模型，提供 SO-100/101 现成权重和部署脚本。",
+    "en": "Galaxea's VLA model, with an SO-100/101 checkpoint and deployment scripts."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "G0.5 Community License",
+      "commercial": "no",
+      "source": "https://github.com/OpenGalaxea/GalaxeaVLA/blob/89f2322b4ad016e192437adc1a2c253b05bab246/README.md",
+      "note": {
+        "zh": "2026-06-16 起的提交适用；更早的提交适用其他许可。",
+        "en": "Applies to commits from 2026-06-16; earlier commits use other licences."
+      }
+    },
+    {
+      "scope": "weights",
+      "license": "G0.5 Community License",
+      "commercial": "no",
+      "source": "https://huggingface.co/lerobot/g05_so101/blob/main/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 838,
+    "last_commit": "2026-08-13"
+  },
+  "checked": "2027-01-01"
+}

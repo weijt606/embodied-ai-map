@@ -1,0 +1,39 @@
+{
+  "id": "berkeley-humanoid-lite",
+  "repo": "HybridRobotics/berkeley-humanoid-lite",
+  "category": "hardware",
+  "name": "Berkeley Humanoid Lite",
+  "maintainer": "UC Berkeley Hybrid Robotics",
+  "summary": {
+    "zh": "使用 3D 打印减速器的开源人形机器人。",
+    "en": "An open humanoid robot with 3D-printed gearboxes."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "MIT",
+      "commercial": "yes",
+      "source": "https://github.com/HybridRobotics/berkeley-humanoid-lite/blob/984741a3623c93b0583ccfdc479f1f8b1c4d900e/LICENCE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "scope": "assets",
+      "license": "CC BY-SA 4.0",
+      "commercial": "conditional",
+      "source": "https://github.com/HybridRobotics/berkeley-humanoid-lite/blob/984741a3623c93b0583ccfdc479f1f8b1c4d900e/README.md",
+      "note": {
+        "zh": "可商用，但要署名并以相同方式共享。",
+        "en": "Commercial use is allowed with attribution and share-alike."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 2499,
+    "last_commit": "2026-03-10"
+  },
+  "checked": "2027-01-01"
+}

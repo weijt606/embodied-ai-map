@@ -1,0 +1,39 @@
+{
+  "id": "droid",
+  "repo": "droid-dataset/droid",
+  "category": "dataset",
+  "name": "DROID",
+  "maintainer": "DROID consortium",
+  "summary": {
+    "zh": "真实场景机器人操作数据集；这个仓库是采集平台代码。",
+    "en": "A real-world manipulation dataset; this repository holds the collection platform code."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Not stated",
+      "commercial": "unclear",
+      "source": "https://github.com/droid-dataset/droid/blob/33ae6a67274f36d2e29525b86f23a56616ef43a7/README.md",
+      "note": {
+        "zh": "没有识别到 LICENSE 文件。",
+        "en": "GitHub detects no LICENSE file."
+      }
+    },
+    {
+      "scope": "data",
+      "license": "Apache-2.0",
+      "commercial": "unclear",
+      "source": "https://huggingface.co/datasets/lerobot/droid_1.0.1",
+      "note": {
+        "zh": "这是 LeRobot 转换版的标注；原始数据的许可还没核实。",
+        "en": "This is the label on the LeRobot conversion. The licence of the original data is not verified yet."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 478,
+    "last_commit": "2025-09-15"
+  },
+  "checked": "2027-01-01"
+}

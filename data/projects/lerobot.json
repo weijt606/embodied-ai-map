@@ -1,0 +1,29 @@
+{
+  "id": "lerobot",
+  "repo": "huggingface/lerobot",
+  "category": "framework",
+  "name": "LeRobot",
+  "maintainer": "Hugging Face",
+  "summary": {
+    "zh": "覆盖数据采集、训练和部署的机器人学习库，接入大量模型和机器人。",
+    "en": "A robot learning library from data collection to deployment, integrating many models and robots."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/LICENSE",
+      "note": {
+        "zh": "其中 G0.5 集成代码例外，为非商用许可。",
+        "en": "Except the G0.5 integration code, which is non-commercial."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 29836,
+    "last_commit": "2026-12-29"
+  },
+  "checked": "2027-01-01"
+}

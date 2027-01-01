@@ -1,0 +1,143 @@
+{
+  "id": "so-101",
+  "name": "SO-101 / SO-100",
+  "kind": {
+    "zh": "开源机械臂",
+    "en": "open-source arm"
+  },
+  "checked": "2027-01-01",
+  "models": [
+    {
+      "item": "MolmoAct2",
+      "project": "molmoact2",
+      "level": "ready",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/molmoact2.mdx",
+      "note": {
+        "zh": "有 SO-100/101 专用权重。Ai2 只在 SO-100 上做过实测；LeRobot 0.5.0 起关节零位约定不同，要用转换后的权重，否则机械臂可能往错误方向动。",
+        "en": "Has an SO-100/101 checkpoint. Ai2 verified it only on SO-100. Joint conventions changed in LeRobot 0.5.0, so use the converted checkpoint or the arm may move the wrong way."
+      }
+    },
+    {
+      "item": "Galaxea G0.5",
+      "project": "galaxea-g05",
+      "level": "ready",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/g05.mdx",
+      "note": {
+        "zh": "有 SO-101 专用权重和运行命令。仅限非商用。",
+        "en": "Has an SO-101 checkpoint and run commands. Non-commercial only."
+      }
+    },
+    {
+      "item": "SmolVLA",
+      "project": "lerobot",
+      "level": "tutorial",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/smolvla.mdx",
+      "note": {
+        "zh": "官方教程用 SO-101 运行；是基础模型，建议先录约 50 段自己的数据微调。",
+        "en": "The official tutorial runs it on SO-101. It is a base model; about 50 of your own episodes are recommended for fine-tuning."
+      }
+    },
+    {
+      "item": "ACT",
+      "project": "lerobot",
+      "level": "tutorial",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/act.mdx",
+      "note": {
+        "zh": "没有通用权重，要用自己的数据从头训练。",
+        "en": "No general checkpoint; you train it from scratch on your own data."
+      }
+    },
+    {
+      "item": "GR00T N1.7",
+      "project": "isaac-gr00t",
+      "level": "tutorial",
+      "source": "https://github.com/NVIDIA/Isaac-GR00T/blob/83485ee431d67abd90f3d7032e917df368bef05f/examples/SO100/README.md",
+      "note": {
+        "zh": "NVIDIA 官方微调和实机评估教程，标题写明 SO100/SO101。",
+        "en": "NVIDIA's own fine-tuning and real-robot evaluation guide, titled for SO100/SO101."
+      }
+    },
+    {
+      "item": "X-VLA",
+      "project": "x-vla",
+      "level": "tutorial",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/xvla.mdx",
+      "note": {
+        "zh": "文档给出双臂 SO-101 的训练示例；没看到单臂示例。",
+        "en": "The docs give a training example for a bimanual SO-101 setup; we saw no single-arm example."
+      }
+    },
+    {
+      "item": "π0.5 (LeRobot)",
+      "project": "lerobot",
+      "level": "tutorial",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/pi05.mdx",
+      "note": {
+        "zh": "文档给出用自己训练的权重在 SO-100 上运行的命令，没有单独写 SO-101。",
+        "en": "The docs show running your own trained checkpoint on SO-100; SO-101 is not named."
+      }
+    },
+    {
+      "item": "openpi",
+      "project": "openpi",
+      "level": "none",
+      "source": "https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/README.md",
+      "note": {
+        "zh": "官方仓库的 README 和示例目录里没有 SO-101；要用 π0.5 请看上面的 LeRobot 版本。",
+        "en": "SO-101 is absent from the official README and examples folder. For π0.5, see the LeRobot version above."
+      }
+    },
+    {
+      "item": "StarVLA",
+      "project": "starvla",
+      "level": "none",
+      "source": "https://github.com/starVLA/starVLA/blob/14a6ef9b3042b50285867fab07300a51643b9ece/README.md",
+      "note": {
+        "zh": "README 把 SO101 列在未完成的计划里。",
+        "en": "The README lists SO101 as planned but not done."
+      }
+    },
+    {
+      "item": "OpenVLA",
+      "project": "openvla",
+      "level": "none",
+      "source": "https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/README.md",
+      "note": {
+        "zh": "官方 README 里没有提到。",
+        "en": "Not mentioned in the official README."
+      }
+    }
+  ],
+  "simulators": [
+    {
+      "item": "Isaac Lab",
+      "project": "isaac-lab",
+      "level": "sim",
+      "source": "https://github.com/isaac-sim/IsaacLab/blob/1861999b2eb4625636eb1dc6a79cc680f6683f30/source/isaaclab_assets/isaaclab_assets/robots/so101.py",
+      "note": {
+        "zh": "自带 SO-101 配置。",
+        "en": "Ships an SO-101 configuration."
+      }
+    },
+    {
+      "item": "MuJoCo",
+      "project": "mujoco",
+      "level": "sim",
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/trs_so_arm100",
+      "note": {
+        "zh": "MuJoCo Menagerie 有 SO-ARM100 模型；目录里没看到 SO-101。",
+        "en": "MuJoCo Menagerie has an SO-ARM100 model; we saw no SO-101 folder."
+      }
+    },
+    {
+      "item": "ManiSkill 3",
+      "project": "maniskill",
+      "level": "sim",
+      "source": "https://github.com/mani-skill/ManiSkill/tree/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/agents/robots/so100",
+      "note": {
+        "zh": "自带 SO-100。",
+        "en": "Ships SO-100."
+      }
+    }
+  ]
+}

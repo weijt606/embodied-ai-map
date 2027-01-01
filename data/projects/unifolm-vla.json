@@ -1,0 +1,39 @@
+{
+  "id": "unifolm-vla",
+  "repo": "unitreerobotics/unifolm-vla",
+  "category": "model",
+  "name": "UnifoLM-VLA-0",
+  "maintainer": "Unitree / 宇树",
+  "summary": {
+    "zh": "宇树面向人形机器人操作的 VLA 模型，附 12 个 G1 数据集。",
+    "en": "Unitree's VLA model for humanoid manipulation, released with 12 G1 datasets."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Not stated",
+      "commercial": "unclear",
+      "source": "https://github.com/unitreerobotics/unifolm-vla/blob/ff6c39aeb0454cfb95418c66aef40ca777f935c1/README.md",
+      "note": {
+        "zh": "仓库里没有识别到 LICENSE 文件。",
+        "en": "GitHub detects no LICENSE file in the repository."
+      }
+    },
+    {
+      "scope": "weights",
+      "license": "CC BY-NC-SA 4.0",
+      "commercial": "no",
+      "source": "https://huggingface.co/unitreerobotics/UnifoLM-VLA-Base",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 663,
+    "last_commit": "2026-01-29"
+  },
+  "checked": "2027-01-01"
+}

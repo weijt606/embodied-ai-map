@@ -1,0 +1,29 @@
+{
+  "id": "xr-teleoperate",
+  "repo": "unitreerobotics/xr_teleoperate",
+  "category": "framework",
+  "name": "XR Teleoperate",
+  "maintainer": "Unitree / 宇树",
+  "summary": {
+    "zh": "用 XR 设备遥操作宇树人形机器人。",
+    "en": "Teleoperation of Unitree humanoids with XR devices."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/unitreerobotics/xr_teleoperate/blob/7e5026e4732cf166bcd1210d7958a75575d5fc95/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 1769,
+    "last_commit": "2026-11-17"
+  },
+  "checked": "2027-01-01"
+}

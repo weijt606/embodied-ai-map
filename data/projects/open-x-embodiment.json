@@ -1,0 +1,39 @@
+{
+  "id": "open-x-embodiment",
+  "repo": "google-deepmind/open_x_embodiment",
+  "category": "dataset",
+  "name": "Open X-Embodiment",
+  "maintainer": "Google DeepMind and partners",
+  "summary": {
+    "zh": "把多家机构的机器人数据统一成 RLDS 格式，并提供 RT-1-X 权重。",
+    "en": "Robot data from many labs in one RLDS format, plus RT-1-X weights."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/google-deepmind/open_x_embodiment/blob/4189cffa9e837eb183fb0f6ab08d94d8430ec3fe/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "scope": "data",
+      "license": "CC BY 4.0",
+      "commercial": "unclear",
+      "source": "https://github.com/google-deepmind/open_x_embodiment/blob/4189cffa9e837eb183fb0f6ab08d94d8430ec3fe/README.md",
+      "note": {
+        "zh": "README 对“其他材料”写 CC BY；各子数据集可能另有条款，要逐个核对。",
+        "en": "The README puts \"other materials\" under CC BY. Individual datasets may have their own terms, so check each one."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 2207,
+    "last_commit": "2026-12-03"
+  },
+  "checked": "2027-01-01"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "reachy-mini",
+  "repo": "pollen-robotics/reachy_mini",
+  "category": "hardware",
+  "name": "Reachy Mini",
+  "maintainer": "Pollen Robotics",
+  "summary": {
+    "zh": "面向开发者的桌面表情机器人。",
+    "en": "An expressive desktop robot for developers."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/pollen-robotics/reachy_mini/blob/fe14837461da4048ad28dad2bb016f6aae427c68/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "scope": "hardware",
+      "license": "CC BY-NC-SA",
+      "commercial": "no",
+      "source": "https://github.com/pollen-robotics/reachy_mini/blob/fe14837461da4048ad28dad2bb016f6aae427c68/README.md",
+      "note": {
+        "zh": "软件可商用，硬件设计文件不可商用。",
+        "en": "The software allows commercial use; the hardware design files do not."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 1761,
+    "last_commit": "2026-12-30"
+  },
+  "checked": "2027-01-01"
+}

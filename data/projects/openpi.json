@@ -1,0 +1,39 @@
+{
+  "id": "openpi",
+  "repo": "Physical-Intelligence/openpi",
+  "category": "model",
+  "name": "openpi (π0 / π0-FAST / π0.5)",
+  "maintainer": "Physical Intelligence",
+  "summary": {
+    "zh": "π 系列视觉语言动作模型的官方代码，附 ALOHA、DROID、UR5 示例。",
+    "en": "Official code for the π vision-language-action models, with ALOHA, DROID and UR5 examples."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "scope": "weights",
+      "license": "Gemma",
+      "commercial": "conditional",
+      "source": "https://huggingface.co/lerobot/pi05_base",
+      "note": {
+        "zh": "LeRobot 转换版的模型页标 Gemma 许可，LeRobot 文档却写 Apache 2.0，两处不一致。",
+        "en": "The model page of the LeRobot conversion says Gemma, while the LeRobot docs say Apache 2.0. The two disagree."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 15137,
+    "last_commit": "2026-08-24"
+  },
+  "checked": "2027-01-01"
+}

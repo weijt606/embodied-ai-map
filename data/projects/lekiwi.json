@@ -1,0 +1,29 @@
+{
+  "id": "lekiwi",
+  "repo": "SIGRobotics-UIUC/LeKiwi",
+  "category": "hardware",
+  "name": "LeKiwi",
+  "maintainer": "SIGRobotics UIUC",
+  "summary": {
+    "zh": "带移动底盘的低成本操作机器人，LeRobot 支持。",
+    "en": "A low-cost mobile manipulator supported by LeRobot."
+  },
+  "licenses": [
+    {
+      "scope": "hardware",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/SIGRobotics-UIUC/LeKiwi/blob/efa608d7ee5a495a4803b1d28cd0c955b4f1e033/LICENSE.txt",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 1582,
+    "last_commit": "2026-08-05"
+  },
+  "checked": "2027-01-01"
+}

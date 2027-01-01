@@ -1,0 +1,29 @@
+{
+  "id": "so-101",
+  "repo": "TheRobotStudio/SO-ARM100",
+  "category": "hardware",
+  "name": "SO-100 / SO-101",
+  "maintainer": "TheRobotStudio, Hugging Face",
+  "summary": {
+    "zh": "可自己打印和组装的开源机械臂，LeRobot 官方支持。",
+    "en": "An open robot arm you can print and assemble, officially supported by LeRobot."
+  },
+  "licenses": [
+    {
+      "scope": "hardware",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/LICENSE",
+      "note": {
+        "zh": "整个仓库使用同一份 LICENSE。",
+        "en": "One LICENSE covers the whole repository."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 8742,
+    "last_commit": "2026-11-20"
+  },
+  "checked": "2027-01-01"
+}

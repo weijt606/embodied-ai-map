@@ -1,0 +1,45 @@
+{
+  "id": "k-bot",
+  "repo": "kscalelabs/kbot",
+  "category": "hardware",
+  "name": "K-Bot",
+  "maintainer": "K-Scale Labs",
+  "summary": {
+    "zh": "开源人形机器人设计，公司已停止运营。",
+    "en": "Open humanoid robot design; the company has closed."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "MIT / GPL v3",
+      "commercial": "unclear",
+      "source": "https://github.com/kscalelabs/kbot/blob/76aba70e3372fecf3583ed6dbe5f379d44c8511c/README.md",
+      "note": {
+        "zh": "LICENSE 文件是 MIT，README 却写 GPL v3，两处不一致。",
+        "en": "The LICENSE file is MIT, but the README says GPL v3. The two disagree."
+      }
+    },
+    {
+      "scope": "hardware",
+      "license": "CERN-OHL-S",
+      "commercial": "conditional",
+      "source": "https://github.com/kscalelabs/kbot/blob/76aba70e3372fecf3583ed6dbe5f379d44c8511c/README.md",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "notice": {
+    "status": "discontinued",
+    "zh": "据媒体报道，K-Scale Labs 已于 2025 年 11 月停止运营。",
+    "en": "K-Scale Labs reportedly shut down in November 2025.",
+    "source": "https://mikekalil.com/blog/k-scale-labs-shuts-down/"
+  },
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 417,
+    "last_commit": "2025-11-07"
+  },
+  "checked": "2027-01-01"
+}

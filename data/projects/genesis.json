@@ -1,0 +1,29 @@
+{
+  "id": "genesis",
+  "repo": "Genesis-Embodied-AI/genesis-world",
+  "category": "simulator",
+  "name": "Genesis World",
+  "maintainer": "Genesis AI",
+  "summary": {
+    "zh": "面向机器人和具身智能学习的仿真平台。",
+    "en": "A simulation platform for robotics and embodied AI learning."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/Genesis-Embodied-AI/genesis-world/blob/0b3595779324523eb398a5f639425b98160b6dca/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 30607,
+    "last_commit": "2027-01-01"
+  },
+  "checked": "2027-01-01"
+}
