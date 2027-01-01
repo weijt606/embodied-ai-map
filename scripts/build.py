@@ -14,6 +14,7 @@ LEVEL = {"ready": ("🟢 有现成权重", "🟢 Checkpoint available"), "tutori
 STATUS = {"active": ("活跃", "Active"), "slow": ("更新放缓", "Slow"), "stale": ("超过一年没更新", "No commits for a year"), "discontinued": ("据报道已停止运营", "Reported closed")}
 KIND = {"company": ("公司", "Company"), "research": ("高校或研究机构", "University or research institute"), "nonprofit": ("非营利组织", "Non-profit"),
         "team": ("社区或项目团队", "Community or project team"), "individual": ("个人", "Individual")}
+SITE = "https://embodiedaimap.dev"  # the website that shows this data
 LANGS = ["zh", "en"]
 # Canonical name and one-line description. Reuse them word for word in the GitHub description and on any website.
 NAME = ("具身智能地图", "Embodied AI Map")
@@ -65,7 +66,10 @@ def switch(lang, name):
         row = [badge("ZH", "中文", "dc2626", "991b1b", here), badge("EN", "English", "2563eb", "1d4ed8", f"../{up}{name}")]
     else:
         row = [badge("EN", "English", "2563eb", "1d4ed8", here), badge("ZH", "中文", "dc2626", "991b1b", f"{up}zh/{name}")]
-    if name == "README.md": row.append(badge("LICENSE", "MIT", "16a34a", "166534", ("../" if lang == "zh" else "") + "LICENSE"))
+    if name == "README.md":
+        home = SITE + ("/zh/" if lang == "zh" else "/"); row.append(badge("WEBSITE", "embodiedaimap.dev", "0891b2", "0e7490", home))
+        row.append(badge("LICENSE", "MIT", "16a34a", "166534", ("../" if lang == "zh" else "") + "LICENSE"))
+        row.append(badge("ROBOTS", "兼容表" if lang == "zh" else "COMPATIBILITY", "d97706", "92400e", home + "robots/"))
     else: row.append(badge("主页" if lang == "zh" else "HOME", "README", "0d9488", "0f766e", f"{up}README.md"))
     return "\n".join(row)
 
@@ -126,13 +130,22 @@ def pages(ps, cs, history, ms):
         z = lang == "zh"; t = lambda zh, en: zh if z else en
         pre = "zh/" if z else ""
         counts = t("、", ", ").join(f"{t(c[1], c[2])} {sum(p['category'] == c[0] for p in ps)}" for c in CATS)
+        home = SITE + t("/zh/", "/"); new = "https://github.com/weijt606/embodied-ai-map/issues/new?template=suggest-project.yml"
         o = [t(f"# {NAME[0]} {NAME[1]}", f"# {NAME[1]}"), "", switch(lang, "README.md"), "",
-             t(f'<img src="../assets/banner-zh.svg" alt="具身智能地图，机械臂的五个关节对应五类项目：{counts}" width="100%">',
-               f'<img src="assets/banner-en.svg" alt="Embodied AI Map, a robot arm with one joint per project category: {counts}" width="100%">'), "",
+             f'<a href="{home}">' + t(f'<img src="../assets/banner-zh.svg" alt="具身智能地图，机械臂的五个关节对应五类项目：{counts}" width="100%">',
+               f'<img src="assets/banner-en.svg" alt="Embodied AI Map, a robot arm with one joint per project category: {counts}" width="100%">') + "</a>", "",
              TAGLINE[i], "",
              t("从开源项目做起，逐个说明：是什么、还在不在维护、代码、权重、数据和硬件分别能不能商用，能和哪些机器人一起用。",
                "Starting with open source, it shows what each project is, whether it is maintained, whether its code, weights, data and hardware allow commercial use, and which robots it works with."), "",
-             t(f"现有 {len(ps)} 个项目。", f"{len(ps)} projects so far."), "", t("## 从机器人开始找", "## Start from a robot"), ""]
+             t(f"现有 {len(ps)} 个项目。", f"{len(ps)} projects so far."), "",
+             t(f"**推荐从网站开始看**：[embodiedaimap.dev]({home}) 展示本仓库的项目资料，可以在手机上打开，无需登录。", f"**We suggest starting on the website:** [embodiedaimap.dev]({home}) shows the project data in this repository. You can use it on a phone, without signing in."), "",
+             t("| 栏目 | 内容 |", "| Section | What you will find |"), "| --- | --- |",
+             t(f"| [项目]({home}#projects) | 搜索、筛选，并分别查看代码、权重、数据和硬件的许可 |", f"| [Projects]({home}#projects) | Search and filter, and check the terms for code, weights, data and hardware separately |"),
+             t(f"| [机器人]({home}robots/) | 查某款机器人能用哪些模型和仿真器，每条附来源 |", f"| [Robots]({home}robots/) | See which models and simulators work with a robot, each with its source |"),
+             t(f"| [星标榜]({home}stars/) | 每周记录的星标变化，不代表质量 |", f"| [Star gains]({home}stars/) | Star changes recorded each week, not a quality ranking |"),
+             t(f"| [本周动态]({home}weekly/) | 看附来源的开源更新和使用前要留意的事 |", f"| [Weekly]({home}weekly/) | Read sourced updates on open projects and what to know before using them |"), "",
+             t(f"想推荐项目，包括你自己的？[填写推荐表]({new})。不收取费用，所有项目都按[收录规则](CONTRIBUTING.md#收录规则)处理。", f"Know a project that belongs here, including your own? [Suggest it]({new}). There is no fee, and the [listing rules](CONTRIBUTING.md#rules-for-listings) apply to every project."), "",
+             t("## 从机器人开始找", "## Start from a robot"), ""]
         o += [f"- [{c['name']}](robots/{c['id']}.md) ({c['kind'][lang]})" for c in cs]
         o += ["", t("## 新增星标榜", "## Star gain ranking"), ""]
         board = gains(history)
