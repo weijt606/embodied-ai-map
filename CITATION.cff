@@ -3,7 +3,8 @@ message: "To cite this project, use the details below and add the date you acces
 title: "Embodied AI Map"
 type: dataset
 authors:
-  - name: "weijt606 and Embodied AI Map contributors"
+  - name: "weijt606"
+  - name: "Embodied AI Map contributors"
 url: "https://embodiedaimap.dev"
 repository-code: "https://github.com/weijt606/embodied-ai-map"
 license: MIT

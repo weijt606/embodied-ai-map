@@ -12,7 +12,7 @@ Pages are generated. Edit the files in `data/`, not the Markdown pages.
 
 Your commits will be public, including the email address in them. GitHub can hide it: turn on "Keep my email addresses private" in your email settings and use the noreply address it gives you.
 
-Contributions are accepted under this repository's [MIT licence](LICENSE). You keep your copyright. By submitting, you confirm that you wrote the contribution or otherwise have the right to submit it under that licence, including where an employer or an AI tool was involved. Write in your own words; do not paste text, photos or logos from the projects.
+Contributions are accepted under this repository's [MIT licence](LICENSE). We do not take over any copyright you hold. By submitting, you confirm that you wrote the contribution or otherwise have the right to submit it under that licence, including where an employer or an AI tool was involved. Write in your own words; do not paste text, photos or logos from the projects.
 
 English is the default language of this repository. English pages sit at the root and Chinese pages under `zh/`. Issues and pull requests are welcome in either language.
 
