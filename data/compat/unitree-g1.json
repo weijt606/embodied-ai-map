@@ -138,6 +138,26 @@
         "zh": "自带 G1。",
         "en": "Ships G1."
       }
+    },
+    {
+      "item": "Isaac Lab-Arena",
+      "project": null,
+      "level": "sim",
+      "source": "https://github.com/isaac-sim/IsaacLab-Arena/blob/8c8778f7f858e005425e601149ff913e43392a5a/docs/pages/example_workflows/locomanipulation/step_5_evaluation.rst",
+      "note": {
+        "zh": "官方教程在仿真里评测 GR00T N1.6 的 G1 搬箱任务，并提供该任务的权重。项目标注为 Alpha 版，接口会变。",
+        "en": "The official tutorial evaluates GR00T N1.6 on a G1 box-moving task in simulation and provides weights for that task. The project is marked alpha; its interfaces will change."
+      }
+    },
+    {
+      "item": "Newton",
+      "project": "newton",
+      "level": "sim",
+      "source": "https://github.com/newton-physics/newton/blob/7b18fb9d2736d6e356b7e657f4fc270021285543/newton/examples/robot/example_robot_g1.py",
+      "note": {
+        "zh": "有官方 G1 示例，演示物理仿真，不含运行模型的步骤。",
+        "en": "Has an official G1 example. It shows the physics and has no steps for running a model."
+      }
     }
   ]
 }

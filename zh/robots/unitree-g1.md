@@ -32,6 +32,8 @@
 | Isaac Lab | 🟣 仿真 | 自带多种 G1 配置；强化学习可配合 Unitree RL Lab。 | [原文](https://github.com/isaac-sim/IsaacLab/blob/1861999b2eb4625636eb1dc6a79cc680f6683f30/source/isaaclab_assets/isaaclab_assets/robots/unitree.py) |
 | MuJoCo | 🟣 仿真 | MuJoCo Menagerie 有 G1 模型；LeRobot 的 MuJoCo 仿真只支持 29 自由度版。 | [原文](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/unitree_g1) |
 | ManiSkill 3 | 🟣 仿真 | 自带 G1。 | [原文](https://github.com/mani-skill/ManiSkill/tree/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/agents/robots/unitree_g1) |
+| Isaac Lab-Arena | 🟣 仿真 | 官方教程在仿真里评测 GR00T N1.6 的 G1 搬箱任务，并提供该任务的权重。项目标注为 Alpha 版，接口会变。 | [原文](https://github.com/isaac-sim/IsaacLab-Arena/blob/8c8778f7f858e005425e601149ff913e43392a5a/docs/pages/example_workflows/locomanipulation/step_5_evaluation.rst) |
+| Newton | 🟣 仿真 | 有官方 G1 示例，演示物理仿真，不含运行模型的步骤。 | [原文](https://github.com/newton-physics/newton/blob/7b18fb9d2736d6e356b7e657f4fc270021285543/newton/examples/robot/example_robot_g1.py) |
 
 机器人可能伤人或损坏物品。实机运行前先仿真，准备好急停，并遵守厂商的安全要求。见[免责声明](../DISCLAIMER.md)。
 
