@@ -13,6 +13,10 @@ LEVEL = {"ready": ("🟢 有现成权重", "🟢 Checkpoint available"), "tutori
          "sim": ("🟣 仿真", "🟣 Simulation"), "third": ("🟡 第三方实现", "🟡 Third-party"), "none": ("⚪ 未找到资料", "⚪ Nothing found")}
 STATUS = {"active": ("活跃", "Active"), "slow": ("更新放缓", "Slow"), "stale": ("超过一年没更新", "No commits for a year"), "discontinued": ("据报道已停止运营", "Reported closed")}
 LANGS = ["zh", "en"]
+# Canonical name and one-line description. Reuse them word for word in the GitHub description and on any website.
+NAME = ("具身智能地图", "Embodied AI Map")
+TAGLINE = ("具身智能项目的双语地图：代码、权重、数据和硬件的许可证，以及机器人兼容情况。",
+           "A bilingual map of embodied AI projects: licences for code, weights, data and hardware, plus robot compatibility.")
 MOVING = re.compile(r"https://((www\.)?github\.com|raw\.githubusercontent\.com|huggingface\.co|hf\.co)/(?!.*/[0-9a-f]{40}([/#?]|$))")  # not pinned to a commit
 
 
@@ -97,11 +101,12 @@ def pages(ps, cs, history):
         z = lang == "zh"; t = lambda zh, en: zh if z else en
         pre = "zh/" if z else ""
         counts = t("、", ", ").join(f"{t(c[1], c[2])} {sum(p['category'] == c[0] for p in ps)}" for c in CATS)
-        o = [t("# Embodied AI Map 具身智能地图", "# Embodied AI Map"), "", switch(lang, "README.md"), "",
+        o = [t(f"# {NAME[0]} {NAME[1]}", f"# {NAME[1]}"), "", switch(lang, "README.md"), "",
              t(f'<img src="../assets/banner-zh.svg" alt="具身智能地图，机械臂的五个关节对应五类项目：{counts}" width="100%">',
                f'<img src="assets/banner-en.svg" alt="Embodied AI Map, a robot arm with one joint per project category: {counts}" width="100%">'), "",
-             t("盘点具身智能的软件和硬件项目，从开源做起：每个项目是什么、还在不在维护、代码、权重、数据和硬件分别能不能商用、能和哪些机器人一起用。",
-               "A map of embodied AI software and hardware, starting with open source: what each project is, whether it is maintained, whether its code, weights, data and hardware allow commercial use, and which robots it works with."), "",
+             TAGLINE[i], "",
+             t("从开源项目做起，逐个说明：是什么、还在不在维护、代码、权重、数据和硬件分别能不能商用，能和哪些机器人一起用。",
+               "Starting with open source, it shows what each project is, whether it is maintained, whether its code, weights, data and hardware allow commercial use, and which robots it works with."), "",
              t(f"现有 {len(ps)} 个项目。", f"{len(ps)} projects so far."), "", t("## 从机器人开始找", "## Start from a robot"), ""]
         o += [f"- [{c['name']}](robots/{c['id']}.md) ({c['kind'][lang]})" for c in cs]
         o += ["", t("## 新增星标榜", "## Star gain ranking"), ""]

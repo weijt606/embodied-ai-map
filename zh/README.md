@@ -1,4 +1,4 @@
-# Embodied AI Map 具身智能地图
+# 具身智能地图 Embodied AI Map
 
 [![ZH](https://img.shields.io/badge/ZH-%E4%B8%AD%E6%96%87-dc2626?style=for-the-badge&labelColor=991b1b)](README.md)
 [![EN](https://img.shields.io/badge/EN-English-2563eb?style=for-the-badge&labelColor=1d4ed8)](../README.md)
@@ -6,7 +6,9 @@
 
 <img src="../assets/banner-zh.svg" alt="具身智能地图，机械臂的五个关节对应五类项目：模型 12、数据集 3、仿真器 5、框架和工具 9、硬件和 SDK 8" width="100%">
 
-盘点具身智能的软件和硬件项目，从开源做起：每个项目是什么、还在不在维护、代码、权重、数据和硬件分别能不能商用、能和哪些机器人一起用。
+具身智能项目的双语地图：代码、权重、数据和硬件的许可证，以及机器人兼容情况。
+
+从开源项目做起，逐个说明：是什么、还在不在维护、代码、权重、数据和硬件分别能不能商用，能和哪些机器人一起用。
 
 现有 37 个项目。
 
