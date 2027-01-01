@@ -15,7 +15,7 @@
 | 名称 | 支持程度 | 说明 | 依据 |
 | --- | --- | --- | --- |
 | SONIC (GEAR-SONIC) | 🟢 有现成权重 | NVIDIA 发布了 3 个 G1 权重。这是全身控制器，负责动作跟踪和遥操作，本身不会按语言指令做任务。 | [原文](https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/README.md) |
-| SONIC walk (sonic_walk) | 🟢 有现成权重 | 由 π0.5 微调而来，只做行走，由个人账号发布。LeRobot 文档给出仿真和实机步骤，只支持 29 自由度版。模型页标 Apache 2.0，它的底座却标 Gemma。 | [原文](https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/unitree_g1.mdx) |
+| SONIC walk (sonic_walk) | 🟢 有现成权重 | 由 π0.5 微调而来，只做行走，由个人账号发布。LeRobot 文档给出仿真和实机步骤，只支持 29 自由度版。模型页标 Apache 2.0，但底座模型标的是 Gemma。 | [原文](https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/unitree_g1.mdx) |
 | UnifoLM-VLA-0 | 🟢 有现成权重 | VLA-Base 权重用宇树 G1 数据训练，官方实机推理脚本直接加载它。换成自己的任务仍要微调。权重仅限非商用。 | [原文](https://github.com/unitreerobotics/unifolm-vla/blob/ff6c39aeb0454cfb95418c66aef40ca777f935c1/scripts/eval_scripts/run_real_eval_server.sh) |
 | UnifoLM-WMA-0 | 🟢 有现成权重 | Dual 权重的训练数据含一个 G1 任务（装相机），文档给出该任务的实机命令。其他任务要自己训练。代码仅限非商用，权重许可自相矛盾。 | [原文](https://github.com/unitreerobotics/unifolm-world-model-action/blob/3e198de68de55f93f24b3ad623dd499390aaee45/README.md) |
 | GR00T N1.7 + SONIC | 🔵 要先训练或微调 | NVIDIA 的 SONIC 流程覆盖采集、微调和部署，需要先微调。NVIDIA 另外公开了单一任务（抓放苹果）的 G1 权重，但我们没找到对应的实机运行步骤。 | [原文](https://github.com/NVIDIA/Isaac-GR00T/blob/83485ee431d67abd90f3d7032e917df368bef05f/README.md) |

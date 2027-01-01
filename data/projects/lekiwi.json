@@ -7,7 +7,7 @@
     "sigrobotics-uiuc"
   ],
   "summary": {
-    "zh": "带移动底盘的低成本操作机器人，LeRobot 支持。",
+    "zh": "低成本移动操作机器人，LeRobot 已支持。",
     "en": "A low-cost mobile manipulator supported by LeRobot."
   },
   "licenses": [

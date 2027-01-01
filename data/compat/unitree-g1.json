@@ -23,7 +23,7 @@
       "level": "ready",
       "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/unitree_g1.mdx",
       "note": {
-        "zh": "由 π0.5 微调而来，只做行走，由个人账号发布。LeRobot 文档给出仿真和实机步骤，只支持 29 自由度版。模型页标 Apache 2.0，它的底座却标 Gemma。",
+        "zh": "由 π0.5 微调而来，只做行走，由个人账号发布。LeRobot 文档给出仿真和实机步骤，只支持 29 自由度版。模型页标 Apache 2.0，但底座模型标的是 Gemma。",
         "en": "A π0.5 fine-tune for walking only, published from a personal account. LeRobot documents simulation and on-robot steps. 29-DoF version only. The model page says Apache 2.0, while its base model is labelled Gemma."
       }
     },

@@ -151,8 +151,8 @@ def pages(ps, cs, history, ms):
         board = gains(history)
         if board:
             by = {p["id"]: p for p in ps}; cat = {c[0]: t(c[1], c[2]) for c in CATS}
-            o += [t(f"按 {board[0]} 到 {board[1]} 的净新增星数排列，取前 10 名。", f"Top 10 by net stars gained from {board[0]} to {board[1]}."), "",
-                  t("| 名次 | 项目 | 类别 | 新增 | 总星数 |", "| Rank | Project | Category | Gained | Stars |"), "| ---: | --- | --- | ---: | ---: |"]
+            o += [t(f"按 {board[0]} 到 {board[1]} 的净增星标数排序，取前 10 名。", f"Top 10 by net stars gained from {board[0]} to {board[1]}."), "",
+                  t("| 名次 | 项目 | 类别 | 新增 | 总星标数 |", "| Rank | Project | Category | Gained | Stars |"), "| ---: | --- | --- | ---: | ---: |"]
             o += [f"| {n} | [{by[pid]['name']}](https://github.com/{by[pid]['repo']}) | {cat[by[pid]['category']]} | {g:+,} | {by[pid]['snapshot']['stars']:,} |"
                   for n, (pid, g) in enumerate([r for r in board[2] if r[0] in by and r[1] > 0][:10], 1)]
         elif history:
@@ -160,7 +160,7 @@ def pages(ps, cs, history, ms):
         o += ["", t("星标反映关注度，不代表质量、安全或适用性。", "Stars show attention, not quality, safety or fit.")]
         for cid, zh, en in CATS:
             rows = sorted((p for p in ps if p["category"] == cid), key=lambda p: -p["snapshot"]["stars"])
-            o += ["", f"## {t(zh, en)}", "", t("| 项目 | 简介 | 能否商用 | 状态 | 星数 |", "| Project | What it is | Commercial use | Status | Stars |"), "| --- | --- | --- | --- | ---: |"]
+            o += ["", f"## {t(zh, en)}", "", t("| 项目 | 简介 | 能否商用 | 状态 | 星标数 |", "| Project | What it is | Commercial use | Status | Stars |"), "| --- | --- | --- | --- | ---: |"]
             for p in rows:
                 use = "<br>".join(f"{SCOPE[l['scope']][i]}{t('：', ': ')}{USE[l['commercial']][i]}" for l in p["licenses"])
                 o.append(f"| [{p['name']}](https://github.com/{p['repo']}) | {p['summary'][lang]} | {use} | {STATUS[status(p)][i]} | {p['snapshot']['stars']:,} |")
@@ -170,10 +170,10 @@ def pages(ps, cs, history, ms):
               t("- “能否商用”是我们对许可证的理解，不是法律意见，使用前请读原文。标“可商用”的也要遵守署名等条款。", "- \"Commercial use\" is our reading of each licence, not legal advice. Read the original first. \"Yes\" still means following its terms, such as attribution."),
               t("- 收录标准：代码、权重、数据或硬件设计至少有一项公开。公开不等于开源：有些项目禁止商用，有些没写许可证，请看许可证明细。", "- We list projects that publish at least one of these: code, weights, data or hardware designs. Public does not always mean open source: some projects forbid commercial use and some state no licence; see the licence details."),
               t("- 我们没有逐一追查训练数据和底座模型的许可，只在发现问题时写明。", "- We do not trace the licences of all training data and base models; we note problems where we found them."),
-              t("- 各类项目按星数排列，不代表推荐或质量排名。收录也不代表认可。", "- Projects are sorted by stars. That is not a recommendation or a quality ranking. Listing is not an endorsement."),
+              t("- 各类项目按星标数排序，不代表推荐，也不代表质量高低。收录也不代表认可。", "- Projects are sorted by stars. That is not a recommendation or a quality ranking. Listing is not an endorsement."),
               t("- 兼容关系只说明文档里写了支持，不代表安全，也不代表我们实测过。机器人可能伤人，上电前请按厂商要求做好防护。", "- Compatibility means the documentation says so. It does not mean safe, or tested by us. Robots can injure people: follow the maker's safety instructions."),
               t("- 状态按仓库默认分支最后一次提交计算：半年内为活跃，半年到一年为更新放缓。", "- Status comes from the last commit on the default branch: active within six months, slow within a year."),
-              t(f"- 星数和状态更新日期：{max(p['snapshot']['date'] for p in ps)}，每周自动更新。", f"- Stars and status updated: {max(p['snapshot']['date'] for p in ps)}, refreshed automatically every week."),
+              t(f"- 星标数和状态更新日期：{max(p['snapshot']['date'] for p in ps)}，每周自动更新。", f"- Stars and status updated: {max(p['snapshot']['date'] for p in ps)}, refreshed automatically every week."),
               t(f"- 许可证和兼容资料核实日期：{max(p['checked'] for p in ps)}。", f"- Licences and compatibility checked: {max(p['checked'] for p in ps)}."),
               t("- 各项目的名称和商标归其所有者，本项目与它们没有隶属或合作关系。", "- Names and trademarks belong to their owners. This project is not affiliated with them."),
               t("- 完整说明见[免责声明](DISCLAIMER.md)。", "- See the full [disclaimer](DISCLAIMER.md)."),
