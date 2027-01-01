@@ -1,0 +1,10 @@
+{
+  // Static site on Cloudflare Workers. Build command: python3 scripts/web.py --release
+  "name": "embodied-ai-map",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./_site", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "embodiedaimap.dev", "custom_domain": true }],
+  // Serve the site only on its own domain.
+  "workers_dev": false,
+  "preview_urls": false
+}

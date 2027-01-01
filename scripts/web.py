@@ -3,19 +3,19 @@
 
 python3 scripts/web.py          build
 python3 scripts/web.py --serve  build, then preview on http://127.0.0.1:8765
-python3 scripts/web.py --release  build for the public site; stops if operator.json is missing
+python3 scripts/web.py --release  build for the public site; stops if the legal notice is missing
 
-operator.json is never committed. It holds the legal notice:
-{"name": "", "address": ["", ""], "email": "", "host": {"name": "", "privacy": "https://"}}
+The legal notice is never committed. It comes from the OPERATOR_JSON variable or from operator.json:
+{"name": "", "address": ["", ""], "email": ""}
 """
-import functools, hashlib, html, http.server, json, re, shutil, sys
+import functools, hashlib, html, http.server, json, os, re, shutil, sys
 from build import CATS, KIND, LANGS, LEVEL, NAME, ROOT, SCOPE, STATUS, TAGLINE, USE, gains, load, status
 
 SITE = "https://embodiedaimap.dev"
 REPO = "https://github.com/weijt606/embodied-ai-map"
 OUT = ROOT / "_site"
 LEGAL_DATE = "2027-01-01"  # change together with the text of terms() or privacy()
-OPERATOR = json.loads((ROOT / "operator.json").read_text("utf-8")) if (ROOT / "operator.json").exists() else None
+OPERATOR = json.loads(os.environ.get("OPERATOR_JSON") or ((ROOT / "operator.json").read_text("utf-8") if (ROOT / "operator.json").exists() else "null"))
 e = functools.partial(html.escape, quote=True)
 JOINTS = {"model": (15.1, 55.19, 8.71), "dataset": (30.41, 37.33, 7.91), "simulator": (45.09, 53.2, 7.05), "framework": (58.67, 37.04, 6.4), "hardware": (71.52, 50.63, 5.76)}  # left, top and width in percent of the stage, rest pose
 ZH_LICENCE = {"Not stated": "未说明", "Varies by model": "各模型不同", "BSD-3-Clause (package metadata only)": "BSD-3-Clause（仅包元数据）", "Per package": "各软件包分别声明", "See model LICENSE": "见模型附带的 LICENSE"}
@@ -227,12 +227,14 @@ def terms(t):
 
 
 def privacy(t):
-    host = (OPERATOR or {}).get("host"); who = f'<a href="{e(host["privacy"])}">{e(host["name"])}</a>' if host else t("网站托管商", "our hosting provider")
+    cf = lambda text: f'<a href="https://www.cloudflare.com/privacypolicy/">{text}</a>'
     rows = [
         (t("我们不做什么", "What we do not do"), t("不需要注册，我们不设置 Cookie，不做访问统计，不投广告，也不在你的浏览器里存储数据。字体、图片和程序都由本站提供，打开页面不会请求其他网站。", "No accounts, no cookies set by us, no analytics and no advertising, and we store nothing in your browser. Fonts, images and scripts come from this site, so opening a page contacts no other website.")),
-        (t("访问日志", "Access logs"), t(f"为了传送页面和防范攻击，{who}会处理 IP 地址、浏览器类型、访问时间和所访问的网址。", f"To deliver pages and stop attacks, {who} processes your IP address, browser type, time of visit and the address you open."),
+        (t("访问日志", "Access logs"), t("网站托管在 Cloudflare。为了传送页面和防范攻击，它会处理 IP 地址、浏览器类型、访问时间和所访问的网址。流量可疑时，它可能设置安全所需的 Cookie。", "The site is hosted by Cloudflare. To deliver pages and stop attacks, it processes your IP address, browser type, time of visit and the address you open. It may set a cookie needed for security when traffic looks suspicious."),
+         t("连接失败时，浏览器可能向 Cloudflare 发送网络错误报告。Cloudflare 说明，它只用 IP 地址判断大致位置和网络，不会保存。", "If a connection fails, your browser may send Cloudflare a network error report. Cloudflare says it uses the IP address only to find the rough location and network, and does not store it."),
          t("法律依据是 GDPR 第 6 条第 1 款 (f) 项：安全、稳定地运行网站。", "The legal basis is GDPR Article 6(1)(f): running the site safely and reliably.")),
-        (t("搜索和筛选", "Search and filters"), t("筛选在你的浏览器里完成。条件会写进网址，方便分享；刷新页面、切换语言或打开分享的链接时，网址会随请求发给托管商。请不要在搜索框里填写个人信息。", "Filtering happens in your browser. Your choices are added to the page address so you can share it; when you reload, switch language or open such a link, that address reaches the host. Please do not type personal data into the search box.")),
+        (t("数据传输到欧盟以外", "Transfers outside the EU"), t("Cloudflare 是美国公司，数据可能在欧盟以外处理。它声明依据欧盟-美国数据隐私框架的认证传输数据，认证失效时改用标准合同条款。详见 ", "Cloudflare is a US company, so data may be processed outside the EU. It states that it relies on its EU-US Data Privacy Framework certification and, if that lapses, on standard contractual clauses. See the ") + cf(t("Cloudflare 隐私政策", "Cloudflare privacy policy")) + t("。", ".")),
+        (t("搜索和筛选", "Search and filters"), t("筛选在你的浏览器里完成。条件会写进网址，方便分享；刷新页面、切换语言或打开分享的链接时，网址会随请求发给 Cloudflare。请不要在搜索框里填写个人信息。", "Filtering happens in your browser. Your choices are added to the page address so you can share it; when you reload, switch language or open such a link, that address reaches Cloudflare. Please do not type personal data into the search box.")),
         (t("外部链接", "Links to other sites"), t("打开 GitHub、Hugging Face 等链接后，适用对方的隐私政策。在 GitHub 提交的内容是公开的。", "Once you open a link to GitHub, Hugging Face or another site, its own policy applies. Anything you submit on GitHub is public.")),
         (t("你的权利", "Your rights"), t("根据 GDPR，你可以要求查阅、更正、删除或限制处理你的个人数据，也可以向数据保护机构投诉。", "Under the GDPR you can ask for access, correction, deletion or restriction of your personal data, and you can complain to a data protection authority."),
          t("<b>你有权基于自身情况，随时反对依据第 6 条第 1 款 (f) 项进行的处理。</b>", "<b>You can object at any time, on grounds relating to your situation, to processing based on Article 6(1)(f).</b>"))]
@@ -247,7 +249,7 @@ def imprint(t):
 
 
 def main():
-    if "--release" in sys.argv and not OPERATOR: sys.exit("operator.json is missing: the public site needs a legal notice")
+    if "--release" in sys.argv and not OPERATOR: sys.exit("No legal notice: set OPERATOR_JSON or add operator.json")
     ps, cs = load(); history = json.loads((ROOT / "data/stars.json").read_text("utf-8"))
     ms = {m["id"]: m for m in json.loads((ROOT / "data/maintainers.json").read_text("utf-8"))}; ids = {p["id"] for p in ps}
     for p in ps: p["who"] = [n for m in p["maintainers"] for n in ms[m]["name"].values()]
@@ -268,7 +270,7 @@ def main():
     alt = lambda p: "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{x}{p}"/>' for h, x in (("en", ""), ("zh-Hans", "/zh")))
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(f"<url><loc>{SITE}{x}{p}</loc>{alt(p)}</url>\n" for p in dict.fromkeys(paths) for x in ("", "/zh")) + "</urlset>\n", "utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", "utf-8")
-    print(f"built {len(paths)} pages" + ("" if OPERATOR else ", without a legal notice (operator.json)"))
+    print(f"built {len(paths)} pages" + ("" if OPERATOR else ", without a legal notice"))
 
 
 if __name__ == "__main__":
