@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "To cite this project, use the details below and add the date you accessed it. For a licence or compatibility claim, also cite the original source we link to."
+title: "Embodied AI Map"
+type: dataset
+authors:
+  - name: "weijt606"
+  - name: "Embodied AI Map contributors"
+url: "https://embodiedaimap.dev"
+repository-code: "https://github.com/weijt606/embodied-ai-map"
+license: MIT
+abstract: "A bilingual map of embodied AI projects: licences for code, weights, data and hardware, plus robot compatibility."
+keywords:
+  - embodied AI
+  - robotics
+  - open source
+  - licences
