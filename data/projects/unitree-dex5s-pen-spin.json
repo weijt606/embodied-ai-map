@@ -15,8 +15,8 @@
       "commercial": "yes",
       "source": "https://github.com/unitreerobotics/unitree_dex5s_pen_spin/blob/3f11f6ecd60caf33df4acaa15f22f1a0933143ef/LICENSE",
       "note": {
-        "zh": "仅指本项目自己的代码。实机部署流程要用 FoundationPose 识别笔的位置，仓库附带的 FoundationPose 许可只允许非商用。",
-        "en": "This covers the project's own code only. On-robot deployment uses FoundationPose to track the pen, and the FoundationPose licence included in the repository allows only non-commercial use."
+        "zh": "仅指本项目自己的代码。实机部署要另装 FoundationPose：仓库附带的许可只允许非商用，部署文档却指向 NVIDIA 另一个采用 Apache 2.0 的实现，其权重采用 NVIDIA Open Model License。商用前请逐一核对。",
+        "en": "This covers the project's own code only. On-robot deployment also needs FoundationPose: the licence included here is non-commercial, but the deployment guide points to a separate NVIDIA implementation under Apache 2.0, with weights under the NVIDIA Open Model License. Check each before commercial use."
       }
     },
     {

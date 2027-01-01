@@ -99,9 +99,9 @@ def pages(ps, cs, history):
             o += [t(f"按 {board[0]} 到 {board[1]} 的净新增星数排列，取前 10 名。", f"Top 10 by net stars gained from {board[0]} to {board[1]}."), "",
                   t("| 名次 | 项目 | 类别 | 新增 | 总星数 |", "| Rank | Project | Category | Gained | Stars |"), "| ---: | --- | --- | ---: | ---: |"]
             o += [f"| {n} | [{by[pid]['name']}](https://github.com/{by[pid]['repo']}) | {cat[by[pid]['category']]} | {g:+,} | {by[pid]['snapshot']['stars']:,} |"
-                  for n, (pid, g) in enumerate([r for r in board[2] if r[0] in by][:10], 1)]
+                  for n, (pid, g) in enumerate([r for r in board[2] if r[0] in by and r[1] > 0][:10], 1)]
         elif history:
-            o.append(t(f"从 {history[-1]['date']} 开始记录，约一周后公布第一期。", f"Recording started on {history[-1]['date']}. The first ranking follows about a week later."))
+            o.append(t(f"从 {history[0]['date']} 开始记录，约一周后公布第一期。", f"Recording started on {history[0]['date']}. The first ranking follows about a week later."))
         o += ["", t("星标反映关注度，不代表质量、安全或适用性。", "Stars show attention, not quality, safety or fit.")]
         for cid, zh, en in CATS:
             rows = sorted((p for p in ps if p["category"] == cid), key=lambda p: -p["snapshot"]["stars"])

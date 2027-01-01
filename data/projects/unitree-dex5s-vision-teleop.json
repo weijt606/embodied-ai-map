@@ -15,8 +15,8 @@
       "commercial": "yes",
       "source": "https://github.com/unitreerobotics/unitree_dex5s_vision_teleop/blob/0f03004a27989426322119fad9180624e1605288/README.md",
       "note": {
-        "zh": "控制实物手还需要宇树的闭源硬件桥接程序，仓库不包含。可选的 HaMeR 后端依赖 MANO 手部模型，后者另有许可。",
-        "en": "Controlling a physical hand also needs Unitree's closed-source hardware bridge, which is not included. The optional HaMeR backend requires the MANO hand model, which has its own licence."
+        "zh": "控制实物手还需要宇树的闭源硬件桥接程序，仓库不包含。HaMeR 后端依赖 MANO 手部模型，后者另有许可；也可以改用 MediaPipe 后端。",
+        "en": "Controlling a physical hand also needs Unitree's closed-source hardware bridge, which is not included. The HaMeR backend requires the MANO hand model, which has its own licence; a MediaPipe backend is also available."
       }
     }
   ],

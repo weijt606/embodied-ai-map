@@ -33,7 +33,7 @@
 | [Galaxea G0.5](https://github.com/OpenGalaxea/GalaxeaVLA) | 星海图的 VLA 模型，提供 SO-100/101 现成权重和部署脚本。 | 代码：不可商用<br>权重：不可商用 | 活跃 | 838 |
 | [X-VLA](https://github.com/2toinf/X-VLA) | 用少量可学习参数适配不同机器人，已接入 LeRobot。 | 代码：可商用<br>权重：可商用 | 活跃 | 769 |
 | [UnifoLM-VLA-0](https://github.com/unitreerobotics/unifolm-vla) | 宇树面向人形机器人操作的 VLA 模型，附 12 个 G1 数据集。 | 代码：不明确<br>权重：不可商用<br>数据：有条件 | 更新放缓 | 663 |
-| [Pen spinning in beating-neural-nets](https://github.com/Trinkle23897/beating-neural-nets) | 不用神经网络的 Dex5s 转笔程序，由编程智能体生成，只在仿真里测过。仓库还包含与机器人无关的实验，星数按整个仓库计。 | 代码：不明确 | 活跃 | 480 |
+| [Pen spinning in beating-neural-nets](https://github.com/Trinkle23897/beating-neural-nets) | 不用神经网络的 Dex5s 转笔程序，借助编程智能体编写，只在仿真里测过。仓库还包含与机器人无关的实验，星数按整个仓库计。 | 代码：不明确 | 活跃 | 480 |
 | [Unitree Dex5s Pen Spin](https://github.com/unitreerobotics/unitree_dex5s_pen_spin) | 让宇树 Dex5s 灵巧手转笔的强化学习策略，附权重、仿真和实机部署代码。 | 代码：可商用<br>权重：可商用 | 活跃 | 120 |
 
 ## 数据集
