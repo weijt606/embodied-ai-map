@@ -18,6 +18,16 @@
         "zh": "",
         "en": ""
       }
+    },
+    {
+      "scope": "weights",
+      "license": "Varies by model",
+      "commercial": "unclear",
+      "source": "https://github.com/RLinf/RLinf/blob/ddb24157b2c94f74a145d2c7ba739df7b9561f9c/README.md",
+      "note": {
+        "zh": "核实当日，RLinf 在 Hugging Face 公开的 113 个模型中有 69 个没有许可标签，其余标 MIT 或 Apache 2.0。底座许可可能另有限制，请逐个核对。",
+        "en": "On the day we checked, 69 of the 113 public RLinf models on Hugging Face had no licence label; the rest were labelled MIT or Apache 2.0. Base models may add their own restrictions. Check each one."
+      }
     }
   ],
   "snapshot": {

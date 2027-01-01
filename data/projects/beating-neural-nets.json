@@ -1,0 +1,29 @@
+{
+  "id": "beating-neural-nets",
+  "repo": "Trinkle23897/beating-neural-nets",
+  "category": "model",
+  "name": "Pen spinning in beating-neural-nets",
+  "maintainer": "Jiayi Weng / 翁家翌",
+  "summary": {
+    "zh": "控制器不含神经网络的 Dex5s 转笔程序，借助编程智能体编写，只在仿真里测过。仓库还包含与机器人无关的实验，星数按整个仓库计。",
+    "en": "A pen-spinning program for the Dex5s hand whose controller contains no neural network, written with a coding agent and tested only in simulation. The repository also holds experiments unrelated to robots, and its stars cover all of them."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Not stated",
+      "commercial": "unclear",
+      "source": "https://github.com/Trinkle23897/beating-neural-nets/blob/534a76f5f96d96003623579c8688f964e093af1e/unitree/README.md",
+      "note": {
+        "zh": "仓库没有给作者自己的代码写许可证；unitree/licenses 里的两份 BSD-3-Clause 只对应所用的宇树项目和机器人模型。",
+        "en": "The repository states no licence for the author's own code. The two BSD-3-Clause files in unitree/licenses cover the Unitree project and robot model it uses."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 480,
+    "last_commit": "2027-01-01"
+  },
+  "checked": "2027-01-01"
+}

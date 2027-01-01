@@ -18,6 +18,16 @@
         "zh": "",
         "en": ""
       }
+    },
+    {
+      "scope": "weights",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/LICENCE",
+      "note": {
+        "zh": "指仓库自带的三个 G1 策略文件（ONNX）。仓库没有为它们另写许可，这里按仓库许可处理。",
+        "en": "Covers the three G1 policy files (ONNX) in the repository. No separate licence is given for them, so we apply the repository licence."
+      }
     }
   ],
   "snapshot": {

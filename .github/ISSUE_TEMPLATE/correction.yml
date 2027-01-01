@@ -1,0 +1,37 @@
+name: Correction / 纠错
+description: Report a wrong licence, compatibility level, link or description. / 报告许可证、兼容等级、链接或描述的错误。
+title: "Correction: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Please do not include personal data, credentials or confidential material.
+        issue 是公开的，请不要填写个人信息、密钥或保密材料。
+  - type: input
+    id: project
+    attributes:
+      label: Project or page / 项目或页面
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and what should it say? / 哪里有误，应该怎么写？
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source / 官方来源
+      description: A link to the licence, README, documentation or model page. / 许可证、README、文档或模型页的链接。
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Do you work on this project? / 你参与这个项目吗？
+      options:
+        - "No / 否"
+        - "Yes / 是"
+    validations:
+      required: true

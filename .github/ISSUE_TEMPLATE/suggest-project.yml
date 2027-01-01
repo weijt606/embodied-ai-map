@@ -1,0 +1,37 @@
+name: Suggest a project / 推荐项目
+description: Suggest an embodied AI project with public code, weights, data or hardware designs. / 推荐公开了代码、权重、数据或硬件设计的具身智能项目。
+title: "Suggest: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Please do not include personal data, credentials or confidential material.
+        issue 是公开的，请不要填写个人信息、密钥或保密材料。
+  - type: input
+    id: repo
+    attributes:
+      label: Repository link / 仓库链接
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is it, in one factual sentence? / 用一句事实说明它是什么
+    validations:
+      required: true
+  - type: textarea
+    id: licences
+    attributes:
+      label: Licences, with links / 许可证和链接
+      description: List code, weights, data and hardware separately if they differ. / 代码、权重、数据和硬件的许可不同时请分开写。
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Do you work on this project? / 你参与这个项目吗？
+      options:
+        - "No / 否"
+        - "Yes / 是"
+    validations:
+      required: true

@@ -11,7 +11,7 @@ USE = {"yes": ("可商用", "Yes"), "conditional": ("有条件", "With condition
 SCOPE = {"code": ("代码", "Code"), "weights": ("权重", "Weights"), "data": ("数据", "Data"), "assets": ("资产", "Assets"), "hardware": ("硬件", "Hardware")}
 LEVEL = {"ready": ("🟢 有现成权重", "🟢 Checkpoint available"), "tutorial": ("🔵 要先训练或微调", "🔵 Needs training or fine-tuning"),
          "sim": ("🟣 仿真", "🟣 Simulation"), "third": ("🟡 第三方实现", "🟡 Third-party"), "none": ("⚪ 未找到资料", "⚪ Nothing found")}
-STATUS = {"active": ("活跃", "Active"), "slow": ("更新放缓", "Slow"), "stale": ("超过一年没更新", "No commits for a year"), "discontinued": ("已停止运营", "Discontinued")}
+STATUS = {"active": ("活跃", "Active"), "slow": ("更新放缓", "Slow"), "stale": ("超过一年没更新", "No commits for a year"), "discontinued": ("据报道已停止运营", "Reported closed")}
 LANGS = ["zh", "en"]
 MOVING = re.compile(r"https://((www\.)?github\.com|raw\.githubusercontent\.com|huggingface\.co|hf\.co)/(?!.*/[0-9a-f]{40}([/#?]|$))")  # not pinned to a commit
 
@@ -70,7 +70,19 @@ def status(p):
     return "active" if days <= 180 else "slow" if days <= 365 else "stale"
 
 
-def pages(ps, cs):
+def gains(history):
+    """Newest snapshot against the latest one at least six days older; None until both exist."""
+    d = datetime.date.fromisoformat
+    if not history: return None
+    new = history[-1]
+    old = [h for h in history if (d(new["date"]) - d(h["date"])).days >= 6]
+    if not old: return None
+    old = old[-1]
+    rows = [(i, n - old["stars"][i]) for i, n in new["stars"].items() if i in old["stars"]]
+    return old["date"], new["date"], sorted(rows, key=lambda r: (-r[1], r[0]))
+
+
+def pages(ps, cs, history):
     out = {}
     for i, lang in enumerate(LANGS):
         z = lang == "zh"; t = lambda zh, en: zh if z else en
@@ -80,6 +92,17 @@ def pages(ps, cs):
                "A map of embodied AI software and hardware, starting with open source: what each project is, whether it is maintained, whether its code, weights, data and hardware allow commercial use, and which robots it works with."), "",
              t(f"现有 {len(ps)} 个项目。", f"{len(ps)} projects so far."), "", t("## 从机器人开始找", "## Start from a robot"), ""]
         o += [f"- [{c['name']}](robots/{c['id']}.md) ({c['kind'][lang]})" for c in cs]
+        o += ["", t("## 新增星标榜", "## Star gain ranking"), ""]
+        board = gains(history)
+        if board:
+            by = {p["id"]: p for p in ps}; cat = {c[0]: t(c[1], c[2]) for c in CATS}
+            o += [t(f"按 {board[0]} 到 {board[1]} 的净新增星数排列，取前 10 名。", f"Top 10 by net stars gained from {board[0]} to {board[1]}."), "",
+                  t("| 名次 | 项目 | 类别 | 新增 | 总星数 |", "| Rank | Project | Category | Gained | Stars |"), "| ---: | --- | --- | ---: | ---: |"]
+            o += [f"| {n} | [{by[pid]['name']}](https://github.com/{by[pid]['repo']}) | {cat[by[pid]['category']]} | {g:+,} | {by[pid]['snapshot']['stars']:,} |"
+                  for n, (pid, g) in enumerate([r for r in board[2] if r[0] in by and r[1] > 0][:10], 1)]
+        elif history:
+            o.append(t(f"从 {history[0]['date']} 开始记录，约一周后公布第一期。", f"Recording started on {history[0]['date']}. The first ranking follows about a week later."))
+        o += ["", t("星标反映关注度，不代表质量、安全或适用性。", "Stars show attention, not quality, safety or fit.")]
         for cid, zh, en in CATS:
             rows = sorted((p for p in ps if p["category"] == cid), key=lambda p: -p["snapshot"]["stars"])
             o += ["", f"## {t(zh, en)}", "", t("| 项目 | 简介 | 能否商用 | 状态 | 星数 |", "| Project | What it is | Commercial use | Status | Stars |"), "| --- | --- | --- | --- | ---: |"]
@@ -94,7 +117,8 @@ def pages(ps, cs):
               t("- 各类项目按星数排列，不代表推荐或质量排名。收录也不代表认可。", "- Projects are sorted by stars. That is not a recommendation or a quality ranking. Listing is not an endorsement."),
               t("- 兼容关系只说明文档里写了支持，不代表安全，也不代表我们实测过。机器人可能伤人，上电前请按厂商要求做好防护。", "- Compatibility means the documentation says so. It does not mean safe, or tested by us. Robots can injure people: follow the maker's safety instructions."),
               t("- 状态按仓库默认分支最后一次提交计算：半年内为活跃，半年到一年为更新放缓。", "- Status comes from the last commit on the default branch: active within six months, slow within a year."),
-              t(f"- 数据核实日期：{max(p['checked'] for p in ps)}。", f"- Data checked: {max(p['checked'] for p in ps)}."),
+              t(f"- 星数和状态更新日期：{max(p['snapshot']['date'] for p in ps)}，每周自动更新。", f"- Stars and status updated: {max(p['snapshot']['date'] for p in ps)}, refreshed automatically every week."),
+              t(f"- 许可证和兼容资料核实日期：{max(p['checked'] for p in ps)}。", f"- Licences and compatibility checked: {max(p['checked'] for p in ps)}."),
               t("- 各项目的名称和商标归其所有者，本项目与它们没有隶属或合作关系。", "- Names and trademarks belong to their owners. This project is not affiliated with them."),
               t("- 完整说明见[免责声明](DISCLAIMER.md)。", "- See the full [disclaimer](DISCLAIMER.md)."),
               "", t("发现错误或想推荐项目，见[贡献说明](CONTRIBUTING.md)。本仓库采用 [MIT 许可](../LICENSE)，被收录的项目各有自己的许可证。", "To report a mistake or suggest a project, see [Contributing](CONTRIBUTING.md). This repository is under the [MIT licence](LICENSE); the projects listed have their own licences.")]
@@ -102,7 +126,7 @@ def pages(ps, cs):
         o = [f"# {t('许可证明细', 'Licence details')}", "", switch(lang, "licenses.md"), "", t("以下是我们对许可证的理解，不是法律意见，以原文为准。见[免责声明](DISCLAIMER.md)。", "This is our reading of each licence, not legal advice. The original text prevails. See the [disclaimer](DISCLAIMER.md)."), "", t("| 项目 | 范围 | 许可证 | 能否商用 | 说明 |", "| Project | Scope | Licence | Commercial use | Notes |"), "| --- | --- | --- | --- | --- |"]
         for p in sorted(ps, key=lambda p: p["name"].lower()):
             for l in p["licenses"]:
-                lic = l["license"] if not z else {"Not stated": "未说明", "Per package": "各软件包分别声明", "See model LICENSE": "见模型附带的 LICENSE"}.get(l["license"], l["license"])
+                lic = l["license"] if not z else {"Not stated": "未说明", "Varies by model": "各模型不同", "BSD-3-Clause (package metadata only)": "BSD-3-Clause（仅包元数据）", "Per package": "各软件包分别声明", "See model LICENSE": "见模型附带的 LICENSE"}.get(l["license"], l["license"])
                 o.append(f"| {p['name']} | {SCOPE[l['scope']][i]} | [{lic}]({l['source']}) | {USE[l['commercial']][i]} | {l['note'][lang]} |")
         notes = [p for p in ps if p.get("notice")]
         if notes: o += ["", t("## 项目状态说明", "## Project status notes"), ""] + [f"- **{p['name']}**{t('：', ': ')}{p['notice'][lang]} [{t('来源', 'Source')}]({p['notice']['source']})" for p in notes]
@@ -124,10 +148,11 @@ def pages(ps, cs):
 
 if __name__ == "__main__":
     ps, cs = load()
+    history = json.loads((ROOT / "data/stars.json").read_text("utf-8"))
     bad = validate(ps, cs)
     if bad: sys.exit("\n".join(bad))
     old = []
-    for name, body in pages(ps, cs).items():
+    for name, body in pages(ps, cs, history).items():
         f = ROOT / name
         if "--check" in sys.argv:
             if not f.exists() or f.read_text("utf-8") != body: old.append(name)
