@@ -40,7 +40,8 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
         data.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n, "name": a, "item": SITE + b} for n, (a, b) in enumerate([(NAME[t.i], t.pre + "/"), *crumbs], 1)]})
     ld = "".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("<", "\\u003c") + "</script>" for d in data)
     nav = [(t.pre + "/#projects", t("项目", "Projects")), (t.pre + "/#robots", t("机器人", "Robots")), (t.pre + "/stars/", t("星标榜", "Star gains")), (t.pre + "/about/", t("说明", "About"))]
-    here = ' aria-current="page"'
+    here = ' aria-current="page"'; part = {"projects": "/#projects", "robots": "/#robots"}.get(path.split("/")[1], path)
+    items = "".join(f'<a href="{h}"{here if h == t.pre + part else ""}>{n}</a>' for h, n in nav)
     switch = f'<a class="lang" href="{"" if t.pre else "/zh"}{path}" lang="{t("en", "zh-Hans")}" hreflang="{t("en", "zh-Hans")}" aria-label="{t("Switch to English", "切换到中文")}">{t("EN", "中文")}</a>'
     links = lambda title, rows: f'<nav aria-label="{title}"><h2>{title}</h2>' + "".join(f'<a href="{h}">{n}</a>' for h, n in rows) + "</nav>"
     legal = [(t.pre + "/terms/", t("使用条款", "Terms")), (t.pre + "/privacy/", t("隐私说明", "Privacy"))] + ([(t.pre + "/imprint/", t("法律声明（Impressum）", "Legal notice (Impressum)"))] if OPERATOR else [])
@@ -66,15 +67,21 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset('style.css')}">
+<script src="{asset('site.js')}" defer></script>
 {ld}
 </head>
 <body>
 <a class="skip" href="#main">{t('跳到正文', 'Skip to content')}</a>
-<header class="bar"><div class="wrap">
+<header class="bar">
 <a class="brand" href="{t.pre}/">{ICON}<span>{NAME[t.i]}</span></a>
-<nav aria-label="{t('主导航', 'Main')}">{''.join(f'<a href="{h}"{here if h == t.pre + path else ""}>{n}</a>' for h, n in nav)}</nav>
+<nav class="links" aria-label="{t('主导航', 'Main')}">{items}</nav>
+<a class="find" href="{t.pre}/#projects" data-index="{asset(t('search-zh.json', 'search-en.json'))}" aria-label="{t('搜索', 'Search')}">{FIND}<span>{t('搜索', 'Search')}</span><kbd>⌘K</kbd></a>
+<a class="ib gh" href="{REPO}" aria-label="GitHub" title="GitHub">{GITHUB}</a>
 {switch}
-</div></header>
+<button type="button" class="ib burger" popovertarget="menu" aria-label="{t('菜单', 'Menu')}">{BURGER}</button>
+<nav id="menu" popover aria-label="{t('菜单', 'Menu')}">{items}<a href="{REPO}">GitHub</a></nav>
+</header>
+<dialog class="palette" aria-label="{t('搜索', 'Search')}"><label>{FIND}<input type="text" autocomplete="off" spellcheck="false" autofocus aria-label="{t('搜索', 'Search')}" placeholder="{t('搜索项目、厂商或机器人', 'Search projects, makers or robots')}"></label><ul></ul><p hidden>{t('没有找到，换个词试试。', 'Nothing found. Try another word.')}</p></dialog>
 <main id="main">
 {body}
 </main>
@@ -92,6 +99,10 @@ TILE = '<svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect
 # A robot in a high kick. ICON, without joints and belt ends, is for small sizes; MARK is for 48 px and up.
 MARK = TILE + '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#111" stroke-width="6.8" d="M19.4 25.6 11 30.6"/><path stroke="#fff" stroke-width="4.6" d="M19.4 25.6 11 30.6"/><path stroke="#111" stroke-width="6.4" d="M10.6 30.4 8.6 23"/><path stroke="#fff" stroke-width="4.2" d="M10.6 30.4 8.6 23"/><circle cx="8.2" cy="20.6" r="3.4" fill="#fff" stroke="none"/><path fill="#fff" stroke="none" d="M18.4 23.3Q24 20.4 30.8 22.5Q32.8 23.3 32.6 25.6L33.4 38Q33.4 41.6 30 41.8Q26.8 41.8 26 39L17.4 26.6Q16.6 24.3 18.4 23.3Z"/><path stroke="#111" stroke-width="8.6" d="M29.4 41 27 49"/><path stroke="#fff" stroke-width="6.4" d="M29.4 41 27 49"/><path stroke="#111" stroke-width="7.0" d="M27 49.6 29.4 57"/><path stroke="#fff" stroke-width="4.8" d="M27 49.6 29.4 57"/><path stroke="#fff" stroke-width="4.4" d="M29.6 58 35.4 58"/><path stroke="#111" stroke-width="8.6" d="M31.4 38.8 42.6 32.6"/><path stroke="#fff" stroke-width="6.4" d="M31.4 38.8 42.6 32.6"/><path stroke="#111" stroke-width="7.0" d="M43 32.2 53.4 21.4"/><path stroke="#fff" stroke-width="4.8" d="M43 32.2 53.4 21.4"/><path stroke="#fff" stroke-width="4.4" d="M52 17.6 57 22.6"/><path stroke="#111" stroke-width="6.8" d="M30.6 25.4 39.4 27.6"/><path stroke="#fff" stroke-width="4.6" d="M30.6 25.4 39.4 27.6"/><path stroke="#111" stroke-width="6.4" d="M39.8 27.2 43.4 19.8"/><path stroke="#fff" stroke-width="4.2" d="M39.8 27.2 43.4 19.8"/><circle cx="44" cy="17.4" r="3.4" fill="#fff" stroke="none"/><circle cx="27" cy="49.2" r="1.7" fill="#111" stroke="none"/><circle cx="42.8" cy="32.4" r="1.7" fill="#111" stroke="none"/><circle cx="39.6" cy="27.4" r="1.4" fill="#111" stroke="none"/><circle cx="10.8" cy="30.4" r="1.4" fill="#111" stroke="none"/><path stroke="#111" stroke-width="4.6" d="M26.4 36.6 33.4 35.6"/><path stroke="#ff5a14" stroke-width="1.9" d="M26.2 36.9 19 36.6M26.2 37.1 20.6 41.6"/><path stroke="#ff5a14" stroke-width="2.7" d="M26.4 36.6 33.2 35.6"/></g><g transform="rotate(-8 22 13)" stroke="none"><rect x="12" y="4.6" width="19.4" height="15" rx="6.8" fill="#fff"/><path fill="#ff5a14" d="M21.6 9h9.2q.6 1.4.6 3.1t-.6 3.1h-9.2a3.1 3.1 0 0 1 0-6.2z"/><circle cx="16.3" cy="12.2" r="1.7" fill="#111"/></g></svg>'
 ICON = TILE + '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#fff" stroke-width="5.6" d="M20 25 11 30.5 8.4 21"/><path stroke="#fff" stroke-width="5.6" d="M30 25 39.5 27.5 44 18"/><path fill="#fff" stroke="none" d="M18.4 23.3Q24 20.4 30.8 22.5Q32.8 23.3 32.6 25.6L33.4 38Q33.4 41.6 30 41.8Q26.8 41.8 26 39L17.4 26.6Q16.6 24.3 18.4 23.3Z"/><path stroke="#fff" stroke-width="6.6" d="M29.5 40 27 49.3 30 57.6 35 57.6"/><path stroke="#fff" stroke-width="6.6" d="M30 39 43 32.3 55 20"/><path stroke="#ff5a14" stroke-width="3.6" d="M26 36.8 33.6 35.7"/></g><g transform="rotate(-8 22 13)" stroke="none"><rect x="12" y="4.6" width="19.4" height="15" rx="6.8" fill="#fff"/><path fill="#ff5a14" d="M21.6 9h9.2q.6 1.4.6 3.1t-.6 3.1h-9.2a3.1 3.1 0 0 1 0-6.2z"/></g></svg>'
+
+FIND = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>'
+BURGER = '<svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11"/></svg>'
+GITHUB = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>'  # Simple Icons, CC0
 
 
 def verdict(t, k): return f'<span class="g {k}">{USE[k][t.i]}</span>'
@@ -256,6 +267,11 @@ def main():
     if OUT.exists(): shutil.rmtree(OUT)
     shutil.copytree(ROOT / "web", OUT, ignore=shutil.ignore_patterns("src"))
     for name, svg in (("icon", ICON), ("logo", MARK)): (OUT / f"{name}.svg").write_text(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1), "utf-8")
+    for t in (Lang("en"), Lang("zh")):  # search index, loaded when the search opens
+        low = lambda *x: " ".join(x).lower(); cat = {c[0]: t(c[1], c[2]) for c in CATS}
+        rows = [{"name": p["name"], "kind": cat[p["category"]], "url": f"{t.pre}/projects/{p['id']}/", "text": low(p["name"], p["repo"], *p["summary"].values(), *p["who"], cat[p["category"]])} for p in sorted(ps, key=lambda p: -p["snapshot"]["stars"])]
+        rows += [{"name": c["name"], "kind": t("机器人兼容表", "Robot compatibility"), "url": f"{t.pre}/robots/{c['id']}/", "text": low(c["name"], *c["kind"].values())} for c in cs]
+        (OUT / f"search-{t.lang}.json").write_text(json.dumps(rows, ensure_ascii=False), "utf-8")
     paths = []
     def put(t, path, text):
         f = OUT / (t.pre + path).lstrip("/") / "index.html"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(text, "utf-8"); paths.append(path)
