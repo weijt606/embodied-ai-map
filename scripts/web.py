@@ -43,9 +43,9 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
     here = ' aria-current="page"'; part = {"projects": "/#projects", "robots": "/#robots"}.get(path.split("/")[1], path)
     items = "".join(f'<a href="{h}"{here if h == t.pre + part else ""}>{n}</a>' for h, n in nav)
     switch = f'<a class="lang" href="{"" if t.pre else "/zh"}{path}" lang="{t("en", "zh-Hans")}" hreflang="{t("en", "zh-Hans")}" aria-label="{t("Switch to English", "切换到中文")}">{t("EN", "中文")}</a>'
-    links = lambda title, rows: f'<nav aria-label="{title}"><h2>{title}</h2>' + "".join(f'<a href="{h}">{n}</a>' for h, n in rows) + "</nav>"
+    links = lambda title, rows: f'<nav aria-label="{title}">' + "".join(f'<a href="{h}">{n}</a>' for h, n in rows) + "</nav>"
     legal = [(t.pre + "/terms/", t("使用条款", "Terms")), (t.pre + "/privacy/", t("隐私说明", "Privacy"))] + ([(t.pre + "/imprint/", t("法律声明（Impressum）", "Legal notice (Impressum)"))] if OPERATOR else [])
-    foot = links(t("浏览", "Browse"), nav) + links(t("参与", "Contribute"), [(REPO + "/issues/new?template=suggest-project.yml", t("推荐项目", "Suggest a project")), (REPO + "/issues/new?template=correction.yml", t("纠错", "Send a correction")), (REPO, "GitHub")]) + links(t("条款", "Legal"), legal)
+    foot = links(t("浏览", "Browse"), nav[:-1]) + links(t("参与", "Contribute"), [(REPO + "/issues/new?template=suggest-project.yml", t("推荐项目", "Suggest a project")), (REPO + "/issues/new?template=correction.yml", t("纠错", "Send a correction")), (REPO, "GitHub")]) + links(t("关于本站", "This site"), [nav[-1], *legal])
     return f"""<!DOCTYPE html>
 <html lang="{t('zh-Hans', 'en')}">
 <head>
@@ -83,7 +83,7 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 <a class="ib gh" href="{REPO}" aria-label="GitHub" title="GitHub">{GITHUB}</a>
 {switch}
 <button type="button" class="ib burger" popovertarget="menu" aria-label="{t('菜单', 'Menu')}">{BURGER}</button>
-<nav id="menu" popover aria-label="{t('菜单', 'Menu')}">{items}<a href="{REPO}">GitHub</a></nav>
+<nav id="menu" popover aria-label="{t('菜单', 'Menu')}">{items}<div>{switch}<a href="{REPO}">GitHub</a></div></nav>
 </header>
 <dialog class="palette" aria-label="{t('搜索', 'Search')}"><label>{FIND}<input type="text" autocomplete="off" spellcheck="false" autofocus aria-label="{t('搜索', 'Search')}" placeholder="{t('搜索项目、厂商或机器人', 'Search projects, makers or robots')}"></label><ul></ul><p hidden>{t('没有找到，换个词试试。', 'Nothing found. Try another word.')}</p></dialog>
 <main id="main">

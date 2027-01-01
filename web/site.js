@@ -1,7 +1,7 @@
 // Shared by every page: language link, menu and site search.
 (() => {
   // Switching language keeps the current filters and position.
-  document.querySelector('.lang').addEventListener('click', ev => { const a = ev.currentTarget; a.search = location.search; a.hash = location.hash; });
+  document.querySelectorAll('.lang').forEach(a => a.addEventListener('click', () => { a.search = location.search; a.hash = location.hash; }));
   document.querySelector('#menu').addEventListener('click', ev => { if (ev.target.closest('a')) ev.currentTarget.hidePopover(); });
 
   const open = document.querySelector('.find'), box = document.querySelector('.palette'), input = box.querySelector('input'), list = box.querySelector('ul'), none = box.querySelector('p');
