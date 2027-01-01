@@ -61,7 +61,7 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 <body>
 <a class="skip" href="#main">{t('跳到正文', 'Skip to content')}</a>
 <header class="bar"><div class="wrap">
-<a class="brand" href="{t.pre}/">{MARK}<span>{NAME[t.i]}</span></a>
+<a class="brand" href="{t.pre}/">{ICON}<span>{NAME[t.i]}</span></a>
 <nav aria-label="{t('主导航', 'Main')}">{''.join(f'<a href="{h}"{here if h == t.pre + path else ""}>{n}</a>' for h, n in nav)}</nav>
 <a class="lang" href="{other}" lang="{t('en', 'zh-Hans')}" hreflang="{t('en', 'zh-Hans')}">{t('English', '中文')}</a>
 </div></header>
@@ -77,7 +77,10 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 """
 
 
-MARK = '<svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#111"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="6" d="M25 25 30 39 27 49 31 58M30 39 43 32 56 21"/><path stroke-width="5" d="M25 26 37 27 42 19M25 26 13 31 9 22"/></g><rect x="13" y="6" width="17" height="14" rx="6" fill="#fff"/><rect x="18" y="10.5" width="12" height="5" rx="2.5" fill="#ff5a14"/></svg>'  # a robot mid-kick
+TILE = '<svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#111"/>'
+# A robot in a high kick. ICON, without joints and belt ends, is for small sizes; MARK is for 48 px and up.
+MARK = TILE + '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#111" stroke-width="6.8" d="M19.4 25.6 11 30.6"/><path stroke="#fff" stroke-width="4.6" d="M19.4 25.6 11 30.6"/><path stroke="#111" stroke-width="6.4" d="M10.6 30.4 8.6 23"/><path stroke="#fff" stroke-width="4.2" d="M10.6 30.4 8.6 23"/><circle cx="8.2" cy="20.6" r="3.4" fill="#fff" stroke="none"/><path fill="#fff" stroke="none" d="M18.4 23.3Q24 20.4 30.8 22.5Q32.8 23.3 32.6 25.6L33.4 38Q33.4 41.6 30 41.8Q26.8 41.8 26 39L17.4 26.6Q16.6 24.3 18.4 23.3Z"/><path stroke="#111" stroke-width="8.6" d="M29.4 41 27 49"/><path stroke="#fff" stroke-width="6.4" d="M29.4 41 27 49"/><path stroke="#111" stroke-width="7.0" d="M27 49.6 29.4 57"/><path stroke="#fff" stroke-width="4.8" d="M27 49.6 29.4 57"/><path stroke="#fff" stroke-width="4.4" d="M29.6 58 35.4 58"/><path stroke="#111" stroke-width="8.6" d="M31.4 38.8 42.6 32.6"/><path stroke="#fff" stroke-width="6.4" d="M31.4 38.8 42.6 32.6"/><path stroke="#111" stroke-width="7.0" d="M43 32.2 53.4 21.4"/><path stroke="#fff" stroke-width="4.8" d="M43 32.2 53.4 21.4"/><path stroke="#fff" stroke-width="4.4" d="M52 17.6 57 22.6"/><path stroke="#111" stroke-width="6.8" d="M30.6 25.4 39.4 27.6"/><path stroke="#fff" stroke-width="4.6" d="M30.6 25.4 39.4 27.6"/><path stroke="#111" stroke-width="6.4" d="M39.8 27.2 43.4 19.8"/><path stroke="#fff" stroke-width="4.2" d="M39.8 27.2 43.4 19.8"/><circle cx="44" cy="17.4" r="3.4" fill="#fff" stroke="none"/><circle cx="27" cy="49.2" r="1.7" fill="#111" stroke="none"/><circle cx="42.8" cy="32.4" r="1.7" fill="#111" stroke="none"/><circle cx="39.6" cy="27.4" r="1.4" fill="#111" stroke="none"/><circle cx="10.8" cy="30.4" r="1.4" fill="#111" stroke="none"/><path stroke="#111" stroke-width="4.6" d="M26.4 36.6 33.4 35.6"/><path stroke="#ff5a14" stroke-width="1.9" d="M26.2 36.9 19 36.6M26.2 37.1 20.6 41.6"/><path stroke="#ff5a14" stroke-width="2.7" d="M26.4 36.6 33.2 35.6"/></g><g transform="rotate(-8 22 13)" stroke="none"><rect x="12" y="4.6" width="19.4" height="15" rx="6.8" fill="#fff"/><path fill="#ff5a14" d="M21.6 9h9.2q.6 1.4.6 3.1t-.6 3.1h-9.2a3.1 3.1 0 0 1 0-6.2z"/><circle cx="16.3" cy="12.2" r="1.7" fill="#111"/></g></svg>'
+ICON = TILE + '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#fff" stroke-width="5.6" d="M20 25 11 30.5 8.4 21"/><path stroke="#fff" stroke-width="5.6" d="M30 25 39.5 27.5 44 18"/><path fill="#fff" stroke="none" d="M18.4 23.3Q24 20.4 30.8 22.5Q32.8 23.3 32.6 25.6L33.4 38Q33.4 41.6 30 41.8Q26.8 41.8 26 39L17.4 26.6Q16.6 24.3 18.4 23.3Z"/><path stroke="#fff" stroke-width="6.6" d="M29.5 40 27 49.3 30 57.6 35 57.6"/><path stroke="#fff" stroke-width="6.6" d="M30 39 43 32.3 55 20"/><path stroke="#ff5a14" stroke-width="3.6" d="M26 36.8 33.6 35.7"/></g><g transform="rotate(-8 22 13)" stroke="none"><rect x="12" y="4.6" width="19.4" height="15" rx="6.8" fill="#fff"/><path fill="#ff5a14" d="M21.6 9h9.2q.6 1.4.6 3.1t-.6 3.1h-9.2a3.1 3.1 0 0 1 0-6.2z"/></g></svg>'
 
 
 def verdict(t, k): return f'<span class="g {k}">{USE[k][t.i]}</span>'
@@ -185,7 +188,7 @@ def about(t, ps, ms):
         own = [p for p in ps if m["id"] in p["maintainers"]]
         links = t("、", ", ").join(f'<a href="{t.pre}/projects/{p["id"]}/">{e(p["name"])}</a>' for p in own)
         who += f'<li><a href="{e(m["url"])}">{e(m["name"][t.lang])}</a> <small>{KIND[m["type"]][t.i]}</small><span>{links}</span></li>'
-    body = f"""<article class="wrap detail"><h1>{t('说明', 'About')}</h1><p class="lead">{TAGLINE[t.i]}</p>
+    body = f"""<article class="wrap detail"><img class="logo" src="/logo.svg" alt="" width="112" height="112"><h1>{t('说明', 'About')}</h1><p class="lead">{TAGLINE[t.i]}</p>
 <h2>{t('怎么收录', 'What is listed')}</h2><p>{t('代码、权重、数据或硬件设计至少有一项公开的项目。公开不等于开源：有些项目禁止商用，有些没写许可证。个人和公司用同一标准。', 'Projects that publish at least one of these: code, weights, data or hardware designs. Public does not always mean open source: some forbid commercial use and some state no licence. Individuals and companies follow the same standard.')}</p>
 <p>{t('全部数据和依据都在', 'All data and sources are on')} <a href="{REPO}">GitHub</a>{t('，采用 MIT 许可。', ' under the MIT licence.')}</p>
 <h2 id="maintainers">{t('维护方', 'Maintainers')}</h2><p>{t('按英文名排序，不是排名，也不代表认可。', 'In alphabetical order. Not a ranking or an endorsement.')}</p><ul class="who">{who}</ul>
@@ -199,7 +202,7 @@ def main():
     for p in ps: p["who"] = [n for m in p["maintainers"] for n in ms[m]["name"].values()]
     if OUT.exists(): shutil.rmtree(OUT)
     shutil.copytree(ROOT / "web", OUT, ignore=shutil.ignore_patterns("src"))
-    (OUT / "icon.svg").write_text(MARK.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1), "utf-8")
+    for name, svg in (("icon", ICON), ("logo", MARK)): (OUT / f"{name}.svg").write_text(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1), "utf-8")
     paths = []
     def put(t, path, text):
         f = OUT / (t.pre + path).lstrip("/") / "index.html"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(text, "utf-8"); paths.append(path)
