@@ -5,8 +5,8 @@
   "name": "MuJoCo",
   "maintainer": "Google DeepMind",
   "summary": {
-    "zh": "通用物理仿真器，机器人研究里常用。",
-    "en": "A general-purpose physics simulator widely used in robotics research."
+    "zh": "通用物理仿真器，面向机器人等领域的研究和开发。",
+    "en": "A general-purpose physics simulator for research and development in robotics and other fields."
   },
   "licenses": [
     {

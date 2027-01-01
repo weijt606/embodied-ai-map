@@ -5,8 +5,8 @@
   "name": "Reachy Mini",
   "maintainer": "Pollen Robotics",
   "summary": {
-    "zh": "面向开发者的桌面表情机器人。",
-    "en": "An expressive desktop robot for developers."
+    "zh": "面向开发者的桌面机器人。",
+    "en": "A desktop robot for developers."
   },
   "licenses": [
     {

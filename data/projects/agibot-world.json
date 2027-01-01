@@ -25,15 +25,15 @@
       "commercial": "no",
       "source": "https://github.com/OpenDriveLab/AgiBot-World/blob/98f136ea6b345db1a08451a2f543d67c1789a809/README.md",
       "note": {
-        "zh": "",
-        "en": ""
+        "zh": "在 Hugging Face 下载需登录并同意共享账号信息。",
+        "en": "Downloading from Hugging Face requires logging in and agreeing to share account information."
       }
     },
     {
       "scope": "weights",
       "license": "CC BY-NC-SA 4.0",
       "commercial": "no",
-      "source": "https://huggingface.co/agibot-world/GO-1",
+      "source": "https://huggingface.co/agibot-world/GO-1/blob/0bc37be9caa20b5b3d4a569ec462409072d3e244/README.md",
       "note": {
         "zh": "",
         "en": ""

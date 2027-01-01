@@ -25,8 +25,8 @@
       "commercial": "conditional",
       "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/LICENSE",
       "note": {
-        "zh": "",
-        "en": ""
+        "zh": "许可写明可商用，但要遵守其条款，包括 NVIDIA 的可信 AI 条款。",
+        "en": "The licence allows commercial use under its terms, including NVIDIA's Trustworthy AI terms."
       }
     }
   ],

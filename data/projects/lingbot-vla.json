@@ -22,11 +22,11 @@
     {
       "scope": "weights",
       "license": "Apache-2.0",
-      "commercial": "yes",
-      "source": "https://huggingface.co/robbyant/lingbot-vla-4b",
+      "commercial": "unclear",
+      "source": "https://huggingface.co/robbyant/lingbot-vla-4b/blob/87712223fb463f0f6a6565f8feba64c35418e393/README.md",
       "note": {
-        "zh": "",
-        "en": ""
+        "zh": "模型页写 Apache 2.0，但官方训练流程需要 Qwen2.5-VL-3B-Instruct，该底座采用仅限非商用的 Qwen 研究许可。两者关系官方未说明，商用前请向维护方确认。",
+        "en": "The model page says Apache 2.0, but the official training steps require Qwen2.5-VL-3B-Instruct, which is under the non-commercial Qwen Research License. The maintainers do not explain how the two interact; ask them before commercial use."
       }
     }
   ],

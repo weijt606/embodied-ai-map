@@ -25,8 +25,18 @@
       "commercial": "unclear",
       "source": "https://github.com/google-deepmind/open_x_embodiment/blob/4189cffa9e837eb183fb0f6ab08d94d8430ec3fe/README.md",
       "note": {
-        "zh": "README 对“其他材料”写 CC BY；各子数据集可能另有条款，要逐个核对。",
-        "en": "The README puts \"other materials\" under CC BY. Individual datasets may have their own terms, so check each one."
+        "zh": "README 对软件以外的“其他材料”写 CC BY 4.0，但官方数据集清单没有列出各子数据集的许可证，要逐个到原始来源核对。",
+        "en": "The README puts all \"other materials\" under CC BY 4.0, but the official dataset list gives no licence for the individual datasets. Check each one at its original source."
+      }
+    },
+    {
+      "scope": "weights",
+      "license": "CC BY 4.0",
+      "commercial": "unclear",
+      "source": "https://github.com/google-deepmind/open_x_embodiment/blob/4189cffa9e837eb183fb0f6ab08d94d8430ec3fe/README.md",
+      "note": {
+        "zh": "README 没有单独写 RT-1-X 权重的许可，只对“其他材料”统一写 CC BY 4.0。",
+        "en": "The README does not name a licence for the RT-1-X weights; it only puts all \"other materials\" under CC BY 4.0."
       }
     }
   ],

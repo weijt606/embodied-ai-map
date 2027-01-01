@@ -1,0 +1,26 @@
+# 贡献说明
+
+[![ZH](https://img.shields.io/badge/ZH-%E4%B8%AD%E6%96%87-dc2626?style=for-the-badge&labelColor=991b1b)](CONTRIBUTING.md)
+[![EN](https://img.shields.io/badge/EN-English-2563eb?style=for-the-badge&labelColor=1d4ed8)](../CONTRIBUTING.md)
+[![主页](https://img.shields.io/badge/%E4%B8%BB%E9%A1%B5-README-0d9488?style=for-the-badge&labelColor=0f766e)](README.md)
+
+页面由脚本生成，请修改 `data/` 里的文件，不要直接改 Markdown 页面。
+
+1. 修改或新增 `data/projects/`、`data/compat/` 里的文件。
+2. 运行 `python3 scripts/build.py`。
+3. 把数据和生成的页面一起提交 PR。
+
+本仓库默认语言是英文：英文页面在根目录，中文页面在 `zh/`。issue 和 PR 用中文或英文都可以。
+
+## 规则
+
+- 许可证和兼容关系都要附官方来源：仓库、文档或模型页。
+- GitHub 和 Hugging Face 链接要固定到提交号。要读 LICENSE 文件和 README 原文，不要只看平台自动识别的标签。
+- 来源互相矛盾时要写明。除非有更权威的来源能判定，或各种说法结论相同，否则标“不明确”。
+- 没有官方来源时才用媒体报道，并注明是报道。
+- 数据文件里中英文都要写。
+- 找不到资料就写明，不要猜。
+- 简介只写事实，不写夸赞、排名或宣传语。
+- 不写价格。
+- 不要提交个人信息、密钥、内部文件或泄露材料。
+- 推荐自己参与的项目时，请说明。

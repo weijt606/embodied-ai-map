@@ -23,10 +23,10 @@
       "scope": "weights",
       "license": "Gemma",
       "commercial": "conditional",
-      "source": "https://huggingface.co/lerobot/pi05_base",
+      "source": "https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/LICENSE_GEMMA.txt",
       "note": {
-        "zh": "LeRobot 转换版的模型页标 Gemma 许可，LeRobot 文档却写 Apache 2.0，两处不一致。",
-        "en": "The model page of the LeRobot conversion says Gemma, while the LeRobot docs say Apache 2.0. The two disagree."
+        "zh": "仓库附有 Gemma 使用条款，但 README 没说明它如何适用于权重。LeRobot 转换版的模型页标 Gemma，LeRobot 文档却写 Apache 2.0。这里按较严的 Gemma 条款处理，该条款含用途限制。",
+        "en": "The repository includes the Gemma Terms of Use, but the README does not say how they apply to the weights. The LeRobot conversion is labelled Gemma, while the LeRobot docs say Apache 2.0. We follow the stricter Gemma terms, which include use restrictions."
       }
     }
   ],

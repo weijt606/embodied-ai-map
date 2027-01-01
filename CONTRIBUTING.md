@@ -1,16 +1,26 @@
-# Contributing / 贡献说明
+# Contributing
+
+[![EN](https://img.shields.io/badge/EN-English-2563eb?style=for-the-badge&labelColor=1d4ed8)](CONTRIBUTING.md)
+[![ZH](https://img.shields.io/badge/ZH-%E4%B8%AD%E6%96%87-dc2626?style=for-the-badge&labelColor=991b1b)](zh/CONTRIBUTING.md)
+[![HOME](https://img.shields.io/badge/HOME-README-0d9488?style=for-the-badge&labelColor=0f766e)](README.md)
 
 Pages are generated. Edit the files in `data/`, not the Markdown pages.
-页面由脚本生成，请修改 `data/` 里的文件，不要直接改 Markdown 页面。
 
-1. Edit or add a file in `data/projects/` or `data/compat/`. / 修改或新增 `data/projects/`、`data/compat/` 里的文件。
-2. Run `python3 scripts/build.py`. / 运行 `python3 scripts/build.py`。
-3. Open a pull request with the data and the generated pages. / 把数据和生成的页面一起提交 PR。
+1. Edit or add a file in `data/projects/` or `data/compat/`.
+2. Run `python3 scripts/build.py`.
+3. Open a pull request with the data and the generated pages.
 
-## Rules / 规则
+English is the default language of this repository. English pages sit at the root and Chinese pages under `zh/`. Issues and pull requests are welcome in either language.
 
-- Link every licence and compatibility claim to an official source: repository, documentation or model page. / 许可证和兼容关系都要附官方来源：仓库、文档或模型页。
-- Write both English and Chinese. / 中英文都要写。
-- If you find nothing, say so. Do not guess. / 找不到资料就写明，不要猜。
-- No prices. / 不写价格。
-- If you work on the project you suggest, please say so. / 推荐自己参与的项目时，请说明。
+## Rules
+
+- Link every licence and compatibility claim to an official source: repository, documentation or model page.
+- Pin GitHub and Hugging Face links to a commit. Read the LICENSE file and the README; do not rely on the label a platform detects.
+- If sources disagree, say so. Mark the licence unclear unless a more authoritative source settles it or every version leads to the same answer.
+- Use media reports only when no official source exists, and name them as such.
+- Write both English and Chinese in the data files.
+- If you find nothing, say so. Do not guess.
+- Keep descriptions factual: no praise, rankings or marketing claims.
+- No prices.
+- Do not include personal data, credentials, internal documents or leaked material.
+- If you work on the project you suggest, please say so.

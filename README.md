@@ -1,6 +1,8 @@
 # Embodied AI Map
 
-[简体中文](README.zh-CN.md)
+[![EN](https://img.shields.io/badge/EN-English-2563eb?style=for-the-badge&labelColor=1d4ed8)](README.md)
+[![ZH](https://img.shields.io/badge/ZH-%E4%B8%AD%E6%96%87-dc2626?style=for-the-badge&labelColor=991b1b)](zh/README.md)
+[![LICENSE](https://img.shields.io/badge/LICENSE-MIT-16a34a?style=for-the-badge&labelColor=166534)](LICENSE)
 
 A map of embodied AI software and hardware, starting with open source: what each project is, whether it is maintained, whether its code, weights, data and hardware allow commercial use, and which robots it works with.
 
@@ -8,8 +10,8 @@ A map of embodied AI software and hardware, starting with open source: what each
 
 ## Start from a robot
 
-- [SO-101 / SO-100](en/so-101.md) (open-source arm)
-- [Unitree G1](en/unitree-g1.md) (commercial humanoid, not open hardware)
+- [SO-101 / SO-100](robots/so-101.md) (open-source arm)
+- [Unitree G1](robots/unitree-g1.md) (commercial humanoid, not open hardware)
 
 ## Models
 
@@ -17,8 +19,8 @@ A map of embodied AI software and hardware, starting with open source: what each
 | --- | --- | --- | --- | ---: |
 | [openpi (π0 / π0-FAST / π0.5)](https://github.com/Physical-Intelligence/openpi) | Official code for the π vision-language-action models, with ALOHA, DROID and UR5 examples. | Code: Yes<br>Weights: With conditions | Active | 15,137 |
 | [Isaac GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T) | A cross-embodiment VLA model with an SO-100 fine-tuning example and a Unitree G1 whole-body workflow. | Code: Yes<br>Weights: With conditions | Active | 8,560 |
-| [OpenVLA](https://github.com/openvla/openvla) | An influential early 7B open VLA, useful today as a research baseline. | Code: Yes<br>Weights: With conditions | No commits for a year | 7,460 |
-| [LingBot-VLA](https://github.com/Robbyant/lingbot-vla) | A VLA model pre-trained on real data from 9 dual-arm robot configurations. | Code: Yes<br>Weights: Yes | Slow | 1,927 |
+| [OpenVLA](https://github.com/openvla/openvla) | A 7B open VLA model trained on Open X-Embodiment data. | Code: Yes<br>Weights: With conditions | No commits for a year | 7,460 |
+| [LingBot-VLA](https://github.com/Robbyant/lingbot-vla) | A VLA model pre-trained on real data from 9 dual-arm robot configurations. | Code: Yes<br>Weights: Unclear | Slow | 1,927 |
 | [Wall-X / WALL-OSS](https://github.com/X-Square-Robot/wall-x) | X Square Robot's embodied foundation models and training code. | Code: Yes<br>Weights: Unclear | Active | 1,383 |
 | [UnifoLM-WMA-0](https://github.com/unitreerobotics/unifolm-world-model-action) | Unitree's world-model-action framework for simulation and on-robot decisions. | Code: No<br>Weights: Unclear | Slow | 1,174 |
 | [MolmoAct2](https://github.com/allenai/molmoact2) | Ships fine-tuned checkpoints for SO-100/101, Franka DROID and bimanual YAM. | Code: Yes<br>Weights: Unclear | Active | 856 |
@@ -31,15 +33,15 @@ A map of embodied AI software and hardware, starting with open source: what each
 | Project | What it is | Commercial use | Status | Stars |
 | --- | --- | --- | --- | ---: |
 | [AgiBot World](https://github.com/OpenDriveLab/AgiBot-World) | AgiBot's bimanual manipulation dataset of about 1 million trajectories, with the GO-1 model. | Code: No<br>Data: No<br>Weights: No | Slow | 3,240 |
-| [Open X-Embodiment](https://github.com/google-deepmind/open_x_embodiment) | Robot data from many labs in one RLDS format, plus RT-1-X weights. | Code: Yes<br>Data: Unclear | Active | 2,207 |
-| [DROID](https://github.com/droid-dataset/droid) | A real-world manipulation dataset; this repository holds the collection platform code. | Code: Unclear<br>Data: Unclear | No commits for a year | 478 |
+| [Open X-Embodiment](https://github.com/google-deepmind/open_x_embodiment) | Robot data from many labs in one RLDS format, plus RT-1-X weights. | Code: Yes<br>Data: Unclear<br>Weights: Unclear | Active | 2,207 |
+| [DROID](https://github.com/droid-dataset/droid) | A real-world manipulation dataset; this repository holds the collection platform code. | Code: Unclear<br>Data: Yes | No commits for a year | 478 |
 
 ## Simulators
 
 | Project | What it is | Commercial use | Status | Stars |
 | --- | --- | --- | --- | ---: |
 | [Genesis World](https://github.com/Genesis-Embodied-AI/genesis-world) | A simulation platform for robotics and embodied AI learning. | Code: Yes | Active | 30,607 |
-| [MuJoCo](https://github.com/google-deepmind/mujoco) | A general-purpose physics simulator widely used in robotics research. | Code: Yes | Active | 19,497 |
+| [MuJoCo](https://github.com/google-deepmind/mujoco) | A general-purpose physics simulator for research and development in robotics and other fields. | Code: Yes | Active | 19,497 |
 | [Isaac Lab](https://github.com/isaac-sim/IsaacLab) | A GPU-accelerated robot learning framework with configurations for SO-101, G1 and others. | Code: Yes<br>Assets: With conditions | Active | 9,021 |
 | [Newton](https://github.com/newton-physics/newton) | A GPU physics engine built on NVIDIA Warp that brings several solvers together. | Code: Yes | Active | 6,321 |
 | [ManiSkill 3](https://github.com/mani-skill/ManiSkill) | Manipulation simulation and benchmark built on SAPIEN. | Code: Yes<br>Assets: No | Active | 3,636 |
@@ -48,7 +50,7 @@ A map of embodied AI software and hardware, starting with open source: what each
 
 | Project | What it is | Commercial use | Status | Stars |
 | --- | --- | --- | --- | ---: |
-| [LeRobot](https://github.com/huggingface/lerobot) | A robot learning library from data collection to deployment, integrating many models and robots. | Code: Yes | Active | 29,836 |
+| [LeRobot](https://github.com/huggingface/lerobot) | A robot learning library from data collection to deployment, with support for multiple models and robots. | Code: Yes | Active | 29,836 |
 | [ROS 2](https://github.com/ros2/ros2) | Robot middleware and tools; this repository is the entry point. | Code: With conditions | Active | 6,569 |
 | [RLinf](https://github.com/RLinf/RLinf) | Reinforcement learning infrastructure for embodied and agentic AI. | Code: Yes | Active | 5,890 |
 | [Dora](https://github.com/dora-rs/dora) | Dataflow middleware for robots, written in Rust. | Code: Yes | Active | 4,161 |
@@ -65,19 +67,23 @@ A map of embodied AI software and hardware, starting with open source: what each
 | [OpenArm](https://github.com/enactic/openarm) | A 7-DoF humanoid arm with CAD, ROS 2 and simulation models. | Code: Yes<br>Hardware: With conditions | Active | 3,812 |
 | [Koch arm (Low-Cost Robot)](https://github.com/AlexanderKoch-Koch/low_cost_robot) | A low-cost robot arm using Dynamixel servos. | Hardware: Yes | No commits for a year | 3,436 |
 | [Berkeley Humanoid Lite](https://github.com/HybridRobotics/berkeley-humanoid-lite) | An open humanoid robot with 3D-printed gearboxes. | Code: Yes<br>Assets: With conditions | Slow | 2,499 |
-| [Reachy Mini](https://github.com/pollen-robotics/reachy_mini) | An expressive desktop robot for developers. | Code: Yes<br>Hardware: No | Active | 1,761 |
+| [Reachy Mini](https://github.com/pollen-robotics/reachy_mini) | A desktop robot for developers. | Code: Yes<br>Hardware: No | Active | 1,761 |
 | [LeKiwi](https://github.com/SIGRobotics-UIUC/LeKiwi) | A low-cost mobile manipulator supported by LeRobot. | Hardware: Yes | Active | 1,582 |
 | [Unitree SDK2](https://github.com/unitreerobotics/unitree_sdk2) | Unitree's official C++ SDK; the robots themselves are not open hardware. | Code: Yes | Active | 1,512 |
 | [K-Bot](https://github.com/kscalelabs/kbot) | Open humanoid robot design; the company has closed. | Code: Unclear<br>Hardware: With conditions | Discontinued | 417 |
 
-For licence names, sources and contradictions, see [licence details](en/licenses.md).
+For licence names, sources and contradictions, see [licence details](licenses.md).
 
 ## Notes
 
-- "Commercial use" is our reading of each licence, not legal advice. Read the original first.
+- "Commercial use" is our reading of each licence, not legal advice. Read the original first. "Yes" still means following its terms, such as attribution.
+- Public code is not always open source. Some projects forbid commercial use and some state no licence; see the licence details.
+- We do not trace the licences of all training data and base models; we note problems where we found them.
+- Projects are sorted by stars. That is not a recommendation or a quality ranking. Listing is not an endorsement.
 - Compatibility means the documentation says so. It does not mean safe, or tested by us. Robots can injure people: follow the maker's safety instructions.
 - Status comes from the last commit on the default branch: active within six months, slow within a year.
 - Data checked: 2027-01-01.
 - Names and trademarks belong to their owners. This project is not affiliated with them.
+- See the full [disclaimer](DISCLAIMER.md).
 
 To report a mistake or suggest a project, see [Contributing](CONTRIBUTING.md). This repository is under the [MIT licence](LICENSE); the projects listed have their own licences.
