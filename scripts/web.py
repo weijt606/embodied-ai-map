@@ -62,6 +62,10 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/og-{t.lang}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f1f1ef">
 <link rel="icon" href="{asset('icon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -95,10 +99,8 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 """
 
 
-TILE = '<svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#111"/>'
-# A robot in a high kick. ICON, without joints and belt ends, is for small sizes; MARK is for 48 px and up.
-MARK = TILE + '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#111" stroke-width="6.8" d="M19.4 25.6 11 30.6"/><path stroke="#fff" stroke-width="4.6" d="M19.4 25.6 11 30.6"/><path stroke="#111" stroke-width="6.4" d="M10.6 30.4 8.6 23"/><path stroke="#fff" stroke-width="4.2" d="M10.6 30.4 8.6 23"/><circle cx="8.2" cy="20.6" r="3.4" fill="#fff" stroke="none"/><path fill="#fff" stroke="none" d="M18.4 23.3Q24 20.4 30.8 22.5Q32.8 23.3 32.6 25.6L33.4 38Q33.4 41.6 30 41.8Q26.8 41.8 26 39L17.4 26.6Q16.6 24.3 18.4 23.3Z"/><path stroke="#111" stroke-width="8.6" d="M29.4 41 27 49"/><path stroke="#fff" stroke-width="6.4" d="M29.4 41 27 49"/><path stroke="#111" stroke-width="7.0" d="M27 49.6 29.4 57"/><path stroke="#fff" stroke-width="4.8" d="M27 49.6 29.4 57"/><path stroke="#fff" stroke-width="4.4" d="M29.6 58 35.4 58"/><path stroke="#111" stroke-width="8.6" d="M31.4 38.8 42.6 32.6"/><path stroke="#fff" stroke-width="6.4" d="M31.4 38.8 42.6 32.6"/><path stroke="#111" stroke-width="7.0" d="M43 32.2 53.4 21.4"/><path stroke="#fff" stroke-width="4.8" d="M43 32.2 53.4 21.4"/><path stroke="#fff" stroke-width="4.4" d="M52 17.6 57 22.6"/><path stroke="#111" stroke-width="6.8" d="M30.6 25.4 39.4 27.6"/><path stroke="#fff" stroke-width="4.6" d="M30.6 25.4 39.4 27.6"/><path stroke="#111" stroke-width="6.4" d="M39.8 27.2 43.4 19.8"/><path stroke="#fff" stroke-width="4.2" d="M39.8 27.2 43.4 19.8"/><circle cx="44" cy="17.4" r="3.4" fill="#fff" stroke="none"/><circle cx="27" cy="49.2" r="1.7" fill="#111" stroke="none"/><circle cx="42.8" cy="32.4" r="1.7" fill="#111" stroke="none"/><circle cx="39.6" cy="27.4" r="1.4" fill="#111" stroke="none"/><circle cx="10.8" cy="30.4" r="1.4" fill="#111" stroke="none"/><path stroke="#111" stroke-width="4.6" d="M26.4 36.6 33.4 35.6"/><path stroke="#ff5a14" stroke-width="1.9" d="M26.2 36.9 19 36.6M26.2 37.1 20.6 41.6"/><path stroke="#ff5a14" stroke-width="2.7" d="M26.4 36.6 33.2 35.6"/></g><g transform="rotate(-8 22 13)" stroke="none"><rect x="12" y="4.6" width="19.4" height="15" rx="6.8" fill="#fff"/><path fill="#ff5a14" d="M21.6 9h9.2q.6 1.4.6 3.1t-.6 3.1h-9.2a3.1 3.1 0 0 1 0-6.2z"/><circle cx="16.3" cy="12.2" r="1.7" fill="#111"/></g></svg>'
-ICON = TILE + '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#fff" stroke-width="5.6" d="M20 25 11 30.5 8.4 21"/><path stroke="#fff" stroke-width="5.6" d="M30 25 39.5 27.5 44 18"/><path fill="#fff" stroke="none" d="M18.4 23.3Q24 20.4 30.8 22.5Q32.8 23.3 32.6 25.6L33.4 38Q33.4 41.6 30 41.8Q26.8 41.8 26 39L17.4 26.6Q16.6 24.3 18.4 23.3Z"/><path stroke="#fff" stroke-width="6.6" d="M29.5 40 27 49.3 30 57.6 35 57.6"/><path stroke="#fff" stroke-width="6.6" d="M30 39 43 32.3 55 20"/><path stroke="#ff5a14" stroke-width="3.6" d="M26 36.8 33.6 35.7"/></g><g transform="rotate(-8 22 13)" stroke="none"><rect x="12" y="4.6" width="19.4" height="15" rx="6.8" fill="#fff"/><path fill="#ff5a14" d="M21.6 9h9.2q.6 1.4.6 3.1t-.6 3.1h-9.2a3.1 3.1 0 0 1 0-6.2z"/></g></svg>'
+# web/logo.svg is the full logo. ICON has the same proportions without the joints, for sizes below 48 px.
+ICON = '<svg viewBox="0 0 128 128" width="32" height="32" aria-hidden="true"><rect width="128" height="128" rx="33" fill="#141517"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="10.5" d="M18.8 43.2 27.5 60.9 50 49.75 69.5 49.5 80.5 31.7"/><path stroke-width="12.6" d="M50 51 63.5 73.25M67.9 114.8 50.4 95.7 63.5 73.25 86.6 61.3 104 42"/></g><rect x="25" y="10" width="36.6" height="27.4" rx="12.5" fill="#fff"/><rect x="36.3" y="18.5" width="25.3" height="10.4" rx="5.2" fill="#ff5b0a"/></svg>'
 
 FIND = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>'
 BURGER = '<svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11"/></svg>'
@@ -266,7 +268,7 @@ def main():
     for p in ps: p["who"] = [n for m in p["maintainers"] for n in ms[m]["name"].values()]
     if OUT.exists(): shutil.rmtree(OUT)
     shutil.copytree(ROOT / "web", OUT, ignore=shutil.ignore_patterns("src"))
-    for name, svg in (("icon", ICON), ("logo", MARK)): (OUT / f"{name}.svg").write_text(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1), "utf-8")
+    (OUT / "icon.svg").write_text(ICON.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1), "utf-8")
     for t in (Lang("en"), Lang("zh")):  # search index, loaded when the search opens
         low = lambda *x: " ".join(x).lower(); cat = {c[0]: t(c[1], c[2]) for c in CATS}
         rows = [{"name": p["name"], "kind": cat[p["category"]], "url": f"{t.pre}/projects/{p['id']}/", "text": low(p["name"], p["repo"], *p["summary"].values(), *p["who"], cat[p["category"]])} for p in sorted(ps, key=lambda p: -p["snapshot"]["stars"])]

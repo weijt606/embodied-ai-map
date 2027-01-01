@@ -1,0 +1,108 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128" role="img" aria-label="Embodied AI Map">
+  <title>Embodied AI Map — Kick</title>
+  <defs>
+    <linearGradient id="frame" x2=".32" y2="1">
+      <stop stop-color="#525359"/><stop offset=".46" stop-color="#25272b"/><stop offset="1" stop-color="#090a0d"/>
+    </linearGradient>
+    <radialGradient id="graphite" cx=".2" cy="0" r="1.08">
+      <stop stop-color="#303135"/><stop offset=".73" stop-color="#17181b"/><stop offset="1" stop-color="#101113"/>
+    </radialGradient>
+    <linearGradient id="ceramic" x1=".2" y1="0" x2=".62" y2="1">
+      <stop stop-color="#fff"/><stop offset=".44" stop-color="#f8f8f6"/><stop offset="1" stop-color="#dedfe0"/>
+    </linearGradient>
+    <linearGradient id="orange" x2=".18" y2="1">
+      <stop stop-color="#ff8235"/><stop offset=".45" stop-color="#ff5b0a"/><stop offset="1" stop-color="#ec4702"/>
+    </linearGradient>
+    <filter id="shade" x="-.35" y="-.45" width="1.7" height="2">
+      <feGaussianBlur stdDeviation="1.65"/>
+    </filter>
+    <linearGradient id="waist" x2="1" y2="0">
+      <stop stop-color="#18191b"/><stop offset=".17" stop-color="#35373a"/><stop offset=".35" stop-color="#606165"/><stop offset=".56" stop-color="#37383a"/><stop offset=".79" stop-color="#252627"/><stop offset="1" stop-color="#0e0e0f"/>
+    </linearGradient>
+    <linearGradient id="chest" x2="1" y2=".08">
+      <stop stop-color="#a1a1a4"/><stop offset=".09" stop-color="#dbdbda"/><stop offset=".28" stop-color="#fff"/><stop offset=".59" stop-color="#faf9f7"/><stop offset=".88" stop-color="#eae9e6"/><stop offset="1" stop-color="#babab9"/>
+    </linearGradient>
+    <linearGradient id="shell" x1="0" x2=".87" y1="0" y2=".84">
+      <stop stop-color="#b5b4b1"/><stop offset=".18" stop-color="#ebebe9"/><stop offset=".35" stop-color="#ffffff"/><stop offset=".68" stop-color="#f8f8f6"/><stop offset=".95" stop-color="#d8d8d7"/><stop offset="1" stop-color="#b9b9ba"/>
+    </linearGradient>
+    <linearGradient id="joint-line" x1="0" x2="1" y1="1" y2="0">
+      <stop stop-color="#454342"/><stop offset=".54" stop-color="#848380"/><stop offset="1" stop-color="#353332"/>
+    </linearGradient>
+    <g id="brushed">
+      <path d="M0 0L-3.08 -.22A3.09 3.09 0 0 1 -1.13 -2.87ZM0 0L3.08 .22A3.09 3.09 0 0 1 1.13 2.87Z" fill="#fff" opacity=".22"/>
+      <path d="M0 0L-2.95 -.91A3.09 3.09 0 0 1 -2.04 -2.32ZM0 0L2.95 .91A3.09 3.09 0 0 1 2.04 2.32Z" fill="#fff" opacity=".2"/>
+      <path d="M0 0L.26 -3.08A3.09 3.09 0 0 1 2.86 -1.16ZM0 0L-.26 3.08A3.09 3.09 0 0 1 -2.86 1.16Z" fill="#29282a" opacity=".16"/>
+      <circle r="2.65" fill="none" stroke="#fffbf6" stroke-width=".05" opacity=".36"/>
+    </g>
+
+    <linearGradient id="housing" x2="0" y2="1">
+      <stop stop-color="#d0d1d1"/><stop offset=".08" stop-color="#fff"/><stop offset=".23" stop-color="#fff"/><stop offset=".68" stop-color="#f6f6f5"/><stop offset=".94" stop-color="#dedede"/><stop offset="1" stop-color="#c5c6c6"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".2" y1="0" x2=".7" y2="1">
+      <stop stop-color="#fff"/><stop offset=".35" stop-color="#f6f6f4"/><stop offset=".81" stop-color="#e7e7e6"/><stop offset="1" stop-color="#b7b9ba"/>
+    </linearGradient>
+    <linearGradient id="steel" x1=".26" y1=".13" x2=".89" y2=".82">
+      <stop stop-color="#aaa6a1"/><stop offset=".18" stop-color="#dcdad6"/><stop offset=".38" stop-color="#8d8a87"/><stop offset=".5" stop-color="#a8a5a1"/><stop offset=".79" stop-color="#d9d7d4"/><stop offset="1" stop-color="#888580"/>
+    </linearGradient>
+    <linearGradient id="socket" x1=".13" x2=".74" y2="1">
+      <stop stop-color="#0a0a0d"/><stop offset=".62" stop-color="#303135"/><stop offset="1" stop-color="#717479"/>
+    </linearGradient>
+    <g id="joint">
+      <circle r="5.32" cy=".07" fill="#302e2e"/>
+      <circle r="5" fill="url(#rim)" stroke="#fff" stroke-width=".08"/>
+      <circle r="3.59" cy=".19" fill="#fff"/>
+      <circle r="3.49" fill="url(#socket)"/>
+      <circle r="3.12" fill="url(#steel)" stroke="url(#rim)" stroke-width=".15"/>
+      <use xlink:href="#brushed"/>
+      <circle r="2.99" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width=".065"/>
+    </g>
+    <g id="links">
+    <rect transform="translate(18.8 43.2) rotate(63.825)" x="-5.15" y="-5.15" width="30.023" height="10.3" rx="5.15"/>
+    <rect transform="translate(27.5 60.9) rotate(-26.361)" x="-5.15" y="-5.15" width="35.411" height="10.3" rx="5.15"/>
+    <rect transform="translate(50 49.75) rotate(-0.735)" x="-5.15" y="-5.15" width="29.802" height="10.3" rx="5.15"/>
+    <rect transform="translate(69.5 49.5) rotate(-58.357)" x="-5.15" y="-5.15" width="31.267" height="10.3" rx="5.15"/>
+    <rect transform="translate(63.5 73.25) rotate(-27.33)" x="-6.125" y="-6.125" width="38.25" height="12.25" rx="6.125"/>
+    <rect transform="translate(86.59778293559735 61.31298096424289) rotate(-47.957)" x="-6.125" y="-6.125" width="38.25" height="12.25" rx="6.125"/>
+    <rect transform="translate(50.35613312867398 95.68298383338379) rotate(-59.633)" x="-6.125" y="-6.125" width="38.25" height="12.25" rx="6.125"/>
+    <rect transform="translate(50.35613312867398 95.68298383338379) rotate(47.487)" x="-6.125" y="-6.125" width="38.25" height="12.25" rx="6.125"/>
+    </g>
+  </defs>
+  <path fill="url(#frame)" d="M36 0H92C117 0 128 11 128 36V92C128 117 117 128 92 128H36C11 128 0 117 0 92V36C0 11 11 0 36 0Z"/>
+  <path transform="translate(.65 .75) scale(.9898)" fill="url(#graphite)" d="M36 0H92C117 0 128 11 128 36V92C128 117 117 128 92 128H36C11 128 0 117 0 92V36C0 11 11 0 36 0Z"/>
+  <g fill="#000" opacity=".66" filter="url(#shade)" transform="translate(.42 2.45)">
+    <use xlink:href="#links"/>
+    <path d="M50 49.75L63.5 73.25" fill="none" stroke="#000" stroke-width="14"/>
+    <path transform="translate(0 -1.65)" d="M39.5 11.6H47.2C56.8 11.6 61.6 16.3 61.6 25.3C61.6 34.3 56.8 39 47.2 39H39.5C29.9 39 25.1 34.3 25.1 25.3C25.1 16.3 29.9 11.6 39.5 11.6Z"/>
+  </g>
+  <use xlink:href="#links" transform="translate(0 .72)" fill="#9d9fa1"/>
+  <use xlink:href="#links" fill="url(#housing)"/>
+  <g id="waist-assembly" transform="translate(50 49.75) rotate(-29.876)">
+    <path d="M-5.8 9H5.8L5.35 22H-5.35Z" fill="url(#waist)" stroke="#141414" stroke-width=".4"/>
+    <path d="M-5.76 14.85Q0 13.4 5.76 14.85V16.85Q0 15.4 -5.76 16.85Z" fill="url(#waist)" stroke="#141414" stroke-width=".35"/>
+    <path d="M-5.55 15.2Q0 13.8 5.55 15.2" stroke="url(#steel)" stroke-width=".48" fill="none"/>
+    <path d="M-5.4 17.45Q0 16.1 5.4 17.45" stroke="url(#steel)" stroke-width=".52" fill="none"/>
+    <path d="M-6.02 .1Q-7.9 5.1 -6.5 12.7Q-6.3 14.1 -5.1 13.9Q0 13 5.1 13.9Q6.3 14.1 6.5 12.7Q7.9 5.1 6.02 .1L5 -.7H-5Z" fill="url(#chest)" stroke="#343434" stroke-width=".32" stroke-linejoin="round"/>
+    <path d="M-6 12.8Q0 11.6 6 12.8" fill="none" stroke="#aaa9a5" stroke-width=".25"/>
+    <path d="M-6 12.45Q0 11.3 6 12.45" fill="none" stroke="#fff" stroke-width=".31"/>
+    <g id="hip-cover">
+      <path d="M-7.35 22.1V20.75Q-7.35 18.84 -5.69 18.38C-2.23 17.45 2.67 17.54 5.2 18.4Q6.46 18.8 7.05 20.25Q8.64 24.7 8.52 29.56C8.4 33.25 6.26 34.57 2.45 34.44L-2.71 34.15Q-5.22 34.03 -6.32 32.25C-7.79 29.95 -7.35 26.65 -7.35 22.1Z" fill="#222224" transform="translate(0 .48)"/>
+      <path d="M-7.35 22.1V20.75Q-7.35 18.84 -5.69 18.38C-2.23 17.45 2.67 17.54 5.2 18.4Q6.46 18.8 7.05 20.25Q8.64 24.7 8.52 29.56C8.4 33.25 6.26 34.57 2.45 34.44L-2.71 34.15Q-5.22 34.03 -6.32 32.25C-7.79 29.95 -7.35 26.65 -7.35 22.1Z" fill="url(#shell)" stroke="#464542" stroke-width=".34"/>
+      <path d="M-6.64 21.3Q-6.61 19.47 -5.22 19.18Q.57 17.79 5 19.36" fill="none" stroke="#fff" stroke-width=".4" stroke-linecap="round"/>
+      <path d="M7.32 21.92C-.9 22.11 -4.54 27.64 -4.08 33.65" fill="none" stroke="white" stroke-width=".54" stroke-linecap="round"/>
+      <path d="M7.44 21.54C-.95 21.82 -4.82 27.4 -4.48 33.53" fill="none" stroke="url(#joint-line)" stroke-width=".48" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <use xlink:href="#joint" transform="translate(27.5 60.9) scale(0.94)"/>
+  <use xlink:href="#joint" transform="translate(69.5 49.5) scale(0.94)"/>
+  <use xlink:href="#joint" transform="translate(50 49.75) scale(1.18)"/>
+  <use xlink:href="#joint" transform="translate(50.35613312867398 95.68298383338379) scale(1.12)"/>
+  <use xlink:href="#joint" transform="translate(86.59778293559735 61.31298096424289) scale(1.12)"/>
+  <g transform="translate(0 -1.65)">
+    <path transform="translate(0 1.05)" fill="#a2a3a6" d="M39.5 11.6H47.2C56.8 11.6 61.6 16.3 61.6 25.3C61.6 34.3 56.8 39 47.2 39H39.5C29.9 39 25.1 34.3 25.1 25.3C25.1 16.3 29.9 11.6 39.5 11.6Z"/>
+    <path fill="url(#ceramic)" stroke="#fff" stroke-opacity=".62" stroke-width=".28" d="M39.5 11.6H47.2C56.8 11.6 61.6 16.3 61.6 25.3C61.6 34.3 56.8 39 47.2 39H39.5C29.9 39 25.1 34.3 25.1 25.3C25.1 16.3 29.9 11.6 39.5 11.6Z"/>
+    <path transform="translate(0 -.32)" fill="#b9ada4" d="M41.4 20.2H56.5A5.1 5.1 0 0 1 56.5 30.4H41.4A5.1 5.1 0 0 1 41.4 20.2Z"/>
+    <path fill="url(#orange)" d="M41.4 20.2H56.5A5.1 5.1 0 0 1 56.5 30.4H41.4A5.1 5.1 0 0 1 41.4 20.2Z"/>
+    <path fill="none" stroke="#fff" stroke-width=".28" stroke-linecap="round" stroke-opacity=".63" d="M37.7 23.3Q38.8 21.05 41.8 21.05H50.5"/>
+  </g>
+</svg>
