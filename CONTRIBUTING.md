@@ -14,6 +14,7 @@ English is the default language of this repository. English pages sit at the roo
 
 ## Rules
 
+- A project must publish at least one of these: code, weights, data or hardware designs. Closed products are not listed as projects; they may appear as robots in the compatibility tables.
 - Link every licence and compatibility claim to an official source: repository, documentation or model page.
 - Pin GitHub and Hugging Face links to a commit. Read the LICENSE file and the README; do not rely on the label a platform detects.
 - If sources disagree, say so. Mark the licence unclear unless a more authoritative source settles it or every version leads to the same answer.

@@ -89,7 +89,7 @@ def pages(ps, cs):
         o += ["", t("许可证原文、依据和矛盾之处见", "For licence names, sources and contradictions, see ") + f"[{t('许可证明细', 'licence details')}](licenses.md){t('。', '.')}", "",
               t("## 说明", "## Notes"), "",
               t("- “能否商用”是我们对许可证的理解，不是法律意见，使用前请读原文。标“可商用”的也要遵守署名等条款。", "- \"Commercial use\" is our reading of each licence, not legal advice. Read the original first. \"Yes\" still means following its terms, such as attribution."),
-              t("- 代码公开不等于开源。有些项目禁止商用，有些没写许可证，请看许可证明细。", "- Public code is not always open source. Some projects forbid commercial use and some state no licence; see the licence details."),
+              t("- 收录标准：代码、权重、数据或硬件设计至少有一项公开。公开不等于开源：有些项目禁止商用，有些没写许可证，请看许可证明细。", "- We list projects that publish at least one of these: code, weights, data or hardware designs. Public does not always mean open source: some projects forbid commercial use and some state no licence; see the licence details."),
               t("- 我们没有逐一追查训练数据和底座模型的许可，只在发现问题时写明。", "- We do not trace the licences of all training data and base models; we note problems where we found them."),
               t("- 各类项目按星数排列，不代表推荐或质量排名。收录也不代表认可。", "- Projects are sorted by stars. That is not a recommendation or a quality ranking. Listing is not an endorsement."),
               t("- 兼容关系只说明文档里写了支持，不代表安全，也不代表我们实测过。机器人可能伤人，上电前请按厂商要求做好防护。", "- Compatibility means the documentation says so. It does not mean safe, or tested by us. Robots can injure people: follow the maker's safety instructions."),

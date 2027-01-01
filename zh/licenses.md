@@ -55,6 +55,7 @@
 | StarVLA | 代码 | [MIT](https://github.com/starVLA/starVLA/blob/14a6ef9b3042b50285867fab07300a51643b9ece/README.md) | 可商用 |  |
 | UnifoLM-VLA-0 | 代码 | [未说明](https://github.com/unitreerobotics/unifolm-vla/blob/ff6c39aeb0454cfb95418c66aef40ca777f935c1/README.md) | 不明确 | 仓库文件列表里没有 LICENSE 文件，README 也没有写代码许可。 |
 | UnifoLM-VLA-0 | 权重 | [CC BY-NC-SA 4.0](https://huggingface.co/unitreerobotics/UnifoLM-VLA-Base/blob/06fee5014922ba6791cfe48d1e4aefac995dd8a2/LICENSE) | 不可商用 |  |
+| UnifoLM-VLA-0 | 数据 | [Apache-2.0](https://huggingface.co/datasets/unitreerobotics/G1_Stack_Block/blob/0b3905f83f5ef5fe64a44af3a1d829830192e7e5/README.md) | 有条件 | README 列出的 12 个 G1 数据集中，11 个的页面标 Apache 2.0（此处链接其中一个）；G1_Clean_Table 在核实当日无法公开访问。使用前请逐个核对。 |
 | UnifoLM-WMA-0 | 代码 | [CC BY-NC-SA 4.0](https://github.com/unitreerobotics/unifolm-world-model-action/blob/3e198de68de55f93f24b3ad623dd499390aaee45/LICENSE) | 不可商用 |  |
 | UnifoLM-WMA-0 | 权重 | [Apache-2.0 / CC BY-NC-SA 4.0](https://huggingface.co/unitreerobotics/UnifoLM-WMA-0-Dual/blob/88e73c19d72bead94da3d7fc2433ade6d468167c/README.md) | 不明确 | 同一模型页自相矛盾：标签写 Apache 2.0，正文写 CC BY-NC-SA 4.0（非商用）。Base 权重需登录并同意共享账号信息才能下载。 |
 | Unitree RL Lab | 代码 | [Apache-2.0](https://github.com/unitreerobotics/unitree_rl_lab/blob/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/LICENCE) | 可商用 |  |

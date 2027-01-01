@@ -28,6 +28,16 @@
         "zh": "",
         "en": ""
       }
+    },
+    {
+      "scope": "data",
+      "license": "Apache-2.0",
+      "commercial": "conditional",
+      "source": "https://huggingface.co/datasets/unitreerobotics/G1_Stack_Block/blob/0b3905f83f5ef5fe64a44af3a1d829830192e7e5/README.md",
+      "note": {
+        "zh": "README 列出的 12 个 G1 数据集中，11 个的页面标 Apache 2.0（此处链接其中一个）；G1_Clean_Table 在核实当日无法公开访问。使用前请逐个核对。",
+        "en": "Of the 12 G1 datasets listed in the README, 11 are labelled Apache 2.0 on their pages (one is linked here). G1_Clean_Table was not publicly accessible on the day we checked. Check each one before use."
+      }
     }
   ],
   "snapshot": {
