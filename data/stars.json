@@ -3,7 +3,7 @@
     "date": "2027-01-01",
     "stars": {
       "agibot-world": 3240,
-      "beating-neural-nets": 480,
+      "beating-neural-nets": 481,
       "berkeley-humanoid-lite": 2499,
       "dora": 4161,
       "droid": 478,
@@ -27,7 +27,7 @@
       "openvla": 7460,
       "reachy-mini": 1761,
       "rlinf": 5890,
-      "ros2": 6569,
+      "ros2": 6570,
       "so-101": 8742,
       "starvla": 4065,
       "unifolm-vla": 663,

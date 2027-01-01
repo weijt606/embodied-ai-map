@@ -33,7 +33,7 @@ Stars show attention, not quality, safety or fit.
 | [Galaxea G0.5](https://github.com/OpenGalaxea/GalaxeaVLA) | Galaxea's VLA model, with an SO-100/101 checkpoint and deployment scripts. | Code: No<br>Weights: No | Active | 838 |
 | [X-VLA](https://github.com/2toinf/X-VLA) | Adapts to different robots with a small set of learned prompts; integrated in LeRobot. | Code: Yes<br>Weights: Yes | Active | 769 |
 | [UnifoLM-VLA-0](https://github.com/unitreerobotics/unifolm-vla) | Unitree's VLA model for humanoid manipulation, released with 12 G1 datasets. | Code: Unclear<br>Weights: No<br>Data: With conditions | Slow | 663 |
-| [Pen spinning in beating-neural-nets](https://github.com/Trinkle23897/beating-neural-nets) | A pen-spinning program for the Dex5s hand whose controller contains no neural network, written with a coding agent and tested only in simulation. The repository also holds experiments unrelated to robots, and its stars cover all of them. | Code: Unclear | Active | 480 |
+| [Pen spinning in beating-neural-nets](https://github.com/Trinkle23897/beating-neural-nets) | A pen-spinning program for the Dex5s hand whose controller contains no neural network, written with a coding agent and tested only in simulation. The repository also holds experiments unrelated to robots, and its stars cover all of them. | Code: Unclear | Active | 481 |
 | [Unitree Dex5s Pen Spin](https://github.com/unitreerobotics/unitree_dex5s_pen_spin) | A reinforcement learning policy that spins a pen with the Unitree Dex5s hand, with a checkpoint, simulation and on-robot deployment code. | Code: Yes<br>Weights: Yes | Active | 120 |
 
 ## Datasets
@@ -59,7 +59,7 @@ Stars show attention, not quality, safety or fit.
 | Project | What it is | Commercial use | Status | Stars |
 | --- | --- | --- | --- | ---: |
 | [LeRobot](https://github.com/huggingface/lerobot) | A robot learning library from data collection to deployment, with support for multiple models and robots. | Code: Yes | Active | 29,836 |
-| [ROS 2](https://github.com/ros2/ros2) | Robot middleware and tools; this repository is the entry point. | Code: With conditions | Active | 6,569 |
+| [ROS 2](https://github.com/ros2/ros2) | Robot middleware and tools; this repository is the entry point. | Code: With conditions | Active | 6,570 |
 | [RLinf](https://github.com/RLinf/RLinf) | Reinforcement learning infrastructure for embodied and agentic AI. | Code: Yes<br>Weights: Unclear | Active | 5,890 |
 | [Dora](https://github.com/dora-rs/dora) | Dataflow middleware for robots, written in Rust. | Code: Yes | Active | 4,161 |
 | [StarVLA](https://github.com/starVLA/starVLA) | A modular codebase for developing VLA models. | Code: Yes<br>Weights: Unclear | Active | 4,065 |
