@@ -25,8 +25,8 @@
       "commercial": "no",
       "source": "https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/README.md",
       "note": {
-        "zh": "代码能商用，自带资产不能。",
-        "en": "The code allows commercial use; the bundled assets do not."
+        "zh": "README 写资产采用 CC BY-NC 4.0；部分机器人模型目录另附自己的许可证，例如 SO-100 为 Apache 2.0。",
+        "en": "The README puts the assets under CC BY-NC 4.0. Some robot model folders carry their own licence, for example Apache 2.0 for SO-100."
       }
     }
   ],

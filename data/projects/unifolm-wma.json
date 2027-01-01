@@ -21,12 +21,12 @@
     },
     {
       "scope": "weights",
-      "license": "Apache-2.0",
+      "license": "Apache-2.0 / CC BY-NC-SA 4.0",
       "commercial": "unclear",
-      "source": "https://huggingface.co/unitreerobotics/UnifoLM-WMA-0-Base",
+      "source": "https://huggingface.co/unitreerobotics/UnifoLM-WMA-0-Dual/blob/88e73c19d72bead94da3d7fc2433ade6d468167c/README.md",
       "note": {
-        "zh": "权重页标 Apache 2.0，代码仓库是非商用许可，两处不一致。",
-        "en": "The weights page says Apache 2.0, but the code repository is non-commercial. The two disagree."
+        "zh": "同一模型页自相矛盾：标签写 Apache 2.0，正文写 CC BY-NC-SA 4.0（非商用）。Base 权重需登录并同意共享账号信息才能下载。",
+        "en": "The model page contradicts itself: the label says Apache 2.0, the text says CC BY-NC-SA 4.0 (non-commercial). The Base weights require logging in and agreeing to share account information."
       }
     }
   ],

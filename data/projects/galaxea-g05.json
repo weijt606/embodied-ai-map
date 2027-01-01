@@ -15,18 +15,18 @@
       "commercial": "no",
       "source": "https://github.com/OpenGalaxea/GalaxeaVLA/blob/89f2322b4ad016e192437adc1a2c253b05bab246/README.md",
       "note": {
-        "zh": "2026-06-16 起的提交适用；更早的提交适用其他许可。",
-        "en": "Applies to commits from 2026-06-16; earlier commits use other licences."
+        "zh": "2026-06-16 起的提交适用；更早的提交适用其他许可。商用需向星海图另行取得授权。",
+        "en": "Applies to commits from 2026-06-16; earlier commits use other licences. Commercial use needs a separate licence from Galaxea."
       }
     },
     {
       "scope": "weights",
       "license": "G0.5 Community License",
       "commercial": "no",
-      "source": "https://huggingface.co/lerobot/g05_so101/blob/main/LICENSE",
+      "source": "https://huggingface.co/lerobot/g05_so101/blob/59119185170fa3e08a43a508d8255a7b6d96ecc3/LICENSE",
       "note": {
-        "zh": "",
-        "en": ""
+        "zh": "商用需向星海图另行取得授权。",
+        "en": "Commercial use needs a separate licence from Galaxea."
       }
     }
   ],
