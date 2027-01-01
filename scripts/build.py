@@ -82,12 +82,24 @@ def gains(history):
     return old["date"], new["date"], sorted(rows, key=lambda r: (-r[1], r[0]))
 
 
+def banner(ps, lang):
+    """Fill the project counts into assets/templates/banner-<lang>.svg."""
+    svg = (ROOT / f"assets/templates/banner-{lang}.svg").read_text("utf-8")
+    for cid, _, _ in CATS:
+        svg = svg.replace("{{" + cid + "}}", str(sum(p["category"] == cid for p in ps)))
+    if "{{" in svg: sys.exit(f"banner-{lang}.svg: unknown placeholder")
+    return svg.rstrip("\n").split("\n")
+
+
 def pages(ps, cs, history):
     out = {}
     for i, lang in enumerate(LANGS):
         z = lang == "zh"; t = lambda zh, en: zh if z else en
         pre = "zh/" if z else ""
+        counts = t("、", ", ").join(f"{t(c[1], c[2])} {sum(p['category'] == c[0] for p in ps)}" for c in CATS)
         o = [t("# Embodied AI Map 具身智能地图", "# Embodied AI Map"), "", switch(lang, "README.md"), "",
+             t(f'<img src="../assets/banner-zh.svg" alt="具身智能地图，机械臂的五个关节对应五类项目：{counts}" width="100%">',
+               f'<img src="assets/banner-en.svg" alt="Embodied AI Map, a robot arm with one joint per project category: {counts}" width="100%">'), "",
              t("盘点具身智能的软件和硬件项目，从开源做起：每个项目是什么、还在不在维护、代码、权重、数据和硬件分别能不能商用、能和哪些机器人一起用。",
                "A map of embodied AI software and hardware, starting with open source: what each project is, whether it is maintained, whether its code, weights, data and hardware allow commercial use, and which robots it works with."), "",
              t(f"现有 {len(ps)} 个项目。", f"{len(ps)} projects so far."), "", t("## 从机器人开始找", "## Start from a robot"), ""]
@@ -121,8 +133,9 @@ def pages(ps, cs, history):
               t(f"- 许可证和兼容资料核实日期：{max(p['checked'] for p in ps)}。", f"- Licences and compatibility checked: {max(p['checked'] for p in ps)}."),
               t("- 各项目的名称和商标归其所有者，本项目与它们没有隶属或合作关系。", "- Names and trademarks belong to their owners. This project is not affiliated with them."),
               t("- 完整说明见[免责声明](DISCLAIMER.md)。", "- See the full [disclaimer](DISCLAIMER.md)."),
-              "", t("发现错误或想推荐项目，见[贡献说明](CONTRIBUTING.md)。本仓库采用 [MIT 许可](../LICENSE)，被收录的项目各有自己的许可证。", "To report a mistake or suggest a project, see [Contributing](CONTRIBUTING.md). This repository is under the [MIT licence](LICENSE); the projects listed have their own licences.")]
+              "", t("发现错误或想推荐项目，见[贡献说明](CONTRIBUTING.md)。本仓库的代码、数据、文字和配图采用 [MIT 许可](../LICENSE)；被收录的项目各有自己的许可证，它们的名称和商标不在此许可范围内。", "To report a mistake or suggest a project, see [Contributing](CONTRIBUTING.md). The code, data, text and images in this repository are under the [MIT licence](LICENSE). The projects listed have their own licences, and their names and trademarks are not covered by ours.")]
         out[pre + "README.md"] = o
+        out[f"assets/banner-{lang}.svg"] = banner(ps, lang)
         o = [f"# {t('许可证明细', 'Licence details')}", "", switch(lang, "licenses.md"), "", t("以下是我们对许可证的理解，不是法律意见，以原文为准。见[免责声明](DISCLAIMER.md)。", "This is our reading of each licence, not legal advice. The original text prevails. See the [disclaimer](DISCLAIMER.md)."), "", t("| 项目 | 范围 | 许可证 | 能否商用 | 说明 |", "| Project | Scope | Licence | Commercial use | Notes |"), "| --- | --- | --- | --- | --- |"]
         for p in sorted(ps, key=lambda p: p["name"].lower()):
             for l in p["licenses"]:

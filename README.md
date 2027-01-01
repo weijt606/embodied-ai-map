@@ -4,6 +4,8 @@
 [![ZH](https://img.shields.io/badge/ZH-%E4%B8%AD%E6%96%87-dc2626?style=for-the-badge&labelColor=991b1b)](zh/README.md)
 [![LICENSE](https://img.shields.io/badge/LICENSE-MIT-16a34a?style=for-the-badge&labelColor=166534)](LICENSE)
 
+<img src="assets/banner-en.svg" alt="Embodied AI Map, a robot arm with one joint per project category: Models 12, Datasets 3, Simulators 5, Frameworks and tools 9, Hardware and SDKs 8" width="100%">
+
 A map of embodied AI software and hardware, starting with open source: what each project is, whether it is maintained, whether its code, weights, data and hardware allow commercial use, and which robots it works with.
 
 37 projects so far.
@@ -96,4 +98,4 @@ For licence names, sources and contradictions, see [licence details](licenses.md
 - Names and trademarks belong to their owners. This project is not affiliated with them.
 - See the full [disclaimer](DISCLAIMER.md).
 
-To report a mistake or suggest a project, see [Contributing](CONTRIBUTING.md). This repository is under the [MIT licence](LICENSE); the projects listed have their own licences.
+To report a mistake or suggest a project, see [Contributing](CONTRIBUTING.md). The code, data, text and images in this repository are under the [MIT licence](LICENSE). The projects listed have their own licences, and their names and trademarks are not covered by ours.

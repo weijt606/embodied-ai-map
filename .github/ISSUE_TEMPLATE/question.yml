@@ -1,0 +1,25 @@
+name: Idea or question / 建议或提问
+description: About this map itself, such as its pages, rules or data format. / 关于本地图本身，例如页面、规则或数据格式。
+title: "Question: "
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For help using a listed project, please ask in that project's own repository.
+        所列项目的使用问题，请到该项目自己的仓库提问。
+  - type: textarea
+    id: question
+    attributes:
+      label: Your idea or question / 你的建议或问题
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit / 提交前确认
+      options:
+        - label: I searched existing issues and found no duplicate. / 我搜过已有 issue，没有重复。
+          required: true
+        - label: This contains no personal data, credentials or confidential material. / 内容不含个人信息、密钥或保密材料。
+          required: true
