@@ -40,8 +40,8 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
         data.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n, "name": a, "item": SITE + b} for n, (a, b) in enumerate([(NAME[t.i], t.pre + "/"), *crumbs], 1)]})
     ld = "".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("<", "\\u003c") + "</script>" for d in data)
     nav = [(t.pre + "/#projects", t("项目", "Projects")), (t.pre + "/#robots", t("机器人", "Robots")), (t.pre + "/stars/", t("星标榜", "Star gains")), (t.pre + "/about/", t("说明", "About"))]
-    here = ' aria-current="page"'; now = ' aria-current="true"'
-    switch = f'<div class="lang" role="group" aria-label="{t("语言", "Language")}">' + "".join(f'<a href="{pre}{path}" lang="{h}" hreflang="{h}"{now if pre == t.pre else ""}>{n}</a>' for pre, h, n in (("", "en", "EN"), ("/zh", "zh-Hans", "中文"))) + "</div>"
+    here = ' aria-current="page"'
+    switch = f'<a class="lang" href="{"" if t.pre else "/zh"}{path}" lang="{t("en", "zh-Hans")}" hreflang="{t("en", "zh-Hans")}" aria-label="{t("Switch to English", "切换到中文")}">{t("EN", "中文")}</a>'
     links = lambda title, rows: f'<nav aria-label="{title}"><h2>{title}</h2>' + "".join(f'<a href="{h}">{n}</a>' for h, n in rows) + "</nav>"
     legal = [(t.pre + "/terms/", t("使用条款", "Terms")), (t.pre + "/privacy/", t("隐私说明", "Privacy"))] + ([(t.pre + "/imprint/", t("法律声明（Impressum）", "Legal notice (Impressum)"))] if OPERATOR else [])
     foot = links(t("浏览", "Browse"), nav) + links(t("参与", "Contribute"), [(REPO + "/issues/new?template=suggest-project.yml", t("推荐项目", "Suggest a project")), (REPO + "/issues/new?template=correction.yml", t("纠错", "Send a correction")), (REPO, "GitHub")]) + links(t("条款", "Legal"), legal)
@@ -64,7 +64,7 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 <meta name="theme-color" content="#f1f1ef">
 <link rel="icon" href="{asset('icon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset('style.css')}">
 {ld}
 </head>
@@ -219,7 +219,7 @@ def terms(t):
     rows = [(e(h.rstrip("。.")), e(x)) for h, x in re.findall(r"^- [*][*](.+?)[*][*] *(.+)$", md, re.M)]
     return law(t, "/terms/", t("使用条款与免责声明", "Terms and disclaimer"), t("使用本站内容前请了解这些。", "What to know before you rely on this site."), rows + [
         (t("使用本站内容", "Using this content"), t(f'本项目自己编写的文字、数据和代码采用 <a href="{REPO}/blob/main/LICENSE">MIT 许可</a>，可以商用，但要保留版权和许可声明。', f'Text, data and code written for this project are under the <a href="{REPO}/blob/main/LICENSE">MIT licence</a>. Commercial use is allowed if you keep the copyright and licence notice.'),
-         t('第三方的名称、商标和引用内容不在此许可范围内。网站使用的 <a href="/licenses/three.txt">three.js</a>（MIT）和 <a href="/fonts/OFL.txt">Archivo 字体</a>（SIL OFL 1.1）适用各自的许可。', 'Third-party names, trademarks and quotations are not covered. The site uses <a href="/licenses/three.txt">three.js</a> (MIT) and the <a href="/fonts/OFL.txt">Archivo font</a> (SIL OFL 1.1) under their own licences.'),
+         t('第三方的名称、商标和引用内容不在此许可范围内。网站使用的 <a href="/licenses/three.txt">three.js</a>（MIT）和 <a href="/fonts/OFL.txt">Hanken Grotesk 字体</a>（SIL OFL 1.1）适用各自的许可。', 'Third-party names, trademarks and quotations are not covered. The site uses <a href="/licenses/three.txt">three.js</a> (MIT) and the <a href="/fonts/OFL.txt">Hanken Grotesk font</a> (SIL OFL 1.1) under their own licences.'),
          t("插图是通用造型，不代表任何真实产品。自动抓取请控制频率，不要影响网站运行。", "Illustrations are generic designs and do not show real products. If you crawl the site, keep the rate low enough not to disrupt it.")),
         (t("责任范围", "Liability"), t("本站免费提供一般信息。因故意或重大过失造成的损害、对生命、身体或健康的伤害，以及法律规定不得排除的责任，我们依法承担。", "This site offers general information free of charge. We are liable under the law for intent and gross negligence, for harm to life, body or health, and wherever liability cannot be excluded by law."),
          t("一般过失时，只有违反了使用本站所必需的基本义务，我们才承担责任，并以可预见的典型损失为限。除此之外，对依赖本站内容或第三方项目造成的损失，我们不承担责任。", "In cases of slight negligence we are liable only for breach of a duty that is essential to using the site, and only up to the foreseeable, typical loss. Beyond that we are not liable for losses from relying on this content or on third-party projects.")),

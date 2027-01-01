@@ -78,4 +78,4 @@ function start() {
   }
 }
 
-if (box && links.length === 5) (document.fonts ? document.fonts.load('450 40px Archivo', '0123456789') : Promise.resolve()).catch(() => 0).then(() => { try { start(); } catch (e) { console.warn('3D view unavailable, showing the picture instead.', e); } });
+if (box && links.length === 5) (document.fonts ? document.fonts.load('550 40px Hanken', '0123456789') : Promise.resolve()).catch(() => 0).then(() => { try { start(); } catch (e) { console.warn('3D view unavailable, showing the picture instead.', e); } });

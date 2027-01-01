@@ -56,7 +56,7 @@ export function bolts(M, n, R, r, z, off = 0) {
 
 export function cap(M, r, number) {
   const face = tex(canvas(512, 512, (g, w) => {
-    g.fillStyle = '#08090a'; g.fillRect(0, 0, w, w); g.fillStyle = '#fff'; g.font = '450 212px Archivo, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.fillStyle = '#08090a'; g.fillRect(0, 0, w, w); g.fillStyle = '#fff'; g.font = '550 218px Hanken, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     const m = g.measureText(number); g.fillText(number, w / 2, w / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
   })); face.colorSpace = T.SRGBColorSpace;
   const glass = { color: 0x08090a, roughness: .12, metalness: 0, clearcoat: 1, clearcoatRoughness: .04 }, g = new T.Group();
