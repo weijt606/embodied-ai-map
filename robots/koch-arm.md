@@ -4,9 +4,9 @@
 [![ZH](https://img.shields.io/badge/ZH-%E4%B8%AD%E6%96%87-dc2626?style=for-the-badge&labelColor=991b1b)](../zh/robots/koch-arm.md)
 [![HOME](https://img.shields.io/badge/HOME-README-0d9488?style=for-the-badge&labelColor=0f766e)](../README.md)
 
-**We found no public checkpoint; you train on your own data.**
+**We found no usable public checkpoint in official sources. You can train on your own data; community weights may exist, but we have not checked them.**
 
-"Checkpoint available" means weights trained on real or simulated data from this robot (or its series) are public and official docs or scripts show how to run them. It does not mean they will work on your task.
+"Checkpoint available" means weights trained on real or simulated data from this robot (or its series) are public and official docs or scripts name them and show how to run them. It does not mean they will work on your task.
 
 Based on official code and documentation; we have not tested it. "Nothing found" means the linked source does not cover it, not that it cannot work. This list is not exhaustive.
 

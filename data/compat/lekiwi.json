@@ -13,8 +13,8 @@
       "level": "tutorial",
       "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/lekiwi.mdx",
       "note": {
-        "zh": "文档包含录制数据和评估，示例脚本加载 ACT。没有现成权重，要用自己的数据训练。",
-        "en": "The docs cover recording and evaluation, and the example script loads ACT. There are no ready weights; you train on your own data."
+        "zh": "文档包含录制数据和评估，示例脚本加载 ACT。文档没有给出现成权重，要用自己的数据训练。",
+        "en": "The docs cover recording and evaluation, and the example script loads ACT. They name no ready weights; you train on your own data."
       }
     },
     {

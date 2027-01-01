@@ -4,9 +4,9 @@
 [![EN](https://img.shields.io/badge/EN-English-2563eb?style=for-the-badge&labelColor=1d4ed8)](../../robots/lekiwi.md)
 [![主页](https://img.shields.io/badge/%E4%B8%BB%E9%A1%B5-README-0d9488?style=for-the-badge&labelColor=0f766e)](../README.md)
 
-**没有找到公开的现成权重，要用自己的数据训练。**
+**官方资料里没有找到可用的公开权重。可以用自己的数据训练；社区可能有人公开权重，我们没有核实。**
 
-“有现成权重”指已公开用这款机器人（或同系列）的真实或仿真数据训练的权重，官方文档或脚本也写了怎么运行；不保证在你的任务上有效。
+“有现成权重”指已公开用这款机器人（或同系列）的真实或仿真数据训练的权重，官方文档或脚本也点名了这份权重并写明怎么运行；不保证在你的任务上有效。
 
 以下依据官方代码和文档，我们没有实测。“未找到资料”只表示在所列来源里没看到，不等于不能用。本表没有列出所有模型。
 
@@ -14,7 +14,7 @@
 
 | 名称 | 支持程度 | 说明 | 依据 |
 | --- | --- | --- | --- |
-| ACT | 🔵 要先训练或微调 | 文档包含录制数据和评估，示例脚本加载 ACT。没有现成权重，要用自己的数据训练。 | [原文](https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/lekiwi.mdx) |
+| ACT | 🔵 要先训练或微调 | 文档包含录制数据和评估，示例脚本加载 ACT。文档没有给出现成权重，要用自己的数据训练。 | [原文](https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/lekiwi.mdx) |
 | SmolVLA | ⚪ 未找到资料 | LeRobot 的 SmolVLA 文档里没有提到 LeKiwi。 | [原文](https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/smolvla.mdx) |
 | GR00T N1.7 | ⚪ 未找到资料 | 官方仓库里没有找到 LeKiwi。 | [原文](https://github.com/NVIDIA/Isaac-GR00T/blob/83485ee431d67abd90f3d7032e917df368bef05f/README.md) |
 | openpi | ⚪ 未找到资料 | 官方仓库里没有找到 LeKiwi。 | [原文](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/README.md) |

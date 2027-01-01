@@ -6,7 +6,7 @@
 
 **Listed here with a ready checkpoint:** Berkeley Humanoid Lite RL policies.
 
-"Checkpoint available" means weights trained on real or simulated data from this robot (or its series) are public and official docs or scripts show how to run them. It does not mean they will work on your task.
+"Checkpoint available" means weights trained on real or simulated data from this robot (or its series) are public and official docs or scripts name them and show how to run them. It does not mean they will work on your task.
 
 Based on official code and documentation; we have not tested it. "Nothing found" means the linked source does not cover it, not that it cannot work. This list is not exhaustive.
 

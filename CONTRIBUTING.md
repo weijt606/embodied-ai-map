@@ -49,7 +49,7 @@ We aim to check claims against their sources and normally say why an issue is cl
 ## Rules for compatibility tables
 
 - One table covers one robot, or close versions of it. A robot is added when official sources say enough about it, never because a maker asks or pays.
-- Checkpoint available: weights trained on real or simulated data from this robot or its series are public, and official docs or scripts show how to run them.
+- Checkpoint available: weights trained on real or simulated data from this robot or its series are public, and official docs or scripts name these weights and show how to run them. Community weights that no official source names do not count.
 - Needs training or fine-tuning: official documentation shows how, but you train or fine-tune first.
 - Third-party: a port from neither the model's authors nor the framework's official code.
 - Nothing found: the linked source does not show support. It does not mean the model cannot work.
