@@ -126,7 +126,7 @@ def pages(ps, cs, history):
         o = [f"# {t('许可证明细', 'Licence details')}", "", switch(lang, "licenses.md"), "", t("以下是我们对许可证的理解，不是法律意见，以原文为准。见[免责声明](DISCLAIMER.md)。", "This is our reading of each licence, not legal advice. The original text prevails. See the [disclaimer](DISCLAIMER.md)."), "", t("| 项目 | 范围 | 许可证 | 能否商用 | 说明 |", "| Project | Scope | Licence | Commercial use | Notes |"), "| --- | --- | --- | --- | --- |"]
         for p in sorted(ps, key=lambda p: p["name"].lower()):
             for l in p["licenses"]:
-                lic = l["license"] if not z else {"Not stated": "未说明", "Per package": "各软件包分别声明", "See model LICENSE": "见模型附带的 LICENSE"}.get(l["license"], l["license"])
+                lic = l["license"] if not z else {"Not stated": "未说明", "Varies by model": "各模型不同", "BSD-3-Clause (package metadata only)": "BSD-3-Clause（仅包元数据）", "Per package": "各软件包分别声明", "See model LICENSE": "见模型附带的 LICENSE"}.get(l["license"], l["license"])
                 o.append(f"| {p['name']} | {SCOPE[l['scope']][i]} | [{lic}]({l['source']}) | {USE[l['commercial']][i]} | {l['note'][lang]} |")
         notes = [p for p in ps if p.get("notice")]
         if notes: o += ["", t("## 项目状态说明", "## Project status notes"), ""] + [f"- **{p['name']}**{t('：', ': ')}{p['notice'][lang]} [{t('来源', 'Source')}]({p['notice']['source']})" for p in notes]

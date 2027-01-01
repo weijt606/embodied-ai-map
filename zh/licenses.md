@@ -51,12 +51,12 @@
 | Reachy Mini | 代码 | [Apache-2.0](https://github.com/pollen-robotics/reachy_mini/blob/fe14837461da4048ad28dad2bb016f6aae427c68/LICENSE) | 可商用 |  |
 | Reachy Mini | 硬件 | [CC BY-NC-SA](https://github.com/pollen-robotics/reachy_mini/blob/fe14837461da4048ad28dad2bb016f6aae427c68/README.md) | 不可商用 | 软件可商用，硬件设计文件不可商用。 |
 | RLinf | 代码 | [Apache-2.0](https://github.com/RLinf/RLinf/blob/ddb24157b2c94f74a145d2c7ba739df7b9561f9c/LICENSE) | 可商用 |  |
-| RLinf | 权重 | [Varies by model](https://github.com/RLinf/RLinf/blob/ddb24157b2c94f74a145d2c7ba739df7b9561f9c/README.md) | 不明确 | 核实当日，RLinf 在 Hugging Face 公开的 113 个模型中有 69 个没有许可标签，其余标 MIT 或 Apache 2.0。底座许可可能另有限制，请逐个核对。 |
+| RLinf | 权重 | [各模型不同](https://github.com/RLinf/RLinf/blob/ddb24157b2c94f74a145d2c7ba739df7b9561f9c/README.md) | 不明确 | 核实当日，RLinf 在 Hugging Face 公开的 113 个模型中有 69 个没有许可标签，其余标 MIT 或 Apache 2.0。底座许可可能另有限制，请逐个核对。 |
 | ROS 2 | 代码 | [各软件包分别声明](https://github.com/ros2/ros2_documentation/blob/fad12483b8f901c221ecb295a8896d63f445a332/source/The-ROS2-Project/Contributing/Developer-Guide.rst) | 有条件 | 没有统一许可证，各软件包分别声明。官方开发指南要求每个包附 LICENSE，通常为 Apache 2.0。 |
 | SO-100 / SO-101 | 硬件 | [Apache-2.0](https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/LICENSE) | 可商用 | 整个仓库使用同一份 LICENSE。 |
 | StarVLA | 代码 | [MIT](https://github.com/starVLA/starVLA/blob/14a6ef9b3042b50285867fab07300a51643b9ece/README.md) | 可商用 |  |
-| StarVLA | 权重 | [Varies by model](https://github.com/starVLA/starVLA/blob/14a6ef9b3042b50285867fab07300a51643b9ece/docs/model_zoo.md) | 不明确 | 核实当日，StarVLA 在 Hugging Face 公开的 45 个模型中有 26 个没有许可标签。各模型的底座也不同，底座许可可能另有限制，请逐个核对。 |
-| UnifoLM-VLA-0 | 代码 | [BSD-3-Clause (package metadata only)](https://github.com/unitreerobotics/unifolm-vla/blob/ff6c39aeb0454cfb95418c66aef40ca777f935c1/pyproject.toml) | 不明确 | 只有 pyproject.toml 写了 BSD-3-Clause；仓库没有 LICENSE 文件，README 也没写代码许可。 |
+| StarVLA | 权重 | [各模型不同](https://github.com/starVLA/starVLA/blob/14a6ef9b3042b50285867fab07300a51643b9ece/docs/model_zoo.md) | 不明确 | 核实当日，StarVLA 在 Hugging Face 公开的 45 个模型中有 26 个没有许可标签。各模型的底座也不同，底座许可可能另有限制，请逐个核对。 |
+| UnifoLM-VLA-0 | 代码 | [BSD-3-Clause（仅包元数据）](https://github.com/unitreerobotics/unifolm-vla/blob/ff6c39aeb0454cfb95418c66aef40ca777f935c1/pyproject.toml) | 不明确 | 只有 pyproject.toml 写了 BSD-3-Clause；仓库没有 LICENSE 文件，README 也没写代码许可。 |
 | UnifoLM-VLA-0 | 权重 | [CC BY-NC-SA 4.0](https://huggingface.co/unitreerobotics/UnifoLM-VLA-Base/blob/06fee5014922ba6791cfe48d1e4aefac995dd8a2/LICENSE) | 不可商用 |  |
 | UnifoLM-VLA-0 | 数据 | [Apache-2.0](https://huggingface.co/datasets/unitreerobotics/G1_Stack_Block/blob/0b3905f83f5ef5fe64a44af3a1d829830192e7e5/README.md) | 有条件 | README 列出的 12 个 G1 数据集中，11 个的页面标 Apache 2.0（此处链接其中一个）；G1_Clean_Table 在核实当日无法公开访问。使用前请逐个核对。 |
 | UnifoLM-WMA-0 | 代码 | [CC BY-NC-SA 4.0](https://github.com/unitreerobotics/unifolm-world-model-action/blob/3e198de68de55f93f24b3ad623dd499390aaee45/LICENSE) | 不可商用 |  |
