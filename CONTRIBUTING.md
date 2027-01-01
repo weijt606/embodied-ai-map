@@ -29,7 +29,7 @@ Use one of the three forms: correction, project suggestion, or idea or question.
 - For help with a listed project, or to report a security problem in it, contact that project directly.
 - Issues are public. Do not post personal data, credentials, or confidential or leaked material. We may edit or remove posts that contain them.
 
-We check each claim against its source and say why when we close an issue. Issues without a usable source may be closed; you can add one later and ask to reopen.
+We aim to check claims against their sources and normally say why an issue is closed. Issues without a usable source may be closed; you can add one later and ask to reopen. We may close or remove posts that break these rules.
 
 ## Rules for listings
 

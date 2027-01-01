@@ -86,22 +86,23 @@ def banner(ps, lang):
     """Original line drawing of a robot arm: one joint per category, with its project count."""
     i = LANGS.index(lang); z = lang == "zh"
     font = "'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" if z else "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
-    at = [(610, 214, 284), (715, 112, 68), (835, 190, 238), (955, 112, 68), (1075, 190, 238)]  # x, y, label y
+    at = [(610, 196, 292), (715, 118, 62), (835, 190, 264), (955, 118, 62), (1075, 190, 264)]  # x, y, label y
     text = lambda x, y, size, s, extra="": f'<text x="{x}" y="{y}" font-size="{size}" {extra}>{s}</text>'
     sub = ["代码、权重、数据、硬件", "分别能不能商用，能配哪些机器人"] if z else ["Commercial use by code, weights, data", "and hardware, plus robot compatibility"]
     o = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img">',
          f'<title>{"具身智能地图" if z else "Embodied AI Map"}</title>',
          '<rect width="1200" height="320" rx="16" fill="#f6f4ee"/>', f'<g font-family="{font}" fill="#1f2937">',
          text(56, 142, 58 if z else 50, "具身智能地图" if z else "Embodied AI Map", 'font-weight="700"'),
-         text(56, 192, 22, sub[0], 'fill="#4b5563"'), text(56, 222, 22, sub[1], 'fill="#4b5563"'),
+         text(56, 192, 24, sub[0], 'fill="#4b5563"'), text(56, 224, 24, sub[1], 'fill="#4b5563"'),
          '<path d="M560 254H660" stroke="#1f2937" stroke-width="10" stroke-linecap="round"/>',
-         '<path d="M610 250V214L715 112L835 190L955 112L1075 190L1122 132" fill="none" stroke="#1f2937" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>',
+         '<path d="M610 250V196L715 118L835 190L955 118L1075 190L1122 132" fill="none" stroke="#1f2937" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>',
          '<path d="M1104 110L1122 132L1148 136M1104 110L1112 84M1148 136L1164 114" fill="none" stroke="#1f2937" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>']
     for (cid, zh, en), (x, y, ly) in zip(CATS, at):
         n = sum(p["category"] == cid for p in ps)
-        o += [f'<circle cx="{x}" cy="{y}" r="27" fill="#c2410c" stroke="#f6f4ee" stroke-width="5"/>',
-              text(x, y + 8, 23, n, 'fill="#ffffff" font-weight="700" text-anchor="middle"'),
-              text(x, ly, 19, zh if z else en, 'font-weight="600" text-anchor="middle"')]
+        label = {"framework": ("框架工具", "Frameworks"), "hardware": ("硬件", "Hardware")}.get(cid, (zh, en))[i]  # short enough for phones
+        o += [f'<circle cx="{x}" cy="{y}" r="36" fill="#c2410c" stroke="#f6f4ee" stroke-width="5"/>',
+              text(x, y + 12, 34, n, 'fill="#ffffff" font-weight="700" text-anchor="middle"'),
+              text(x, ly, 29, label, 'font-weight="600" text-anchor="middle"')]
     return o + ["</g>", "</svg>"]
 
 
@@ -110,9 +111,10 @@ def pages(ps, cs, history):
     for i, lang in enumerate(LANGS):
         z = lang == "zh"; t = lambda zh, en: zh if z else en
         pre = "zh/" if z else ""
+        counts = t("、", ", ").join(f"{t(c[1], c[2])} {sum(p['category'] == c[0] for p in ps)}" for c in CATS)
         o = [t("# Embodied AI Map 具身智能地图", "# Embodied AI Map"), "", switch(lang, "README.md"), "",
-             t('<img src="../assets/banner-zh.svg" alt="具身智能地图：一只机械臂，每个关节是一类项目及其数量" width="100%">',
-               '<img src="assets/banner-en.svg" alt="Embodied AI Map: a robot arm where each joint is a project category with its count" width="100%">'), "",
+             t(f'<img src="../assets/banner-zh.svg" alt="具身智能地图，机械臂的五个关节对应五类项目：{counts}" width="100%">',
+               f'<img src="assets/banner-en.svg" alt="Embodied AI Map, a robot arm with one joint per project category: {counts}" width="100%">'), "",
              t("盘点具身智能的软件和硬件项目，从开源做起：每个项目是什么、还在不在维护、代码、权重、数据和硬件分别能不能商用、能和哪些机器人一起用。",
                "A map of embodied AI software and hardware, starting with open source: what each project is, whether it is maintained, whether its code, weights, data and hardware allow commercial use, and which robots it works with."), "",
              t(f"现有 {len(ps)} 个项目。", f"{len(ps)} projects so far."), "", t("## 从机器人开始找", "## Start from a robot"), ""]

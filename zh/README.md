@@ -4,7 +4,7 @@
 [![EN](https://img.shields.io/badge/EN-English-2563eb?style=for-the-badge&labelColor=1d4ed8)](../README.md)
 [![LICENSE](https://img.shields.io/badge/LICENSE-MIT-16a34a?style=for-the-badge&labelColor=166534)](../LICENSE)
 
-<img src="../assets/banner-zh.svg" alt="具身智能地图：一只机械臂，每个关节是一类项目及其数量" width="100%">
+<img src="../assets/banner-zh.svg" alt="具身智能地图，机械臂的五个关节对应五类项目：模型 12、数据集 3、仿真器 5、框架和工具 9、硬件和 SDK 8" width="100%">
 
 盘点具身智能的软件和硬件项目，从开源做起：每个项目是什么、还在不在维护、代码、权重、数据和硬件分别能不能商用、能和哪些机器人一起用。
 

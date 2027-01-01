@@ -3,25 +3,25 @@
 <rect width="1200" height="320" rx="16" fill="#f6f4ee"/>
 <g font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" fill="#1f2937">
 <text x="56" y="142" font-size="58" font-weight="700">具身智能地图</text>
-<text x="56" y="192" font-size="22" fill="#4b5563">代码、权重、数据、硬件</text>
-<text x="56" y="222" font-size="22" fill="#4b5563">分别能不能商用，能配哪些机器人</text>
+<text x="56" y="192" font-size="24" fill="#4b5563">代码、权重、数据、硬件</text>
+<text x="56" y="224" font-size="24" fill="#4b5563">分别能不能商用，能配哪些机器人</text>
 <path d="M560 254H660" stroke="#1f2937" stroke-width="10" stroke-linecap="round"/>
-<path d="M610 250V214L715 112L835 190L955 112L1075 190L1122 132" fill="none" stroke="#1f2937" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M610 250V196L715 118L835 190L955 118L1075 190L1122 132" fill="none" stroke="#1f2937" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M1104 110L1122 132L1148 136M1104 110L1112 84M1148 136L1164 114" fill="none" stroke="#1f2937" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="610" cy="214" r="27" fill="#c2410c" stroke="#f6f4ee" stroke-width="5"/>
-<text x="610" y="222" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">12</text>
-<text x="610" y="284" font-size="19" font-weight="600" text-anchor="middle">模型</text>
-<circle cx="715" cy="112" r="27" fill="#c2410c" stroke="#f6f4ee" stroke-width="5"/>
-<text x="715" y="120" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
-<text x="715" y="68" font-size="19" font-weight="600" text-anchor="middle">数据集</text>
-<circle cx="835" cy="190" r="27" fill="#c2410c" stroke="#f6f4ee" stroke-width="5"/>
-<text x="835" y="198" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">5</text>
-<text x="835" y="238" font-size="19" font-weight="600" text-anchor="middle">仿真器</text>
-<circle cx="955" cy="112" r="27" fill="#c2410c" stroke="#f6f4ee" stroke-width="5"/>
-<text x="955" y="120" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">9</text>
-<text x="955" y="68" font-size="19" font-weight="600" text-anchor="middle">框架和工具</text>
-<circle cx="1075" cy="190" r="27" fill="#c2410c" stroke="#f6f4ee" stroke-width="5"/>
-<text x="1075" y="198" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">8</text>
-<text x="1075" y="238" font-size="19" font-weight="600" text-anchor="middle">硬件和 SDK</text>
+<circle cx="610" cy="196" r="36" fill="#c2410c" stroke="#f6f4ee" stroke-width="5"/>
+<text x="610" y="208" font-size="34" fill="#ffffff" font-weight="700" text-anchor="middle">12</text>
+<text x="610" y="292" font-size="29" font-weight="600" text-anchor="middle">模型</text>
+<circle cx="715" cy="118" r="36" fill="#c2410c" stroke="#f6f4ee" stroke-width="5"/>
+<text x="715" y="130" font-size="34" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+<text x="715" y="62" font-size="29" font-weight="600" text-anchor="middle">数据集</text>
+<circle cx="835" cy="190" r="36" fill="#c2410c" stroke="#f6f4ee" stroke-width="5"/>
+<text x="835" y="202" font-size="34" fill="#ffffff" font-weight="700" text-anchor="middle">5</text>
+<text x="835" y="264" font-size="29" font-weight="600" text-anchor="middle">仿真器</text>
+<circle cx="955" cy="118" r="36" fill="#c2410c" stroke="#f6f4ee" stroke-width="5"/>
+<text x="955" y="130" font-size="34" fill="#ffffff" font-weight="700" text-anchor="middle">9</text>
+<text x="955" y="62" font-size="29" font-weight="600" text-anchor="middle">框架工具</text>
+<circle cx="1075" cy="190" r="36" fill="#c2410c" stroke="#f6f4ee" stroke-width="5"/>
+<text x="1075" y="202" font-size="34" fill="#ffffff" font-weight="700" text-anchor="middle">8</text>
+<text x="1075" y="264" font-size="29" font-weight="600" text-anchor="middle">硬件</text>
 </g>
 </svg>
