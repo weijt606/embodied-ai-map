@@ -7,7 +7,7 @@
     "x-vla"
   ],
   "summary": {
-    "zh": "用少量可学习参数适配不同机器人，已接入 LeRobot。",
+    "zh": "用少量可学习的提示向量适配不同机器人，已接入 LeRobot。",
     "en": "Adapts to different robots with a small set of learned prompts; integrated in LeRobot."
   },
   "licenses": [
