@@ -81,7 +81,7 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f1f1ef">
-<link rel="icon" href="{asset('icon.svg')}" type="image/svg+xml">
+<link rel="icon" href="{asset('logo.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset('style.css')}">
@@ -91,7 +91,7 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 <body>
 <a class="skip" href="#main">{t('跳到正文', 'Skip to content')}</a>
 <header class="bar">
-<a class="brand" href="{t.pre}/">{ICON}<span>{NAME[t.i]}</span></a>
+<a class="brand" href="{t.pre}/"><img src="{asset('logo.svg')}" alt="" width="28" height="28"><span>{NAME[t.i]}</span></a>
 <nav class="links" aria-label="{t('主导航', 'Main')}">{items}</nav>
 <a class="find" href="{t.pre}/#projects" data-index="{asset(t('search-zh.json', 'search-en.json'))}" aria-label="{t('搜索', 'Search')}">{FIND}<span>{t('搜索', 'Search')}</span><kbd>⌘K</kbd></a>
 <a class="ib gh" href="{REPO}" aria-label="GitHub" title="GitHub">{GITHUB}</a>
@@ -104,7 +104,7 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 {body}
 </main>
 <footer><div class="wrap">
-<div><a class="brand" href="{t.pre}/">{ICON}<span>{NAME[t.i]}</span></a>
+<div><a class="brand" href="{t.pre}/"><img src="{asset('logo.svg')}" alt="" width="28" height="28"><span>{NAME[t.i]}</span></a>
 <p>{t('许可证摘要是我们的理解，不是法律意见。兼容情况来自官方文档，我们没有实测。名称和商标归其所有者。', 'Licence summaries are our reading, not legal advice. Compatibility comes from official documentation; we have not tested it. Names and trademarks belong to their owners.')}</p></div>
 {foot}
 </div></footer>
@@ -113,8 +113,6 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 """
 
 
-# web/logo.svg is the full logo. ICON has the same proportions without the joints, for sizes below 48 px.
-ICON = '<svg viewBox="0 0 128 128" width="32" height="32" aria-hidden="true"><rect width="128" height="128" rx="33" fill="#141517"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="10.5" d="M18.8 43.2 27.5 60.9 50 49.75 69.5 49.5 80.5 31.7"/><path stroke-width="12.6" d="M50 51 63.5 73.25M67.9 114.8 50.4 95.7 63.5 73.25 86.6 61.3 104 42"/></g><rect x="25" y="10" width="36.6" height="27.4" rx="12.5" fill="#fff"/><rect x="36.3" y="18.5" width="25.3" height="10.4" rx="5.2" fill="#ff5b0a"/></svg>'
 
 FIND = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>'
 BURGER = '<svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11"/></svg>'
@@ -223,7 +221,7 @@ def about(t, ps, ms, history):
         own = [p for p in ps if m["id"] in p["maintainers"]]
         links = t("、", ", ").join(f'<a href="{t.pre}/projects/{p["id"]}/">{e(p["name"])}</a>' for p in own)
         who += f'<li><a href="{e(m["url"])}">{e(m["name"][t.lang])}</a> <small>{KIND[m["type"]][t.i]}</small><span>{links}</span></li>'
-    body = f"""<article class="wrap detail"><img class="logo" src="/logo.svg" alt="" width="112" height="112"><h1>{t('说明', 'About')}</h1><p class="lead">{TAGLINE[t.i]}</p>
+    body = f"""<article class="wrap detail"><img class="logo" src="{asset('logo.svg')}" alt="" width="112" height="112"><h1>{t('说明', 'About')}</h1><p class="lead">{TAGLINE[t.i]}</p>
 <h2>{t('怎么收录', 'What is listed')}</h2><p>{t('代码、权重、数据或硬件设计至少有一项公开的项目。公开不等于开源：有些项目禁止商用，有些没写许可证。个人和公司用同一标准。', 'Projects that publish at least one of these: code, weights, data or hardware designs. Public does not always mean open source: some forbid commercial use and some state no licence. Individuals and companies follow the same standard.')}</p>
 <p>{t('全部数据和依据都在', 'All data and sources are on')} <a href="{REPO}">GitHub</a>{t('，采用 MIT 许可。', ' under the MIT licence.')}</p>
 <h2 id="gains">{t('新增星标榜', 'Star gains')}</h2><div class="gains">{board_html(t, ps, history)}<p class="fine">{t('星标反映关注度，不代表质量、安全或适用性。', 'Stars show attention, not quality, safety or fit.')}</p></div>
@@ -286,7 +284,6 @@ def main():
     for p in ps: p["who"] = [n for m in p["maintainers"] for n in ms[m]["name"].values()]
     if OUT.exists(): shutil.rmtree(OUT)
     shutil.copytree(ROOT / "web", OUT, ignore=shutil.ignore_patterns("src"))
-    (OUT / "icon.svg").write_text(ICON.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1), "utf-8")
     for t in (Lang("en"), Lang("zh")):  # search index, loaded when the search opens
         low = lambda *x: " ".join(x).lower(); cat = {c[0]: t(c[1], c[2]) for c in CATS}
         rows = [{"name": p["name"], "kind": cat[p["category"]], "url": f"{t.pre}/projects/{p['id']}/", "text": low(p["name"], p["repo"], *p["summary"].values(), *p["who"], cat[p["category"]])} for p in sorted(ps, key=lambda p: -p["snapshot"]["stars"])]

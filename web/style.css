@@ -14,7 +14,7 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px;text-dec
 .skip{position:absolute;left:-999px;top:10px;background:#fff;padding:10px 16px;z-index:9}.skip:focus{left:12px}
 .bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--rule)}
 .bar{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 max(32px,(100% - 1280px)/2)}
-.brand{display:flex;align-items:center;gap:9px;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}.brand svg{width:26px;height:26px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}.brand img{width:28px;height:28px}
 /* Quiet controls: 14px text, 34px high, a tint only on hover */
 .links{display:flex;gap:2px;margin:0 auto 0 18px}.links a,.lang{font-size:14px;line-height:22px;padding:6px 11px;border-radius:7px;color:#4c4d4f;text-decoration:none;white-space:nowrap;transition:background .12s,color .12s}.links a:hover,.lang:hover,.ib:hover{background:#f2f2f0;color:var(--ink)}.links [aria-current]{color:var(--ink);font-weight:500}
 .bar>.lang{padding-inline:8px;margin-right:-8px}

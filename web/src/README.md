@@ -10,4 +10,4 @@ Everything here is an original generic design and does not show a real product. 
 
 Third-party files on the website: three.js (MIT, `web/licenses/three.txt`) and the Hanken Grotesk font (SIL OFL 1.1, `web/fonts/OFL.txt`).
 
-`web/logo.svg` is the logo; `ICON` in `scripts/web.py` is its small version. `web/og-en.jpg` and `web/og-zh.jpg` are the share images. They show no project counts, so they do not go out of date.
+`web/logo.svg` is the logo, used at every size. `web/og-en.jpg` and `web/og-zh.jpg` are the share images. They show no project counts, so they do not go out of date.
