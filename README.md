@@ -26,7 +26,7 @@ A map of embodied AI software and hardware, starting with open source: what each
 | [MolmoAct2](https://github.com/allenai/molmoact2) | Ships fine-tuned checkpoints for SO-100/101, Franka DROID and bimanual YAM. | Code: Yes<br>Weights: Unclear | Active | 856 |
 | [Galaxea G0.5](https://github.com/OpenGalaxea/GalaxeaVLA) | Galaxea's VLA model, with an SO-100/101 checkpoint and deployment scripts. | Code: No<br>Weights: No | Active | 838 |
 | [X-VLA](https://github.com/2toinf/X-VLA) | Adapts to different robots with a small set of learned prompts; integrated in LeRobot. | Code: Yes<br>Weights: Yes | Active | 769 |
-| [UnifoLM-VLA-0](https://github.com/unitreerobotics/unifolm-vla) | Unitree's VLA model for humanoid manipulation, released with 12 G1 datasets. | Code: Unclear<br>Weights: No | Slow | 663 |
+| [UnifoLM-VLA-0](https://github.com/unitreerobotics/unifolm-vla) | Unitree's VLA model for humanoid manipulation, released with 12 G1 datasets. | Code: Unclear<br>Weights: No<br>Data: With conditions | Slow | 663 |
 
 ## Datasets
 
@@ -77,7 +77,7 @@ For licence names, sources and contradictions, see [licence details](licenses.md
 ## Notes
 
 - "Commercial use" is our reading of each licence, not legal advice. Read the original first. "Yes" still means following its terms, such as attribution.
-- Public code is not always open source. Some projects forbid commercial use and some state no licence; see the licence details.
+- We list projects that publish at least one of these: code, weights, data or hardware designs. Public does not always mean open source: some projects forbid commercial use and some state no licence; see the licence details.
 - We do not trace the licences of all training data and base models; we note problems where we found them.
 - Projects are sorted by stars. That is not a recommendation or a quality ranking. Listing is not an endorsement.
 - Compatibility means the documentation says so. It does not mean safe, or tested by us. Robots can injure people: follow the maker's safety instructions.
