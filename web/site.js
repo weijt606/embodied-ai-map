@@ -4,7 +4,7 @@
   document.querySelectorAll('.lang').forEach(a => a.addEventListener('click', () => { a.search = location.search; a.hash = location.hash; }));
   document.querySelector('#menu').addEventListener('click', ev => { if (ev.target.closest('a')) ev.currentTarget.hidePopover?.(); });
 
-  const open = document.querySelector('.find'), box = document.querySelector('.palette'), input = box.querySelector('input'), list = box.querySelector('ul'), none = box.querySelector('p');
+  const open = document.querySelector('.find'), box = document.querySelector('.palette'), input = box.querySelector('input'), list = box.querySelector('ul'), none = box.querySelector('p'), said = box.querySelector('[role=status]');
   if (!/Mac|iPhone|iPad/.test(navigator.platform)) open.querySelector('kbd').textContent = 'Ctrl K';
   let index, at = 0;
   const draw = () => {
@@ -14,7 +14,7 @@
       const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('span');
       a.href = r.url; b.textContent = r.name; s.textContent = r.kind; a.append(b, s); li.append(a); li.role = 'presentation'; a.role = 'option'; a.id = 'hit' + i; a.tabIndex = -1; li.onpointermove = () => mark(i); return li;
     }));
-    none.hidden = hits.length > 0; mark(0);
+    none.hidden = hits.length > 0; said.textContent = said.dataset.text.replace('{n}', hits.length); mark(0);
   };
   const mark = i => { at = i; [...list.children].forEach((li, k) => { li.firstChild.classList.toggle('on', k === i); li.firstChild.ariaSelected = k === i; }); if (list.children[i]) input.setAttribute('aria-activedescendant', 'hit' + i); else input.removeAttribute('aria-activedescendant'); list.children[i]?.scrollIntoView({ block: 'nearest' }); };
   const show = async () => {

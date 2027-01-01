@@ -3,6 +3,7 @@
   if (!form) return;
   const rows = [...document.querySelectorAll('.row')], groups = [...document.querySelectorAll('.group')];
   const count = form.querySelector('.count'), none = document.querySelector('.empty'), keys = ['q', 'cat', 'use', 'status'];
+  const aimed = () => document.getElementById(location.hash.slice(1));
   const apply = save => {
     const v = Object.fromEntries(keys.map(k => [k, form.elements[k].value.trim()]));
     const words = v.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -25,7 +26,7 @@
     count.textContent = (n === 1 ? count.dataset.one : count.dataset.many).replace('{n}', n);
     if (save) {
       const p = new URLSearchParams(Object.entries(v).filter(([, x]) => x));
-      history.replaceState(null, '', location.pathname + (p.size ? '?' + p : '') + location.hash);
+      history.replaceState(null, '', location.pathname + (p.size ? '?' + p : '') + (aimed()?.hidden ? '' : location.hash));
     }
   };
   // An empty value does not select the "All" radio button, so check it directly.
@@ -43,6 +44,6 @@
     if (g && g.hidden) { clear(); }
   });
   apply(false);
-  const aim = location.hash && document.getElementById(location.hash.slice(1));
-  if (aim && aim.hidden) { clear(); aim.scrollIntoView(); }
+  const aim = aimed();
+  if (aim?.hidden) { clear(); aim.scrollIntoView(); }
 })();
