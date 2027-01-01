@@ -12,7 +12,6 @@ REPO = "https://github.com/weijt606/embodied-ai-map"
 OUT = ROOT / "_site"
 e = functools.partial(html.escape, quote=True)
 JOINTS = {"model": (15.1, 55.19, 8.71), "dataset": (30.41, 37.33, 7.91), "simulator": (45.09, 53.2, 7.05), "framework": (58.67, 37.04, 6.4), "hardware": (71.52, 50.63, 5.76)}  # left, top and width in percent of the stage, rest pose
-SHORT = {"yes": ("可以", "Yes"), "conditional": ("有条件", "Conditions"), "no": ("不可以", "No"), "unclear": ("不明确", "Unclear")}
 ZH_LICENCE = {"Not stated": "未说明", "Varies by model": "各模型不同", "BSD-3-Clause (package metadata only)": "BSD-3-Clause（仅包元数据）", "Per package": "各软件包分别声明", "See model LICENSE": "见模型附带的 LICENSE"}
 
 
@@ -53,7 +52,8 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta name="theme-color" content="#f1f1ef">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="{asset('icon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset('style.css')}">
 {ld}
@@ -61,7 +61,7 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 <body>
 <a class="skip" href="#main">{t('跳到正文', 'Skip to content')}</a>
 <header class="bar"><div class="wrap">
-<a class="brand" href="{t.pre}/">{JOINT}<span>{NAME[t.i]}</span></a>
+<a class="brand" href="{t.pre}/">{MARK}<span>{NAME[t.i]}</span></a>
 <nav aria-label="{t('主导航', 'Main')}">{''.join(f'<a href="{h}"{here if h == t.pre + path else ""}>{n}</a>' for h, n in nav)}</nav>
 <a class="lang" href="{other}" lang="{t('en', 'zh-Hans')}" hreflang="{t('en', 'zh-Hans')}">{t('English', '中文')}</a>
 </div></header>
@@ -77,20 +77,26 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 """
 
 
-JOINT = '<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#111"/><circle cx="16" cy="16" r="4.2" fill="#ff5a14"/></svg>'
+MARK = '<svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#111"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="6" d="M25 25 30 39 27 49 31 58M30 39 43 32 56 21"/><path stroke-width="5" d="M25 26 37 27 42 19M25 26 13 31 9 22"/></g><rect x="13" y="6" width="17" height="14" rx="6" fill="#fff"/><rect x="18" y="10.5" width="12" height="5" rx="2.5" fill="#ff5a14"/></svg>'  # a robot mid-kick
 
 
-def verdict(t, k, words=USE): return f'<span class="g {k}">{words[k][t.i]}</span>'
+def verdict(t, k): return f'<span class="g {k}">{USE[k][t.i]}</span>'
+
+
+def picture(c):
+    src = asset(f'img/{c}.webp')
+    return f'<img class="obj" src="{src}" alt="" width="800" height="800" loading="lazy">'
 
 
 def row(t, p):
     have = {l["scope"]: l["commercial"] for l in p["licenses"]}; tags = " ".join(f"{k}-{v}" for k, v in have.items())
     if all(v == "yes" for v in have.values()): tags += " all-yes"
     s = status(p)
-    cells = "".join(f'<dd class="{"" if k in have else "off"}"><b>{v[t.i]}</b>{verdict(t, have[k], SHORT) if k in have else ""}</dd>' for k, v in SCOPE.items())
+    cells = "".join(f'<li class="g {have[k]}">{v[t.i]}<span class="sr">{t("：", ": ")}{USE[have[k]][t.i]}</span></li>' for k, v in SCOPE.items() if k in have)
+    old = f' <span class="st {s}">{STATUS[s][t.i]}</span>' if s in ("stale", "discontinued") else ""
     return f"""<li class="row" data-cat="{p['category']}" data-use="{tags}" data-status="{s}" data-text="{e((p['name'] + ' ' + p['repo'] + ' ' + ' '.join(p['summary'].values()) + ' ' + ' '.join(p['who'])).lower())}">
-<div class="what"><h4><a href="{t.pre}/projects/{p['id']}/">{e(p['name'])}</a></h4><p>{e(p['summary'][t.lang])}</p></div>
-<dl>{cells}</dl><p class="meta"><span class="st {s}">{STATUS[s][t.i]}</span><span>{p['snapshot']['stars']:,} <span class="u">{t('星', 'stars')}</span></span></p>
+<div class="what"><h4><a href="{t.pre}/projects/{p['id']}/">{e(p['name'])}</a></h4><p>{e(p['summary'][t.lang])}{old}</p></div>
+<ul class="marks">{cells}</ul><p class="meta">{p['snapshot']['stars']:,} <span class="u">{t('星', 'stars')}</span></p>
 </li>"""
 
 
@@ -121,17 +127,18 @@ def home(t, ps, cs, history):
 <p class="count" aria-live="polite" data-one="{t('{n} 个项目', '{n} project')}" data-many="{t('{n} 个项目', '{n} projects')}"></p>
 <button type="reset">{t('清除', 'Clear')}</button>
 </form>"""
-    groups = "".join(f'<section class="group" id="{c}"><h3>{t(zh, en)} <small>{n[c]}</small></h3><ul class="rows">{"".join(row(t, p) for p in sorted((p for p in ps if p["category"] == c), key=lambda p: -p["snapshot"]["stars"]))}</ul></section>' for c, zh, en in CATS)
+    groups = "".join(f'<section class="group" id="{c}"><div class="side"><h3>{t(zh, en)} <small>{n[c]}</small></h3>{picture(c)}</div><div><ul class="rows">{"".join(row(t, p) for p in sorted((p for p in ps if p["category"] == c), key=lambda p: -p["snapshot"]["stars"]))}</ul><button type="button" class="btn all" data-text="{t("展开其余 {n} 个", "Show {n} more")}" hidden></button></div></section>' for c, zh, en in CATS)
     body = f"""<section class="hero"><div class="wrap">
 <h1>{NAME[t.i]}</h1>
 <div class="say"><p>{t('每个项目的代码、权重、数据和硬件能不能商用，能配哪些机器人，一处查清。', 'See whether the code, weights, data and hardware of each project allow commercial use, and which robots they work with.')}</p>
 <p class="go"><a class="btn main" href="#projects">{t('浏览项目', 'Browse projects')}</a><a class="btn" href="#robots">{t('从机器人找模型', 'Start from a robot')}</a></p></div>
 <div class="arm"><img class="pic" src="{asset('arm.webp')}" alt="" width="1600" height="960"><nav aria-label="{t('按类别浏览', 'Browse by category')}">{joints}</nav></div>
 </div></section>
-<section class="dark" id="robots"><div class="wrap"><h2>{t('你的机器人能跑什么模型？', 'What runs on your robot?')}</h2><div class="two">{robots}</div></div></section>
+<section class="dark" id="robots"><div class="wrap"><h2>{t('你的机器人能跑什么模型？', 'What runs on your robot?')}</h2><img class="reach" src="{asset('img/dark.webp')}" alt="" width="1481" height="894" loading="lazy"><div class="two">{robots}</div></div></section>
 <section class="wrap" id="projects"><h2>{t('项目', 'Projects')}</h2>
-<p class="lead">{t('各列写的是能否商用。“可以”也要遵守署名等条款。同类项目按星数排列，不是质量排名。', 'Columns show whether commercial use is allowed. “Yes” still means following terms such as attribution. Sorted by stars within each category, which is not a quality ranking.')}</p>
-{filters}{groups}<p class="empty" hidden>{t('没有符合条件的项目，试试放宽筛选。', 'No project matches. Try fewer filters.')}</p></section>
+{filters}
+<div class="key"><ul>{''.join(f'<li>{verdict(t, k)}</li>' for k in ('yes', 'conditional', 'no', 'unclear'))}</ul><p>{t('符号表示各部分能否商用；可商用也要遵守署名等条款。按星数排列，不是质量排名。', 'Marks show commercial use of each part; terms such as attribution still apply. Sorted by stars, not by quality.')}</p></div>
+{groups}<p class="empty" hidden>{t('没有符合条件的项目，试试放宽筛选。', 'No project matches. Try fewer filters.')}</p></section>
 <section class="wrap" id="gains"><h2>{t('新增星标榜', 'Star gains')}</h2><div>{board_html(t, ps, history)}<p class="fine">{t('星标反映关注度，不代表质量、安全或适用性。', 'Stars show attention, not quality, safety or fit.')}</p></div></section>
 <script src="{asset('app.js')}" defer></script>
 <script src="{asset('arm.js')}" type="module"></script>"""
@@ -146,7 +153,7 @@ def project(t, p, cs, ms):
     fit = "".join(f'<li><a href="{t.pre}/robots/{c["id"]}/">{e(c["name"])}</a><span>{e(r["item"])}</span><span class="lv {r["level"]}">{LEVEL[r["level"]][i].split(" ", 1)[1]}</span></li>' for c, r in uses)
     note = f'<p class="alert">{e(p["notice"][t.lang])} <a href="{e(p["notice"]["source"])}">{t("来源", "Source")}</a></p>' if p.get("notice") else ""
     body = f"""<article class="wrap detail"><p class="crumb"><a href="{t.pre}/#{p['category']}">{cat}</a></p>
-<h1>{e(p['name'])}</h1><p class="lead">{e(p['summary'][t.lang])}</p>{note}
+<div class="top"><div><h1>{e(p['name'])}</h1><p class="lead">{e(p['summary'][t.lang])}</p>{note}</div>{picture(p['category'])}</div>
 <dl class="spec"><div><dt>{t('维护方', 'Maintainer')}</dt><dd>{who}</dd></div><div><dt>{t('状态', 'Status')}</dt><dd><span class="st {s}">{STATUS[s][i]}</span></dd></div><div><dt>{t('最近提交', 'Last commit')}</dt><dd>{p['snapshot']['last_commit']}</dd></div><div><dt>{t('GitHub 星数', 'GitHub stars')}</dt><dd>{p['snapshot']['stars']:,}</dd></div></dl>
 <p class="go"><a class="btn main" href="https://github.com/{e(p['repo'])}">{t('打开 GitHub 仓库', 'Open on GitHub')}</a></p>
 <h2>{t('能否商用', 'Commercial use')}</h2><ul class="lics">{lic}</ul>
@@ -192,7 +199,7 @@ def main():
     for p in ps: p["who"] = [n for m in p["maintainers"] for n in ms[m]["name"].values()]
     if OUT.exists(): shutil.rmtree(OUT)
     shutil.copytree(ROOT / "web", OUT, ignore=shutil.ignore_patterns("src"))
-    (OUT / "icon.svg").write_text(JOINT.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1), "utf-8")
+    (OUT / "icon.svg").write_text(MARK.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1), "utf-8")
     paths = []
     def put(t, path, text):
         f = OUT / (t.pre + path).lstrip("/") / "index.html"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(text, "utf-8"); paths.append(path)
