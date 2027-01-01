@@ -137,7 +137,7 @@ def board_html(t, ps, history):
     return f'<p>{t(f"{g[0]} 到 {g[1]} 的净新增星数，前 10 名。", f"Net stars gained from {g[0]} to {g[1]}, top 10.")}</p><ol class="board">{rows}</ol>'
 
 
-def home(t, ps, cs, history):
+def home(t, ps, cs):
     n = {c: sum(p["category"] == c for p in ps) for c, *_ in CATS}
     joints = "".join(f'<a class="joint" href="#{c}" style="left:{JOINTS[c][0]}%;top:{JOINTS[c][1]}%;width:{JOINTS[c][2]}%"><b>{n[c]}</b><span>{t({"framework": "框架工具", "hardware": "硬件"}.get(c, zh), {"framework": "Frameworks", "hardware": "Hardware"}.get(c, en))}</span></a>' for c, zh, en in CATS)
     robots = ""
@@ -166,7 +166,6 @@ def home(t, ps, cs, history):
 {filters}
 <div class="key"><ul>{''.join(f'<li>{verdict(t, k)}</li>' for k in ('yes', 'conditional', 'no', 'unclear'))}</ul><p>{t('符号表示各部分能否商用；可商用也要遵守署名等条款。按星数排列，不是质量排名。', 'Marks show commercial use of each part; terms such as attribution still apply. Sorted by stars, not by quality.')}</p></div>
 {groups}<p class="empty" hidden>{t('没有符合条件的项目，试试放宽筛选。', 'No project matches. Try fewer filters.')}</p></section>
-<section class="wrap" id="gains"><h2>{t('新增星标榜', 'Star gains')}</h2><div>{board_html(t, ps, history)}<p class="fine">{t('星标反映关注度，不代表质量、安全或适用性。', 'Stars show attention, not quality, safety or fit.')}</p></div></section>
 <script src="{asset('app.js')}" defer></script>
 <script src="{asset('arm.js')}" type="module"></script>"""
     return page(t, "/", t(f"{NAME[0]}：具身智能项目、许可证与机器人兼容", f"{NAME[1]}: projects, licences and robot compatibility"), TAGLINE[t.i], body, "home")
@@ -190,8 +189,9 @@ def project(t, p, cs, ms):
 
 
 def robot(t, c, ids):
-    def table(rows):
-        return '<ul class="compat">' + "".join(f"""<li><div><h3>{f'<a href="{t.pre}/projects/{r["project"]}/">{e(r["item"])}</a>' if r["project"] in ids else e(r["item"])}</h3><span class="lv {r['level']}">{LEVEL[r['level']][t.i].split(' ', 1)[1]}</span></div><p>{e(r['note'][t.lang])} <a href="{e(r['source'])}">{t('依据', 'Source')}</a></p></li>""" for r in rows) + "</ul>"
+    def table(rows):  # one block per level, so the level is not repeated on every line
+        item = lambda r: f"""<li><h4>{f'<a href="{t.pre}/projects/{r["project"]}/">{e(r["item"])}</a>' if r["project"] in ids else e(r["item"])}</h4><p>{e(r['note'][t.lang])} <a href="{e(r['source'])}">{t('依据', 'Source')}</a></p></li>"""
+        return "".join(f'<section class="tier"><h3 class="lv {k}">{v[t.i].split(" ", 1)[1]}</h3><ul>{"".join(item(r) for r in rows if r["level"] == k)}</ul></section>' for k, v in LEVEL.items() if any(r["level"] == k for r in rows))
     ready = [m["item"] for m in c["models"] if m["level"] == "ready"]
     title = t(f"{c['name']} 能运行哪些模型？", f"Which models run on {c['name']}?")
     body = f"""<article class="wrap detail"><p class="crumb"><a href="{t.pre}/#robots">{t('机器人', 'Robots')}</a></p><h1>{e(title)}</h1>
@@ -203,7 +203,7 @@ def robot(t, c, ids):
     return page(t, f"/robots/{c['id']}/", f"{title} | {NAME[t.i]}", t(f"{c['name']} 的模型和仿真器兼容情况。有现成权重：{'、'.join(ready)}。", f"Model and simulator compatibility for {c['name']}. Ready checkpoints: {', '.join(ready)}."), body, crumbs=[(c["name"], f"{t.pre}/robots/{c['id']}/")])
 
 
-def about(t, ps, ms):
+def about(t, ps, ms, history):
     who = ""
     for m in sorted(ms.values(), key=lambda m: m["name"]["en"].lower()):
         own = [p for p in ps if m["id"] in p["maintainers"]]
@@ -212,6 +212,7 @@ def about(t, ps, ms):
     body = f"""<article class="wrap detail"><img class="logo" src="/logo.svg" alt="" width="112" height="112"><h1>{t('说明', 'About')}</h1><p class="lead">{TAGLINE[t.i]}</p>
 <h2>{t('怎么收录', 'What is listed')}</h2><p>{t('代码、权重、数据或硬件设计至少有一项公开的项目。公开不等于开源：有些项目禁止商用，有些没写许可证。个人和公司用同一标准。', 'Projects that publish at least one of these: code, weights, data or hardware designs. Public does not always mean open source: some forbid commercial use and some state no licence. Individuals and companies follow the same standard.')}</p>
 <p>{t('全部数据和依据都在', 'All data and sources are on')} <a href="{REPO}">GitHub</a>{t('，采用 MIT 许可。', ' under the MIT licence.')}</p>
+<h2 id="gains">{t('新增星标榜', 'Star gains')}</h2><div class="gains">{board_html(t, ps, history)}<p class="fine">{t('星标反映关注度，不代表质量、安全或适用性。', 'Stars show attention, not quality, safety or fit.')}</p></div>
 <h2 id="maintainers">{t('维护方', 'Maintainers')}</h2><p>{t('按英文名排序，不是排名，也不代表认可。', 'In alphabetical order. Not a ranking or an endorsement.')}</p><ul class="who">{who}</ul></article>"""
     return page(t, "/about/", f"{t('说明', 'About')} | {NAME[t.i]}", t("收录标准和维护方目录。", "What is listed and who maintains it."), body)
 
@@ -278,7 +279,7 @@ def main():
     def put(t, path, text):
         f = OUT / (t.pre + path).lstrip("/") / "index.html"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(text, "utf-8"); paths.append(path)
     for t in (Lang("en"), Lang("zh")):
-        put(t, "/", home(t, ps, cs, history)); put(t, "/about/", about(t, ps, ms)); put(t, "/terms/", terms(t)); put(t, "/privacy/", privacy(t))
+        put(t, "/", home(t, ps, cs)); put(t, "/about/", about(t, ps, ms, history)); put(t, "/terms/", terms(t)); put(t, "/privacy/", privacy(t))
         if OPERATOR: put(t, "/imprint/", imprint(t))
         put(t, "/stars/", page(t, "/stars/", f"{t('新增星标榜', 'Star gains')} | {NAME[t.i]}", t("具身智能项目每周净新增的 GitHub 星数。", "Net GitHub stars gained each week by embodied AI projects."),
             f'<article class="wrap detail"><h1>{t("新增星标榜", "Star gains")}</h1><div>{board_html(t, ps, history)}</div><p class="fine">{t("每周自动更新。星标反映关注度，不代表质量、安全或适用性。有的仓库还包含与机器人无关的内容，星数按整个仓库计。", "Updated automatically every week. Stars show attention, not quality, safety or fit. Some repositories also hold work unrelated to robots; stars cover the whole repository.")}</p></article>'))
