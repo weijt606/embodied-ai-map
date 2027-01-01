@@ -117,7 +117,8 @@ def pages(ps, cs, history):
               t("- 各类项目按星数排列，不代表推荐或质量排名。收录也不代表认可。", "- Projects are sorted by stars. That is not a recommendation or a quality ranking. Listing is not an endorsement."),
               t("- 兼容关系只说明文档里写了支持，不代表安全，也不代表我们实测过。机器人可能伤人，上电前请按厂商要求做好防护。", "- Compatibility means the documentation says so. It does not mean safe, or tested by us. Robots can injure people: follow the maker's safety instructions."),
               t("- 状态按仓库默认分支最后一次提交计算：半年内为活跃，半年到一年为更新放缓。", "- Status comes from the last commit on the default branch: active within six months, slow within a year."),
-              t(f"- 数据核实日期：{max(p['checked'] for p in ps)}。", f"- Data checked: {max(p['checked'] for p in ps)}."),
+              t(f"- 星数和状态更新日期：{max(p['snapshot']['date'] for p in ps)}，每周自动更新。", f"- Stars and status updated: {max(p['snapshot']['date'] for p in ps)}, refreshed automatically every week."),
+              t(f"- 许可证和兼容资料核实日期：{max(p['checked'] for p in ps)}。", f"- Licences and compatibility checked: {max(p['checked'] for p in ps)}."),
               t("- 各项目的名称和商标归其所有者，本项目与它们没有隶属或合作关系。", "- Names and trademarks belong to their owners. This project is not affiliated with them."),
               t("- 完整说明见[免责声明](DISCLAIMER.md)。", "- See the full [disclaimer](DISCLAIMER.md)."),
               "", t("发现错误或想推荐项目，见[贡献说明](CONTRIBUTING.md)。本仓库采用 [MIT 许可](../LICENSE)，被收录的项目各有自己的许可证。", "To report a mistake or suggest a project, see [Contributing](CONTRIBUTING.md). This repository is under the [MIT licence](LICENSE); the projects listed have their own licences.")]

@@ -91,7 +91,8 @@ For licence names, sources and contradictions, see [licence details](licenses.md
 - Projects are sorted by stars. That is not a recommendation or a quality ranking. Listing is not an endorsement.
 - Compatibility means the documentation says so. It does not mean safe, or tested by us. Robots can injure people: follow the maker's safety instructions.
 - Status comes from the last commit on the default branch: active within six months, slow within a year.
-- Data checked: 2027-01-01.
+- Stars and status updated: 2027-01-01, refreshed automatically every week.
+- Licences and compatibility checked: 2027-01-01.
 - Names and trademarks belong to their owners. This project is not affiliated with them.
 - See the full [disclaimer](DISCLAIMER.md).
 

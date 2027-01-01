@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Record today's GitHub stars for every project in data/stars.json.
 
-Run about once a week, then run build.py. Also refreshes each project's star
+The stars workflow runs this weekly, followed by build.py. Also refreshes each project's star
 count and last commit date. Needs the GitHub CLI, signed in. Only public
 repository totals are read; no data about the people who starred is collected.
 """
