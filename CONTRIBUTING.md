@@ -26,7 +26,7 @@ Use one of the three forms: correction, project suggestion, or idea or question.
 - If you work on the project, or on a competing one, say so. You are welcome to post either way.
 - If you used an AI tool to write the issue, open and check every link yourself first.
 - Discuss the content, not the people. No advertising, harassment or disputes between projects.
-- For help with a listed project, or to report a security problem in it, contact that project directly.
+- For help with a listed project, or to report a security problem in it, contact that project directly. For a security problem in this repository, see [SECURITY.md](SECURITY.md).
 - Issues are public. Do not post personal data, credentials, or confidential or leaked material. We may edit or remove posts that contain them.
 
 We aim to check claims against their sources and normally say why an issue is closed. Issues without a usable source may be closed; you can add one later and ask to reopen. We may close or remove posts that break these rules.

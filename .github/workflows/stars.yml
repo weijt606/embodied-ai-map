@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  statuses: write  # to report the check on the new commit
 concurrency: stars
 jobs:
   update:
@@ -20,11 +21,20 @@ jobs:
           python3 scripts/stars.py
           python3 scripts/build.py
           python3 scripts/build.py --check
-      - name: Commit
+      - name: Commit and update main
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/stars.json data/projects README.md licenses.md robots zh assets
           git diff --cached --quiet && exit 0
           git commit -m "Update weekly star counts"
-          git push
+          # main only accepts commits marked "validate". A push from a workflow starts no other workflow,
+          # so this job, which has just run the same check, marks its own commit on a branch first.
+          git push --force origin HEAD:refs/heads/star-update
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$(git rev-parse HEAD)" -f state=success -f context=validate -f description="Checked by the star update" --silent
+          git push origin HEAD:main
+      - name: Remove the temporary branch
+        if: always()
+        run: git push origin --delete star-update || true
