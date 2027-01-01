@@ -25,7 +25,7 @@ Who publishes or maintains the listed projects, in alphabetical order. This is n
 | [K-Scale Labs](https://github.com/kscalelabs) | Company | [K-Bot](https://github.com/kscalelabs/kbot) (Hardware and SDKs, reported closed) |
 | [ManiSkill team](https://github.com/mani-skill) | Community or project team | [ManiSkill 3](https://github.com/mani-skill/ManiSkill) (Simulators) |
 | [Newton project (Linux Foundation)](https://github.com/newton-physics) | Community or project team | [Newton](https://github.com/newton-physics/newton) (Simulators) |
-| [NVIDIA](https://www.nvidia.com/) | Company | [GR00T Whole-Body Control](https://github.com/NVlabs/GR00T-WholeBodyControl) (Frameworks and tools)<br>[Isaac GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T) (Models) |
+| [NVIDIA](https://www.nvidia.com/) | Company | [GR00T Whole-Body Control](https://github.com/NVlabs/GR00T-WholeBodyControl) (Frameworks and tools)<br>[Isaac GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T) (Models)<br>[Isaac Lab](https://github.com/isaac-sim/IsaacLab) (Simulators) |
 | [Open Robotics](https://www.openrobotics.org/) | Non-profit | [ROS 2](https://github.com/ros2/ros2) (Frameworks and tools) |
 | [OpenDriveLab](https://opendrivelab.com/) | University or research institute | [AgiBot World](https://github.com/OpenDriveLab/AgiBot-World) (Datasets) |
 | [OpenVLA authors](https://openvla.github.io/) | Community or project team | [OpenVLA](https://github.com/openvla/openvla) (Models) |

@@ -98,8 +98,8 @@ def banner(ps, lang):
 
 
 def check_maintainers(ps, ms):
-    ids = [m["id"] for m in ms]; used = {i for p in ps for i in p["maintainers"]}
-    bad = [f"{p['id']}: unknown or missing maintainer" for p in ps if not p["maintainers"] or set(p["maintainers"]) - set(ids)]
+    ids = [m["id"] for m in ms]; used = {i for p in ps for i in p.get("maintainers", [])}
+    bad = [f"{p['id']}: unknown or missing maintainer" for p in ps if not p.get("maintainers") or set(p["maintainers"]) - set(ids)]
     bad += [f"maintainer {m['id']}: bad type, name or url" for m in ms if m["type"] not in KIND or not all(m["name"].get(l) for l in LANGS) or not m["url"].startswith("https://")]
     return bad + [f"maintainer {i}: duplicate" for i in set(ids) if ids.count(i) > 1] + [f"maintainer {i}: no listed project" for i in ids if i not in used]
 

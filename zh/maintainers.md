@@ -25,7 +25,7 @@
 | [K-Scale Labs](https://github.com/kscalelabs) | 公司 | [K-Bot](https://github.com/kscalelabs/kbot)（硬件和 SDK，据报道已停止运营） |
 | [ManiSkill 团队](https://github.com/mani-skill) | 社区或项目团队 | [ManiSkill 3](https://github.com/mani-skill/ManiSkill)（仿真器） |
 | [Newton 项目（Linux 基金会）](https://github.com/newton-physics) | 社区或项目团队 | [Newton](https://github.com/newton-physics/newton)（仿真器） |
-| [NVIDIA](https://www.nvidia.com/) | 公司 | [GR00T Whole-Body Control](https://github.com/NVlabs/GR00T-WholeBodyControl)（框架和工具）<br>[Isaac GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T)（模型） |
+| [NVIDIA](https://www.nvidia.com/) | 公司 | [GR00T Whole-Body Control](https://github.com/NVlabs/GR00T-WholeBodyControl)（框架和工具）<br>[Isaac GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T)（模型）<br>[Isaac Lab](https://github.com/isaac-sim/IsaacLab)（仿真器） |
 | [Open Robotics](https://www.openrobotics.org/) | 非营利组织 | [ROS 2](https://github.com/ros2/ros2)（框架和工具） |
 | [OpenDriveLab](https://opendrivelab.com/) | 高校或研究机构 | [AgiBot World](https://github.com/OpenDriveLab/AgiBot-World)（数据集） |
 | [OpenVLA 作者团队](https://openvla.github.io/) | 社区或项目团队 | [OpenVLA](https://github.com/openvla/openvla)（模型） |

@@ -4,7 +4,8 @@
   "category": "simulator",
   "name": "Isaac Lab",
   "maintainers": [
-    "isaac-lab"
+    "isaac-lab",
+    "nvidia"
   ],
   "summary": {
     "zh": "GPU 加速的机器人学习框架，自带 SO-101、G1 等机器人配置。",
