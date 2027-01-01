@@ -3,7 +3,9 @@
   "repo": "SIGRobotics-UIUC/LeKiwi",
   "category": "hardware",
   "name": "LeKiwi",
-  "maintainer": "SIGRobotics UIUC",
+  "maintainers": [
+    "sigrobotics-uiuc"
+  ],
   "summary": {
     "zh": "带移动底盘的低成本操作机器人，LeRobot 支持。",
     "en": "A low-cost mobile manipulator supported by LeRobot."

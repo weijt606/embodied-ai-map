@@ -3,7 +3,9 @@
   "repo": "isaac-sim/IsaacLab",
   "category": "simulator",
   "name": "Isaac Lab",
-  "maintainer": "Isaac Lab Project",
+  "maintainers": [
+    "isaac-lab"
+  ],
   "summary": {
     "zh": "GPU 加速的机器人学习框架，自带 SO-101、G1 等机器人配置。",
     "en": "A GPU-accelerated robot learning framework with configurations for SO-101, G1 and others."

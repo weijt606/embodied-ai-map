@@ -3,7 +3,9 @@
   "repo": "unitreerobotics/unitree_rl_lab",
   "category": "framework",
   "name": "Unitree RL Lab",
-  "maintainer": "Unitree / 宇树",
+  "maintainers": [
+    "unitree"
+  ],
   "summary": {
     "zh": "基于 Isaac Lab 的强化学习环境，支持 Go2、H1 和 G1 29 自由度版。",
     "en": "Reinforcement learning environments on Isaac Lab for Go2, H1 and the 29-DoF G1."

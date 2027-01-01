@@ -3,7 +3,9 @@
   "repo": "dora-rs/dora",
   "category": "framework",
   "name": "Dora",
-  "maintainer": "dora-rs",
+  "maintainers": [
+    "dora-rs"
+  ],
   "summary": {
     "zh": "用 Rust 写的机器人数据流中间件。",
     "en": "Dataflow middleware for robots, written in Rust."

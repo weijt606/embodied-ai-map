@@ -3,7 +3,9 @@
   "repo": "starVLA/starVLA",
   "category": "framework",
   "name": "StarVLA",
-  "maintainer": "StarVLA Team",
+  "maintainers": [
+    "starvla"
+  ],
   "summary": {
     "zh": "模块化的 VLA 模型开发代码库。",
     "en": "A modular codebase for developing VLA models."

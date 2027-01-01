@@ -3,7 +3,9 @@
   "repo": "Trinkle23897/beating-neural-nets",
   "category": "model",
   "name": "Pen spinning in beating-neural-nets",
-  "maintainer": "Jiayi Weng / 翁家翌",
+  "maintainers": [
+    "jiayi-weng"
+  ],
   "summary": {
     "zh": "控制器不含神经网络的 Dex5s 转笔程序，借助编程智能体编写，只在仿真里测过。仓库还包含与机器人无关的实验，星数按整个仓库计。",
     "en": "A pen-spinning program for the Dex5s hand whose controller contains no neural network, written with a coding agent and tested only in simulation. The repository also holds experiments unrelated to robots, and its stars cover all of them."

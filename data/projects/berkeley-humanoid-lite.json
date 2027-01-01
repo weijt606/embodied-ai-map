@@ -3,7 +3,9 @@
   "repo": "HybridRobotics/berkeley-humanoid-lite",
   "category": "hardware",
   "name": "Berkeley Humanoid Lite",
-  "maintainer": "UC Berkeley Hybrid Robotics",
+  "maintainers": [
+    "hybrid-robotics"
+  ],
   "summary": {
     "zh": "使用 3D 打印减速器的开源人形机器人。",
     "en": "An open humanoid robot with 3D-printed gearboxes."

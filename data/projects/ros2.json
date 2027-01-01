@@ -3,7 +3,9 @@
   "repo": "ros2/ros2",
   "category": "framework",
   "name": "ROS 2",
-  "maintainer": "Open Robotics",
+  "maintainers": [
+    "open-robotics"
+  ],
   "summary": {
     "zh": "机器人通信中间件和工具集；这个仓库是总入口。",
     "en": "Robot middleware and tools; this repository is the entry point."

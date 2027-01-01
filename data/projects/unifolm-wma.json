@@ -3,7 +3,9 @@
   "repo": "unitreerobotics/unifolm-world-model-action",
   "category": "model",
   "name": "UnifoLM-WMA-0",
-  "maintainer": "Unitree / 宇树",
+  "maintainers": [
+    "unitree"
+  ],
   "summary": {
     "zh": "宇树的世界模型加动作框架，支持仿真交互和实机决策。",
     "en": "Unitree's world-model-action framework for simulation and on-robot decisions."

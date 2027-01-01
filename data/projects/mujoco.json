@@ -3,7 +3,9 @@
   "repo": "google-deepmind/mujoco",
   "category": "simulator",
   "name": "MuJoCo",
-  "maintainer": "Google DeepMind",
+  "maintainers": [
+    "google-deepmind"
+  ],
   "summary": {
     "zh": "通用物理仿真器，面向机器人等领域的研究和开发。",
     "en": "A general-purpose physics simulator for research and development in robotics and other fields."

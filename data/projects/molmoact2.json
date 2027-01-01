@@ -3,7 +3,9 @@
   "repo": "allenai/molmoact2",
   "category": "model",
   "name": "MolmoAct2",
-  "maintainer": "Ai2",
+  "maintainers": [
+    "ai2"
+  ],
   "summary": {
     "zh": "提供 SO-100/101、Franka DROID、双臂 YAM 的现成微调权重。",
     "en": "Ships fine-tuned checkpoints for SO-100/101, Franka DROID and bimanual YAM."

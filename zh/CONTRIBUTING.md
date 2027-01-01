@@ -6,7 +6,7 @@
 
 页面由脚本生成，请修改 `data/` 里的文件，不要直接改 Markdown 页面。
 
-1. 修改或新增 `data/projects/`、`data/compat/` 里的文件。
+1. 修改或新增 `data/projects/`、`data/compat/` 里的文件。如果是新的维护方，还要在 `data/maintainers.json` 里加一条。
 2. 运行 `python3 scripts/build.py`。
 3. 把数据和生成的页面一起提交 PR。
 

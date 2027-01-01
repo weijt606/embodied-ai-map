@@ -3,7 +3,9 @@
   "repo": "newton-physics/newton",
   "category": "simulator",
   "name": "Newton",
-  "maintainer": "Linux Foundation project",
+  "maintainers": [
+    "newton"
+  ],
   "summary": {
     "zh": "基于 NVIDIA Warp 的 GPU 物理引擎，集成多种求解器。",
     "en": "A GPU physics engine built on NVIDIA Warp that brings several solvers together."

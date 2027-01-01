@@ -3,7 +3,9 @@
   "repo": "droid-dataset/droid",
   "category": "dataset",
   "name": "DROID",
-  "maintainer": "DROID consortium",
+  "maintainers": [
+    "droid"
+  ],
   "summary": {
     "zh": "真实场景机器人操作数据集；这个仓库是采集平台代码。",
     "en": "A real-world manipulation dataset; this repository holds the collection platform code."

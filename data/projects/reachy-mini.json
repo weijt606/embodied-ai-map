@@ -3,7 +3,9 @@
   "repo": "pollen-robotics/reachy_mini",
   "category": "hardware",
   "name": "Reachy Mini",
-  "maintainer": "Pollen Robotics",
+  "maintainers": [
+    "pollen-robotics"
+  ],
   "summary": {
     "zh": "面向开发者的桌面机器人。",
     "en": "A desktop robot for developers."

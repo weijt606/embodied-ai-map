@@ -3,7 +3,9 @@
   "repo": "OpenGalaxea/GalaxeaVLA",
   "category": "model",
   "name": "Galaxea G0.5",
-  "maintainer": "Galaxea / 星海图",
+  "maintainers": [
+    "galaxea"
+  ],
   "summary": {
     "zh": "星海图的 VLA 模型，提供 SO-100/101 现成权重和部署脚本。",
     "en": "Galaxea's VLA model, with an SO-100/101 checkpoint and deployment scripts."

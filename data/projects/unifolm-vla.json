@@ -3,7 +3,9 @@
   "repo": "unitreerobotics/unifolm-vla",
   "category": "model",
   "name": "UnifoLM-VLA-0",
-  "maintainer": "Unitree / 宇树",
+  "maintainers": [
+    "unitree"
+  ],
   "summary": {
     "zh": "宇树面向人形机器人操作的 VLA 模型，附 12 个 G1 数据集。",
     "en": "Unitree's VLA model for humanoid manipulation, released with 12 G1 datasets."

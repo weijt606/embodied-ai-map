@@ -3,7 +3,9 @@
   "repo": "unitreerobotics/unitree_sdk2",
   "category": "hardware",
   "name": "Unitree SDK2",
-  "maintainer": "Unitree / 宇树",
+  "maintainers": [
+    "unitree"
+  ],
   "summary": {
     "zh": "宇树机器人的官方 C++ SDK；机器人本体不开源。",
     "en": "Unitree's official C++ SDK; the robots themselves are not open hardware."

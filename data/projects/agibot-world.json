@@ -3,7 +3,10 @@
   "repo": "OpenDriveLab/AgiBot-World",
   "category": "dataset",
   "name": "AgiBot World",
-  "maintainer": "AgiBot / 智元, OpenDriveLab",
+  "maintainers": [
+    "agibot",
+    "opendrivelab"
+  ],
   "summary": {
     "zh": "智元的双臂操作数据集，约 100 万条轨迹，附 GO-1 模型。",
     "en": "AgiBot's bimanual manipulation dataset of about 1 million trajectories, with the GO-1 model."

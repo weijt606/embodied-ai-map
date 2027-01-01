@@ -3,7 +3,9 @@
   "repo": "Physical-Intelligence/openpi",
   "category": "model",
   "name": "openpi (π0 / π0-FAST / π0.5)",
-  "maintainer": "Physical Intelligence",
+  "maintainers": [
+    "physical-intelligence"
+  ],
   "summary": {
     "zh": "π 系列视觉语言动作模型的官方代码，附 ALOHA、DROID、UR5 示例。",
     "en": "Official code for the π vision-language-action models, with ALOHA, DROID and UR5 examples."

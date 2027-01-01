@@ -3,7 +3,9 @@
   "repo": "mani-skill/ManiSkill",
   "category": "simulator",
   "name": "ManiSkill 3",
-  "maintainer": "ManiSkill team",
+  "maintainers": [
+    "maniskill"
+  ],
   "summary": {
     "zh": "基于 SAPIEN 的操作任务仿真和基准。",
     "en": "Manipulation simulation and benchmark built on SAPIEN."
