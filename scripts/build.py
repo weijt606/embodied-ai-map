@@ -38,6 +38,7 @@ def validate(ps, cs):
         if p["category"] not in [c[0] for c in CATS]: bad.append(f"{w}: category")
         text(w + " summary", p["summary"])
         if not p["licenses"]: bad.append(f"{w}: no licence entry")
+        if p.get("notice") and not p["notice"]["source"].startswith("https://"): bad.append(f"{w}: notice source")
         for l in p["licenses"]:
             if l["scope"] not in SCOPE or l["commercial"] not in USE or not l["source"].startswith("https://"): bad.append(f"{w}: licence {l}")
             if bool(l["note"]["zh"]) != bool(l["note"]["en"]): bad.append(f"{w}: licence note in one language only")
