@@ -14,16 +14,16 @@
 
 现有 37 个项目。
 
-**推荐用网站浏览**：[embodiedaimap.dev](https://embodiedaimap.dev/zh/) 的项目资料来自本仓库，手机也能用，不用注册。
+**推荐从网站开始看**：[embodiedaimap.dev](https://embodiedaimap.dev/zh/) 展示本仓库的项目资料，可以在手机上打开，无需登录。
 
-| 网站页面 | 可以做什么 |
+| 栏目 | 内容 |
 | --- | --- |
 | [项目](https://embodiedaimap.dev/zh/#projects) | 搜索、筛选，并分别查看代码、权重、数据和硬件的许可 |
 | [机器人](https://embodiedaimap.dev/zh/robots/) | 查某款机器人能用哪些模型和仿真器，每条附来源 |
-| [星标榜](https://embodiedaimap.dev/zh/stars/) | 看近一周哪些项目新增星标最多 |
+| [星标榜](https://embodiedaimap.dev/zh/stars/) | 每周记录的星标变化，不代表质量 |
 | [本周动态](https://embodiedaimap.dev/zh/weekly/) | 看附来源的开源更新和使用前要留意的事 |
 
-想推荐项目，包括你自己的？[填写推荐表](https://github.com/weijt606/embodied-ai-map/issues/new?template=suggest-project.yml)。收录不收费，标准见[贡献说明](CONTRIBUTING.md#收录规则)。
+想推荐项目，包括你自己的？[填写推荐表](https://github.com/weijt606/embodied-ai-map/issues/new?template=suggest-project.yml)。不收取费用，所有项目都按[收录规则](CONTRIBUTING.md#收录规则)处理。
 
 ## 从机器人开始找
 

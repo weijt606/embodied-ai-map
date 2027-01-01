@@ -14,16 +14,16 @@ Starting with open source, it shows what each project is, whether it is maintain
 
 37 projects so far.
 
-**Easier to browse on the website:** [embodiedaimap.dev](https://embodiedaimap.dev/) takes its project data from this repository. It works on phones and needs no account.
+**We suggest starting on the website:** [embodiedaimap.dev](https://embodiedaimap.dev/) shows the project data in this repository. You can use it on a phone, without signing in.
 
-| Page | What it is for |
+| Section | What you will find |
 | --- | --- |
 | [Projects](https://embodiedaimap.dev/#projects) | Search and filter, and check the terms for code, weights, data and hardware separately |
 | [Robots](https://embodiedaimap.dev/robots/) | See which models and simulators work with a robot, each with its source |
-| [Star gains](https://embodiedaimap.dev/stars/) | See which projects gained the most stars over the past week |
+| [Star gains](https://embodiedaimap.dev/stars/) | Star changes recorded each week, not a quality ranking |
 | [Weekly](https://embodiedaimap.dev/weekly/) | Read sourced updates on open projects and what to know before using them |
 
-Know a project that belongs here, including your own? [Suggest it](https://github.com/weijt606/embodied-ai-map/issues/new?template=suggest-project.yml). Listing is free and follows the [listing rules](CONTRIBUTING.md#rules-for-listings).
+Know a project that belongs here, including your own? [Suggest it](https://github.com/weijt606/embodied-ai-map/issues/new?template=suggest-project.yml). There is no fee, and the [listing rules](CONTRIBUTING.md#rules-for-listings) apply to every project.
 
 ## Start from a robot
 

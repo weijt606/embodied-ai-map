@@ -138,13 +138,13 @@ def pages(ps, cs, history, ms):
              t("从开源项目做起，逐个说明：是什么、还在不在维护、代码、权重、数据和硬件分别能不能商用，能和哪些机器人一起用。",
                "Starting with open source, it shows what each project is, whether it is maintained, whether its code, weights, data and hardware allow commercial use, and which robots it works with."), "",
              t(f"现有 {len(ps)} 个项目。", f"{len(ps)} projects so far."), "",
-             t(f"**推荐用网站浏览**：[embodiedaimap.dev]({home}) 的项目资料来自本仓库，手机也能用，不用注册。", f"**Easier to browse on the website:** [embodiedaimap.dev]({home}) takes its project data from this repository. It works on phones and needs no account."), "",
-             t("| 网站页面 | 可以做什么 |", "| Page | What it is for |"), "| --- | --- |",
+             t(f"**推荐从网站开始看**：[embodiedaimap.dev]({home}) 展示本仓库的项目资料，可以在手机上打开，无需登录。", f"**We suggest starting on the website:** [embodiedaimap.dev]({home}) shows the project data in this repository. You can use it on a phone, without signing in."), "",
+             t("| 栏目 | 内容 |", "| Section | What you will find |"), "| --- | --- |",
              t(f"| [项目]({home}#projects) | 搜索、筛选，并分别查看代码、权重、数据和硬件的许可 |", f"| [Projects]({home}#projects) | Search and filter, and check the terms for code, weights, data and hardware separately |"),
              t(f"| [机器人]({home}robots/) | 查某款机器人能用哪些模型和仿真器，每条附来源 |", f"| [Robots]({home}robots/) | See which models and simulators work with a robot, each with its source |"),
-             t(f"| [星标榜]({home}stars/) | 看近一周哪些项目新增星标最多 |", f"| [Star gains]({home}stars/) | See which projects gained the most stars over the past week |"),
+             t(f"| [星标榜]({home}stars/) | 每周记录的星标变化，不代表质量 |", f"| [Star gains]({home}stars/) | Star changes recorded each week, not a quality ranking |"),
              t(f"| [本周动态]({home}weekly/) | 看附来源的开源更新和使用前要留意的事 |", f"| [Weekly]({home}weekly/) | Read sourced updates on open projects and what to know before using them |"), "",
-             t(f"想推荐项目，包括你自己的？[填写推荐表]({new})。收录不收费，标准见[贡献说明](CONTRIBUTING.md#收录规则)。", f"Know a project that belongs here, including your own? [Suggest it]({new}). Listing is free and follows the [listing rules](CONTRIBUTING.md#rules-for-listings)."), "",
+             t(f"想推荐项目，包括你自己的？[填写推荐表]({new})。不收取费用，所有项目都按[收录规则](CONTRIBUTING.md#收录规则)处理。", f"Know a project that belongs here, including your own? [Suggest it]({new}). There is no fee, and the [listing rules](CONTRIBUTING.md#rules-for-listings) apply to every project."), "",
              t("## 从机器人开始找", "## Start from a robot"), ""]
         o += [f"- [{c['name']}](robots/{c['id']}.md) ({c['kind'][lang]})" for c in cs]
         o += ["", t("## 新增星标榜", "## Star gain ranking"), ""]
