@@ -37,14 +37,14 @@ Stars show attention, not quality, safety or fit.
 | [Galaxea G0.5](https://github.com/OpenGalaxea/GalaxeaVLA) | Galaxea's VLA model, with an SO-100/101 checkpoint and deployment scripts. | Code: No<br>Weights: No | Active | 838 |
 | [X-VLA](https://github.com/2toinf/X-VLA) | Adapts to different robots with a small set of learned prompts; integrated in LeRobot. | Code: Yes<br>Weights: Yes | Active | 769 |
 | [UnifoLM-VLA-0](https://github.com/unitreerobotics/unifolm-vla) | Unitree's VLA model for humanoid manipulation, released with 12 G1 datasets. | Code: Unclear<br>Weights: No<br>Data: With conditions | Slow | 663 |
-| [Pen spinning in beating-neural-nets](https://github.com/Trinkle23897/beating-neural-nets) | A pen-spinning program for the Dex5s hand whose controller contains no neural network, written with a coding agent and tested only in simulation. The repository also holds experiments unrelated to robots, and its stars cover all of them. | Code: Unclear | Active | 481 |
-| [Unitree Dex5s Pen Spin](https://github.com/unitreerobotics/unitree_dex5s_pen_spin) | A reinforcement learning policy that spins a pen with the Unitree Dex5s hand, with a checkpoint, simulation and on-robot deployment code. | Code: Yes<br>Weights: Yes | Active | 120 |
+| [Pen spinning in beating-neural-nets](https://github.com/Trinkle23897/beating-neural-nets) | A pen-spinning program for the Dex5s hand whose controller contains no neural network, written with a coding agent and tested only in simulation. The repository also holds experiments unrelated to robots, and its stars cover all of them. | Code: Unclear | Active | 487 |
+| [Unitree Dex5s Pen Spin](https://github.com/unitreerobotics/unitree_dex5s_pen_spin) | A reinforcement learning policy that spins a pen with the Unitree Dex5s hand, with a checkpoint, simulation and on-robot deployment code. | Code: Yes<br>Weights: Yes | Active | 122 |
 
 ## Datasets
 
 | Project | What it is | Commercial use | Status | Stars |
 | --- | --- | --- | --- | ---: |
-| [AgiBot World](https://github.com/OpenDriveLab/AgiBot-World) | AgiBot's bimanual manipulation dataset of about 1 million trajectories, with the GO-1 model. | Code: No<br>Data: No<br>Weights: No | Slow | 3,240 |
+| [AgiBot World](https://github.com/OpenDriveLab/AgiBot-World) | AgiBot's bimanual manipulation dataset of about 1 million trajectories, with the GO-1 model. | Code: No<br>Data: No<br>Weights: No | Slow | 3,241 |
 | [Open X-Embodiment](https://github.com/google-deepmind/open_x_embodiment) | Robot data from many labs in one RLDS format, plus RT-1-X weights. | Code: Yes<br>Data: Unclear<br>Weights: Unclear | Active | 2,207 |
 | [DROID](https://github.com/droid-dataset/droid) | A real-world manipulation dataset; this repository holds the collection platform code. | Code: Unclear<br>Data: Yes | No commits for a year | 478 |
 
@@ -52,25 +52,25 @@ Stars show attention, not quality, safety or fit.
 
 | Project | What it is | Commercial use | Status | Stars |
 | --- | --- | --- | --- | ---: |
-| [Genesis World](https://github.com/Genesis-Embodied-AI/genesis-world) | A simulation platform for robotics and embodied AI learning. | Code: Yes | Active | 30,607 |
-| [MuJoCo](https://github.com/google-deepmind/mujoco) | A general-purpose physics simulator for research and development in robotics and other fields. | Code: Yes | Active | 19,497 |
-| [Isaac Lab](https://github.com/isaac-sim/IsaacLab) | A GPU-accelerated robot learning framework with configurations for SO-101, G1 and others. | Code: Yes<br>Assets: With conditions | Active | 9,021 |
-| [Newton](https://github.com/newton-physics/newton) | A GPU physics engine built on NVIDIA Warp that brings several solvers together. | Code: Yes | Active | 6,321 |
+| [Genesis World](https://github.com/Genesis-Embodied-AI/genesis-world) | A simulation platform for robotics and embodied AI learning. | Code: Yes | Active | 30,609 |
+| [MuJoCo](https://github.com/google-deepmind/mujoco) | A general-purpose physics simulator for research and development in robotics and other fields. | Code: Yes | Active | 19,506 |
+| [Isaac Lab](https://github.com/isaac-sim/IsaacLab) | A GPU-accelerated robot learning framework with configurations for SO-101, G1 and others. | Code: Yes<br>Assets: With conditions | Active | 9,022 |
+| [Newton](https://github.com/newton-physics/newton) | A GPU physics engine built on NVIDIA Warp that brings several solvers together. | Code: Yes | Active | 6,323 |
 | [ManiSkill 3](https://github.com/mani-skill/ManiSkill) | Manipulation simulation and benchmark built on SAPIEN. | Code: Yes<br>Assets: No | Active | 3,636 |
 
 ## Frameworks and tools
 
 | Project | What it is | Commercial use | Status | Stars |
 | --- | --- | --- | --- | ---: |
-| [LeRobot](https://github.com/huggingface/lerobot) | A robot learning library from data collection to deployment, with support for multiple models and robots. | Code: Yes | Active | 29,836 |
+| [LeRobot](https://github.com/huggingface/lerobot) | A robot learning library from data collection to deployment, with support for multiple models and robots. | Code: Yes | Active | 29,839 |
 | [ROS 2](https://github.com/ros2/ros2) | Robot middleware and tools; this repository is the entry point. | Code: With conditions | Active | 6,570 |
-| [RLinf](https://github.com/RLinf/RLinf) | Reinforcement learning infrastructure for embodied and agentic AI. | Code: Yes<br>Weights: Unclear | Active | 5,890 |
+| [RLinf](https://github.com/RLinf/RLinf) | Reinforcement learning infrastructure for embodied and agentic AI. | Code: Yes<br>Weights: Unclear | Active | 5,892 |
 | [Dora](https://github.com/dora-rs/dora) | Dataflow middleware for robots, written in Rust. | Code: Yes | Active | 4,161 |
-| [StarVLA](https://github.com/starVLA/starVLA) | A modular codebase for developing VLA models. | Code: Yes<br>Weights: Unclear | Active | 4,065 |
-| [GR00T Whole-Body Control](https://github.com/NVlabs/GR00T-WholeBodyControl) | A humanoid whole-body control platform, including the SONIC controller for G1. | Code: Yes<br>Weights: With conditions | Active | 4,052 |
+| [StarVLA](https://github.com/starVLA/starVLA) | A modular codebase for developing VLA models. | Code: Yes<br>Weights: Unclear | Active | 4,066 |
+| [GR00T Whole-Body Control](https://github.com/NVlabs/GR00T-WholeBodyControl) | A humanoid whole-body control platform, including the SONIC controller for G1. | Code: Yes<br>Weights: With conditions | Active | 4,053 |
 | [XR Teleoperate](https://github.com/unitreerobotics/xr_teleoperate) | Teleoperation of Unitree humanoids with XR devices. | Code: Yes | Active | 1,770 |
 | [Unitree RL Lab](https://github.com/unitreerobotics/unitree_rl_lab) | Reinforcement learning environments on Isaac Lab for Go2, H1 and the 29-DoF G1. | Code: Yes<br>Weights: Yes | No commits for a year | 1,512 |
-| [Unitree Dex5-S Vision Teleoperation](https://github.com/unitreerobotics/unitree_dex5s_vision_teleop) | Teleoperates the Unitree Dex5-S hand by tracking a human hand with a standard USB camera. | Code: Yes | Active | 39 |
+| [Unitree Dex5-S Vision Teleoperation](https://github.com/unitreerobotics/unitree_dex5s_vision_teleop) | Teleoperates the Unitree Dex5-S hand by tracking a human hand with a standard USB camera. | Code: Yes | Active | 40 |
 
 ## Hardware and SDKs
 
@@ -79,10 +79,10 @@ Stars show attention, not quality, safety or fit.
 | [SO-100 / SO-101](https://github.com/TheRobotStudio/SO-ARM100) | An open robot arm you can print and assemble, officially supported by LeRobot. | Hardware: Yes | Active | 8,742 |
 | [OpenArm](https://github.com/enactic/openarm) | A 7-DoF humanoid arm with CAD, ROS 2 and simulation models. | Code: Yes<br>Hardware: With conditions | Active | 3,812 |
 | [Koch arm (Low-Cost Robot)](https://github.com/AlexanderKoch-Koch/low_cost_robot) | A low-cost robot arm using Dynamixel servos. | Hardware: Yes | No commits for a year | 3,436 |
-| [Berkeley Humanoid Lite](https://github.com/HybridRobotics/berkeley-humanoid-lite) | An open humanoid robot with 3D-printed gearboxes. | Code: Yes<br>Assets: With conditions | Slow | 2,499 |
+| [Berkeley Humanoid Lite](https://github.com/HybridRobotics/berkeley-humanoid-lite) | An open humanoid robot with 3D-printed gearboxes. | Code: Yes<br>Assets: With conditions | Slow | 2,500 |
 | [Reachy Mini](https://github.com/pollen-robotics/reachy_mini) | A desktop robot for developers. | Code: Yes<br>Hardware: No | Active | 1,761 |
 | [LeKiwi](https://github.com/SIGRobotics-UIUC/LeKiwi) | A low-cost mobile manipulator supported by LeRobot. | Hardware: Yes | Active | 1,582 |
-| [Unitree SDK2](https://github.com/unitreerobotics/unitree_sdk2) | Unitree's official C++ SDK; the robots themselves are not open hardware. | Code: Yes | Active | 1,512 |
+| [Unitree SDK2](https://github.com/unitreerobotics/unitree_sdk2) | Unitree's official C++ SDK; the robots themselves are not open hardware. | Code: Yes | Active | 1,511 |
 | [K-Bot](https://github.com/kscalelabs/kbot) | Open humanoid robot design; the company was reported to have shut down in November 2025. | Code: Unclear<br>Hardware: With conditions | Reported closed | 417 |
 
 For licence names, sources and contradictions, see [licence details](licenses.md).
