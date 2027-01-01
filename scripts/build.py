@@ -141,7 +141,7 @@ def pages(ps, cs, history, ms):
              t(f"**推荐从网站开始看**：[embodiedaimap.dev]({home}) 展示本仓库的项目资料，可以在手机上打开，无需登录。", f"**We suggest starting on the website:** [embodiedaimap.dev]({home}) shows the project data in this repository. You can use it on a phone, without signing in."), "",
              t("| 栏目 | 内容 |", "| Section | What you will find |"), "| --- | --- |",
              t(f"| [项目]({home}#projects) | 搜索、筛选，并分别查看代码、权重、数据和硬件的许可 |", f"| [Projects]({home}#projects) | Search and filter, and check the terms for code, weights, data and hardware separately |"),
-             t(f"| [机器人]({home}robots/) | 查某款机器人能用哪些模型和仿真器，每条附来源 |", f"| [Robots]({home}robots/) | See which models and simulators work with a robot, each with its source |"),
+             t(f"| [机器人]({home}robots/) | 查某款机器人能用哪些模型和仿真平台，每条附来源 |", f"| [Robots]({home}robots/) | See which models and simulation platforms work with a robot, each with its source |"),
              t(f"| [星标榜]({home}stars/) | 每周记录的星标变化，不代表质量 |", f"| [Star gains]({home}stars/) | Star changes recorded each week, not a quality ranking |"),
              t(f"| [本周动态]({home}weekly/) | 看附来源的开源更新和使用前要留意的事 |", f"| [Weekly]({home}weekly/) | Read sourced updates on open projects and what to know before using them |"), "",
              t(f"想推荐项目，包括你自己的？[填写推荐表]({new})。不收取费用，所有项目都按[收录规则](CONTRIBUTING.md#收录规则)处理。", f"Know a project that belongs here, including your own? [Suggest it]({new}). There is no fee, and the [listing rules](CONTRIBUTING.md#rules-for-listings) apply to every project."), "",
@@ -196,7 +196,7 @@ def pages(ps, cs, history, ms):
                  t("**本表中有现成权重的：**", "**Listed here with a ready checkpoint:** ") + t("、", ", ").join(r["item"] for r in c["models"] if r["level"] == "ready") + t("。", "."), "",
                  t("“有现成权重”指已公开用这款机器人（或同系列）的数据训练的权重，官方文档或脚本也写了怎么运行；不保证在你的任务上有效。", "\"Checkpoint available\" means weights trained on data from this robot (or its series) are public and official docs or scripts show how to run them. It does not mean they will work on your task."), "",
                  t("以下依据官方代码和文档，我们没有实测。“未找到资料”只表示在所列来源里没看到，不等于不能用。本表没有列出所有模型。", "Based on official code and documentation; we have not tested it. \"Nothing found\" means the linked source does not cover it, not that it cannot work. This list is not exhaustive.")]
-            for key, zh, en in (("models", "模型", "Models"), ("simulators", "仿真器", "Simulators")):
+            for key, zh, en in (("models", "模型", "Models"), ("simulators", "仿真平台", "Simulation platforms")):
                 o += ["", f"## {t(zh, en)}", "", t("| 名称 | 支持程度 | 说明 | 依据 |", "| Name | Support | Details | Source |"), "| --- | --- | --- | --- |"]
                 o += [f"| {r['item']} | {LEVEL[r['level']][i]} | {r['note'][lang]} | [{t('原文', 'Link')}]({r['source']}) |" for r in c[key]]
             o += ["", t("机器人可能伤人或损坏物品。实机运行前先仿真，准备好急停，并遵守厂商的安全要求。见[免责声明](../DISCLAIMER.md)。", "Robots can injure people and damage property. Simulate first, keep an emergency stop ready and follow the maker's safety instructions. See the [disclaimer](../DISCLAIMER.md).")]

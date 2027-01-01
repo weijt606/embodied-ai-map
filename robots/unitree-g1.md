@@ -25,13 +25,15 @@ Based on official code and documentation; we have not tested it. "Nothing found"
 | SmolVLA | ⚪ Nothing found | LeRobot's SmolVLA page does not mention G1. | [Link](https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/smolvla.mdx) |
 | OpenVLA | ⚪ Nothing found | Not mentioned in the official README. | [Link](https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/README.md) |
 
-## Simulators
+## Simulation platforms
 
 | Name | Support | Details | Source |
 | --- | --- | --- | --- |
 | Isaac Lab | 🟣 Simulation | Ships several G1 configurations; pairs with Unitree RL Lab for reinforcement learning. | [Link](https://github.com/isaac-sim/IsaacLab/blob/1861999b2eb4625636eb1dc6a79cc680f6683f30/source/isaaclab_assets/isaaclab_assets/robots/unitree.py) |
 | MuJoCo | 🟣 Simulation | MuJoCo Menagerie has a G1 model. LeRobot's MuJoCo simulation supports only the 29-DoF version. | [Link](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/unitree_g1) |
 | ManiSkill 3 | 🟣 Simulation | Ships G1. | [Link](https://github.com/mani-skill/ManiSkill/tree/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/agents/robots/unitree_g1) |
+| Isaac Lab-Arena | 🟣 Simulation | The official tutorial evaluates GR00T N1.6 on a G1 box-moving task in simulation and provides weights for that task. The project README marks it as alpha and says its APIs will change. | [Link](https://github.com/isaac-sim/IsaacLab-Arena/blob/8c8778f7f858e005425e601149ff913e43392a5a/docs/pages/example_workflows/locomanipulation/step_5_evaluation.rst) |
+| Newton | 🟣 Simulation | An official example runs pretrained control policies on the G1 (23 and 29 DoF), steered by keyboard. They control motion and do not follow language instructions. | [Link](https://github.com/newton-physics/newton/blob/7b18fb9d2736d6e356b7e657f4fc270021285543/newton/examples/robot/example_robot_policy.py) |
 
 Robots can injure people and damage property. Simulate first, keep an emergency stop ready and follow the maker's safety instructions. See the [disclaimer](../DISCLAIMER.md).
 
