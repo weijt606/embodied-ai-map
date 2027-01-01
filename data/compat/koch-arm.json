@@ -1,0 +1,93 @@
+{
+  "id": "koch-arm",
+  "name": "Koch v1.1",
+  "kind": {
+    "zh": "开源机械臂",
+    "en": "open-source arm"
+  },
+  "checked": "2027-01-01",
+  "models": [
+    {
+      "item": "ACT",
+      "project": "lerobot",
+      "level": "tutorial",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/inference.mdx",
+      "note": {
+        "zh": "文档给出在 Koch 上运行 ACT 的命令，但示例权重 lerobot/act_koch_real 无法公开访问，要用自己的数据训练。",
+        "en": "The docs show how to run ACT on a Koch arm, but the example weights, lerobot/act_koch_real, are not publicly accessible. You train on your own data."
+      }
+    },
+    {
+      "item": "SmolVLA",
+      "project": "lerobot",
+      "level": "none",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/smolvla.mdx",
+      "note": {
+        "zh": "LeRobot 的 SmolVLA 文档里没有提到 Koch。",
+        "en": "LeRobot's SmolVLA page does not mention the Koch arm."
+      }
+    },
+    {
+      "item": "GR00T N1.7",
+      "project": "isaac-gr00t",
+      "level": "none",
+      "source": "https://github.com/NVIDIA/Isaac-GR00T/blob/83485ee431d67abd90f3d7032e917df368bef05f/examples/SO100/README.md",
+      "note": {
+        "zh": "官方教程只写了 SO-100 和 SO-101；评估脚本引入了 Koch 的驱动，但没有使用说明。",
+        "en": "The official guide covers only SO-100 and SO-101. Its evaluation script imports the Koch driver, but there are no instructions for it."
+      }
+    },
+    {
+      "item": "openpi",
+      "project": "openpi",
+      "level": "none",
+      "source": "https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/README.md",
+      "note": {
+        "zh": "官方仓库里没有找到 Koch。",
+        "en": "We found no mention of the Koch arm in the official repository."
+      }
+    },
+    {
+      "item": "StarVLA",
+      "project": "starvla",
+      "level": "none",
+      "source": "https://github.com/starVLA/starVLA/blob/14a6ef9b3042b50285867fab07300a51643b9ece/README.md",
+      "note": {
+        "zh": "官方仓库里没有找到 Koch。",
+        "en": "We found no mention of the Koch arm in the official repository."
+      }
+    },
+    {
+      "item": "OpenVLA",
+      "project": "openvla",
+      "level": "none",
+      "source": "https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/README.md",
+      "note": {
+        "zh": "官方仓库里没有找到 Koch。",
+        "en": "We found no mention of the Koch arm in the official repository."
+      }
+    }
+  ],
+  "simulators": [
+    {
+      "item": "MuJoCo",
+      "project": "mujoco",
+      "level": "sim",
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/low_cost_robot_arm",
+      "note": {
+        "zh": "MuJoCo Menagerie 有 Koch v1.1 模型。",
+        "en": "MuJoCo Menagerie has a Koch v1.1 model."
+      }
+    },
+    {
+      "item": "ManiSkill 3",
+      "project": "maniskill",
+      "level": "sim",
+      "source": "https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/docs/source/robots/koch-v1.1/index.md",
+      "note": {
+        "zh": "自带 Koch v1.1。文档说明参数数值合理，但没有做过系统辨识。",
+        "en": "Ships Koch v1.1. The docs say the values are realistic but have not been properly identified."
+      }
+    }
+  ]
+}
