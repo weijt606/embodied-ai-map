@@ -83,27 +83,12 @@ def gains(history):
 
 
 def banner(ps, lang):
-    """Original line drawing of a robot arm: one joint per category, with its project count."""
-    i = LANGS.index(lang); z = lang == "zh"
-    font = "'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" if z else "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
-    at = [(610, 196, 292), (715, 118, 62), (835, 190, 264), (955, 118, 62), (1075, 190, 264)]  # x, y, label y
-    text = lambda x, y, size, s, extra="": f'<text x="{x}" y="{y}" font-size="{size}" {extra}>{s}</text>'
-    sub = ["代码、权重、数据、硬件", "分别能不能商用，能配哪些机器人"] if z else ["Commercial use by code, weights, data", "and hardware, plus robot compatibility"]
-    o = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img">',
-         f'<title>{"具身智能地图" if z else "Embodied AI Map"}</title>',
-         '<rect width="1200" height="320" rx="16" fill="#f6f4ee"/>', f'<g font-family="{font}" fill="#1f2937">',
-         text(56, 142, 58 if z else 50, "具身智能地图" if z else "Embodied AI Map", 'font-weight="700"'),
-         text(56, 192, 24, sub[0], 'fill="#4b5563"'), text(56, 224, 24, sub[1], 'fill="#4b5563"'),
-         '<path d="M560 254H660" stroke="#1f2937" stroke-width="10" stroke-linecap="round"/>',
-         '<path d="M610 250V196L715 118L835 190L955 118L1075 190L1122 132" fill="none" stroke="#1f2937" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>',
-         '<path d="M1104 110L1122 132L1148 136M1104 110L1112 84M1148 136L1164 114" fill="none" stroke="#1f2937" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>']
-    for (cid, zh, en), (x, y, ly) in zip(CATS, at):
-        n = sum(p["category"] == cid for p in ps)
-        label = {"framework": ("框架工具", "Frameworks"), "hardware": ("硬件", "Hardware")}.get(cid, (zh, en))[i]  # short enough for phones
-        o += [f'<circle cx="{x}" cy="{y}" r="36" fill="#c2410c" stroke="#f6f4ee" stroke-width="5"/>',
-              text(x, y + 12, 34, n, 'fill="#ffffff" font-weight="700" text-anchor="middle"'),
-              text(x, ly, 29, label, 'font-weight="600" text-anchor="middle"')]
-    return o + ["</g>", "</svg>"]
+    """Fill the project counts into assets/templates/banner-<lang>.svg."""
+    svg = (ROOT / f"assets/templates/banner-{lang}.svg").read_text("utf-8")
+    for cid, _, _ in CATS:
+        svg = svg.replace("{{" + cid + "}}", str(sum(p["category"] == cid for p in ps)))
+    if "{{" in svg: sys.exit(f"banner-{lang}.svg: unknown placeholder")
+    return svg.rstrip("\n").split("\n")
 
 
 def pages(ps, cs, history):
