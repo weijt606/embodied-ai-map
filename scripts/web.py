@@ -4,7 +4,7 @@
 python3 scripts/web.py          build
 python3 scripts/web.py --serve  build, then preview on http://127.0.0.1:8765
 """
-import base64, functools, hashlib, html, http.server, json, random, re, shutil, sys
+import base64, functools, hashlib, html, http.server, json, re, shutil, sys
 from build import CATS, KIND, LANGS, LEVEL, NAME, ROOT, SCOPE, STATUS, TAGLINE, USE, gains, load, status
 
 SITE = "https://embodiedaimap.dev"
@@ -20,25 +20,6 @@ class Lang:
         self.lang, self.i, self.pre = lang, LANGS.index(lang), "/zh" if lang == "zh" else ""
 
     def __call__(self, zh, en): return zh if self.lang == "zh" else en
-
-
-def tear(seed, sheet, below):
-    """A torn sheet-metal edge, 2400 x 72, tiling sideways. below: the sheet hangs from the top, else it rises from the bottom."""
-    rnd = random.Random(seed); xs, x = [0], 0
-    while x < 2370: x += rnd.choice((7, 11, 16, 24, 38, 60)) * rnd.uniform(.7, 1.3); xs.append(min(x, 2385))
-    y, edge = 30.0, []
-    for x in xs:
-        y += rnd.uniform(-9, 9) + (30 - y) * .22; y = max(13, min(47, y)); edge.append((x, y))
-    edge.append((2400, edge[0][1]))
-    lip = [(x, y + rnd.uniform(2.5, 9.5)) for x, y in edge]; lip[-1] = (2400, lip[0][1])
-    line = lambda pts: " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-    flip = "" if below else ' transform="matrix(1 0 0 -1 0 72)"'
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="72" viewBox="0 0 2400 72"><defs><filter id="s" x="-2%" y="-50%" width="104%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
-<filter id="b" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .2 0 0 0 0 .23 0 0 0 0 .26 .55 0 0 0 -.19"/></filter>
-<clipPath id="c"><polygon points="0,-9 {line(edge)} 2400,-9"/></clipPath><linearGradient id="m" x2="0" y2="1"><stop offset=".2" stop-color="#8d969d"/><stop offset=".5" stop-color="#fff"/><stop offset=".62" stop-color="#aeb6bb"/><stop offset=".85" stop-color="#eef1f2"/></linearGradient></defs><g{flip}>
-<polygon points="0,-9 {line([(x, y + (7 if below else 3)) for x, y in lip])} 2400,-9" fill="#28333b" opacity=".34" filter="url(#s)"/>
-<polygon points="0,-9 {line(lip)} 2400,-9" fill="url(#m)"/><polyline points="{line(lip)}" fill="none" stroke="#6f7a82" stroke-width=".9"/>
-<polygon points="0,-9 {line(edge)} 2400,-9" fill="{sheet}"/><g clip-path="url(#c)"><rect width="2400" height="72" filter="url(#b)" opacity=".55"/></g><polyline points="{line(edge)}" fill="none" stroke="#fff" stroke-width="1.6"/><polyline points="{line([(x, y - 1.6) for x, y in edge])}" fill="none" stroke="#7d878e" stroke-width=".7" opacity=".7"/></g></svg>"""
 
 
 def asset(name):
@@ -74,6 +55,7 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset('style.css')}">
+<script src="{asset('metal.js')}" defer></script>
 {ld}
 </head>
 <body>
@@ -150,7 +132,8 @@ def home(t, ps, cs, history):
 <p class="lead">{t('同类项目按星数排列，不是质量排名。“可商用”也要遵守署名等条款。', 'Sorted by stars within each category, which is not a quality ranking. “Yes” still means following terms such as attribution.')}</p>
 {filters}{groups}<p class="empty" hidden>{t('没有符合条件的项目，试试放宽筛选。', 'No project matches. Try fewer filters.')}</p></section>
 <section class="wrap" id="gains"><h2>{t('新增星标榜', 'Star gains')}</h2><div class="plate pad">{board_html(t, ps, history)}<p class="fine">{t('星标反映关注度，不代表质量、安全或适用性。', 'Stars show attention, not quality, safety or fit.')}</p></div></section>
-<script src="{asset('app.js')}" defer></script>"""
+<script src="{asset('app.js')}" defer></script>
+<script src="{asset('arm.js')}" type="module"></script>"""
     return page(t, "/", t(f"{NAME[0]}：具身智能项目、许可证与机器人兼容", f"{NAME[1]}: projects, licences and robot compatibility"), TAGLINE[t.i], body, "home")
 
 
@@ -208,11 +191,10 @@ def main():
     ms = {m["id"]: m for m in json.loads((ROOT / "data/maintainers.json").read_text("utf-8"))}; ids = {p["id"] for p in ps}
     for p in ps: p["who"] = [n for m in p["maintainers"] for n in ms[m]["name"].values()]
     if OUT.exists(): shutil.rmtree(OUT)
-    shutil.copytree(ROOT / "web", OUT)
+    shutil.copytree(ROOT / "web", OUT, ignore=shutil.ignore_patterns("src"))
     art = re.search(r"data:image/webp;base64,([A-Za-z0-9+/=]+)", (ROOT / "assets/templates/banner-en.svg").read_text("utf-8"))[1]
     (OUT / "arm.webp").write_bytes(base64.b64decode(art))
     (OUT / "icon.svg").write_text(JOINT.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1), "utf-8")
-    (OUT / "tear-down.svg").write_text(tear(11, "#dfe3e5", True), "utf-8"); (OUT / "tear-up.svg").write_text(tear(29, "#e3e6e8", False), "utf-8")
     paths = []
     def put(t, path, text):
         f = OUT / (t.pre + path).lstrip("/") / "index.html"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(text, "utf-8"); paths.append(path)

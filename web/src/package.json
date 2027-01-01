@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": { "build": "esbuild arm.js --bundle --minify --format=esm --target=es2022 --legal-comments=eof --outfile=../arm.js" },
+  "devDependencies": { "esbuild": "0.28.2", "three": "0.188.0" }
+}
