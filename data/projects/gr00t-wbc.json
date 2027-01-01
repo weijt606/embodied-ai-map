@@ -1,0 +1,39 @@
+{
+  "id": "gr00t-wbc",
+  "repo": "NVlabs/GR00T-WholeBodyControl",
+  "category": "framework",
+  "name": "GR00T Whole-Body Control",
+  "maintainer": "NVIDIA",
+  "summary": {
+    "zh": "人形机器人全身控制平台，包含用于 G1 的 SONIC 控制器。",
+    "en": "A humanoid whole-body control platform, including the SONIC controller for G1."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "scope": "weights",
+      "license": "NVIDIA Open Model License",
+      "commercial": "conditional",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 4052,
+    "last_commit": "2026-11-03"
+  },
+  "checked": "2027-01-01"
+}

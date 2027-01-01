@@ -1,0 +1,29 @@
+{
+  "id": "rlinf",
+  "repo": "RLinf/RLinf",
+  "category": "framework",
+  "name": "RLinf",
+  "maintainer": "RLinf",
+  "summary": {
+    "zh": "面向具身智能和智能体的强化学习训练框架。",
+    "en": "Reinforcement learning infrastructure for embodied and agentic AI."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/RLinf/RLinf/blob/ddb24157b2c94f74a145d2c7ba739df7b9561f9c/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 5890,
+    "last_commit": "2026-12-31"
+  },
+  "checked": "2027-01-01"
+}

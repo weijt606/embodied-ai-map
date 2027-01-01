@@ -1,0 +1,39 @@
+{
+  "id": "wall-x",
+  "repo": "X-Square-Robot/wall-x",
+  "category": "model",
+  "name": "Wall-X / WALL-OSS",
+  "maintainer": "X Square Robot / 自变量机器人",
+  "summary": {
+    "zh": "自变量机器人的具身基础模型和训练代码。",
+    "en": "X Square Robot's embodied foundation models and training code."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/X-Square-Robot/wall-x/blob/fbd9a8809f563c05ad2ebbcb1da4108e0d01ebd5/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "scope": "weights",
+      "license": "See model LICENSE",
+      "commercial": "unclear",
+      "source": "https://github.com/X-Square-Robot/wall-x/blob/fbd9a8809f563c05ad2ebbcb1da4108e0d01ebd5/docs/MODEL_CARD_WALL_OSS_1_0.md",
+      "note": {
+        "zh": "WALL-OSS-1.0 模型卡说明权重条款以随附的 LICENSE 为准，不等同于代码的 Apache 2.0；我们还没读到该文件。",
+        "en": "The WALL-OSS-1.0 model card says the weights follow their own LICENSE, not the code's Apache 2.0. We have not read that file yet."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 1383,
+    "last_commit": "2026-12-31"
+  },
+  "checked": "2027-01-01"
+}

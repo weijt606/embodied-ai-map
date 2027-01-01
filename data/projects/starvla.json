@@ -1,0 +1,29 @@
+{
+  "id": "starvla",
+  "repo": "starVLA/starVLA",
+  "category": "framework",
+  "name": "StarVLA",
+  "maintainer": "StarVLA Team",
+  "summary": {
+    "zh": "模块化的 VLA 模型开发代码库。",
+    "en": "A modular codebase for developing VLA models."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "MIT",
+      "commercial": "yes",
+      "source": "https://github.com/starVLA/starVLA/blob/14a6ef9b3042b50285867fab07300a51643b9ece/README.md",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 4065,
+    "last_commit": "2026-12-26"
+  },
+  "checked": "2027-01-01"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "molmoact2",
+  "repo": "allenai/molmoact2",
+  "category": "model",
+  "name": "MolmoAct2",
+  "maintainer": "Ai2",
+  "summary": {
+    "zh": "提供 SO-100/101、Franka DROID、双臂 YAM 的现成微调权重。",
+    "en": "Ships fine-tuned checkpoints for SO-100/101, Franka DROID and bimanual YAM."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/allenai/molmoact2/blob/6070080a20321b4f498ab30f28e1d09ac465edb7/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "scope": "weights",
+      "license": "Apache-2.0",
+      "commercial": "unclear",
+      "source": "https://github.com/allenai/molmoact2/blob/6070080a20321b4f498ab30f28e1d09ac465edb7/README.md",
+      "note": {
+        "zh": "README 写模型采用 Apache 2.0，同时说明用途是研究和教育；商用前请向 Ai2 确认。",
+        "en": "The README gives Apache 2.0 but says the model is intended for research and educational use. Ask Ai2 before commercial use."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 856,
+    "last_commit": "2026-10-02"
+  },
+  "checked": "2027-01-01"
+}

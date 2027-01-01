@@ -1,0 +1,29 @@
+{
+  "id": "unitree-sdk2",
+  "repo": "unitreerobotics/unitree_sdk2",
+  "category": "hardware",
+  "name": "Unitree SDK2",
+  "maintainer": "Unitree / 宇树",
+  "summary": {
+    "zh": "宇树机器人的官方 C++ SDK；机器人本体不开源。",
+    "en": "Unitree's official C++ SDK; the robots themselves are not open hardware."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "BSD-3-Clause",
+      "commercial": "yes",
+      "source": "https://github.com/unitreerobotics/unitree_sdk2/blob/be1afa825809fab7b0f1ebd42db6c25a6e080cdb/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 1512,
+    "last_commit": "2026-12-24"
+  },
+  "checked": "2027-01-01"
+}

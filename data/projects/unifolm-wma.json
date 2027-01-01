@@ -1,0 +1,39 @@
+{
+  "id": "unifolm-wma",
+  "repo": "unitreerobotics/unifolm-world-model-action",
+  "category": "model",
+  "name": "UnifoLM-WMA-0",
+  "maintainer": "Unitree / 宇树",
+  "summary": {
+    "zh": "宇树的世界模型加动作框架，支持仿真交互和实机决策。",
+    "en": "Unitree's world-model-action framework for simulation and on-robot decisions."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "CC BY-NC-SA 4.0",
+      "commercial": "no",
+      "source": "https://github.com/unitreerobotics/unifolm-world-model-action/blob/3e198de68de55f93f24b3ad623dd499390aaee45/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "scope": "weights",
+      "license": "Apache-2.0",
+      "commercial": "unclear",
+      "source": "https://huggingface.co/unitreerobotics/UnifoLM-WMA-0-Base",
+      "note": {
+        "zh": "权重页标 Apache 2.0，代码仓库是非商用许可，两处不一致。",
+        "en": "The weights page says Apache 2.0, but the code repository is non-commercial. The two disagree."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 1174,
+    "last_commit": "2026-03-18"
+  },
+  "checked": "2027-01-01"
+}

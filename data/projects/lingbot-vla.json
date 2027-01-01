@@ -1,0 +1,39 @@
+{
+  "id": "lingbot-vla",
+  "repo": "Robbyant/lingbot-vla",
+  "category": "model",
+  "name": "LingBot-VLA",
+  "maintainer": "Robbyant",
+  "summary": {
+    "zh": "用 9 种双臂机器人的真实数据预训练的 VLA 模型。",
+    "en": "A VLA model pre-trained on real data from 9 dual-arm robot configurations."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/Robbyant/lingbot-vla/blob/4eb34b7693a0565c67433f8fac9c59a2e67eb60b/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "scope": "weights",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://huggingface.co/robbyant/lingbot-vla-4b",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 1927,
+    "last_commit": "2026-06-11"
+  },
+  "checked": "2027-01-01"
+}

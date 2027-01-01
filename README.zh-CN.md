@@ -1,0 +1,83 @@
+# Embodied AI Map 具身智能地图
+
+[English](README.md)
+
+盘点具身智能的软件和硬件项目，从开源做起：每个项目是什么、还在不在维护、代码、权重、数据和硬件分别能不能商用、能和哪些机器人一起用。
+
+现有 34 个项目。
+
+## 从机器人开始找
+
+- [SO-101 / SO-100](zh/so-101.md) (开源机械臂)
+- [Unitree G1](zh/unitree-g1.md) (商用人形机器人，本体不开源)
+
+## 模型
+
+| 项目 | 简介 | 能否商用 | 状态 | 星数 |
+| --- | --- | --- | --- | ---: |
+| [openpi (π0 / π0-FAST / π0.5)](https://github.com/Physical-Intelligence/openpi) | π 系列视觉语言动作模型的官方代码，附 ALOHA、DROID、UR5 示例。 | 代码：可商用<br>权重：有条件 | 活跃 | 15,137 |
+| [Isaac GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T) | 面向多种机器人本体的 VLA 模型，附 SO-100 微调示例和宇树 G1 全身控制流程。 | 代码：可商用<br>权重：有条件 | 活跃 | 8,560 |
+| [OpenVLA](https://github.com/openvla/openvla) | 早期有代表性的 70 亿参数开源 VLA，适合作研究参照。 | 代码：可商用<br>权重：有条件 | 超过一年没更新 | 7,460 |
+| [LingBot-VLA](https://github.com/Robbyant/lingbot-vla) | 用 9 种双臂机器人的真实数据预训练的 VLA 模型。 | 代码：可商用<br>权重：可商用 | 更新放缓 | 1,927 |
+| [Wall-X / WALL-OSS](https://github.com/X-Square-Robot/wall-x) | 自变量机器人的具身基础模型和训练代码。 | 代码：可商用<br>权重：不明确 | 活跃 | 1,383 |
+| [UnifoLM-WMA-0](https://github.com/unitreerobotics/unifolm-world-model-action) | 宇树的世界模型加动作框架，支持仿真交互和实机决策。 | 代码：不可商用<br>权重：不明确 | 更新放缓 | 1,174 |
+| [MolmoAct2](https://github.com/allenai/molmoact2) | 提供 SO-100/101、Franka DROID、双臂 YAM 的现成微调权重。 | 代码：可商用<br>权重：不明确 | 活跃 | 856 |
+| [Galaxea G0.5](https://github.com/OpenGalaxea/GalaxeaVLA) | 星海图的 VLA 模型，提供 SO-100/101 现成权重和部署脚本。 | 代码：不可商用<br>权重：不可商用 | 活跃 | 838 |
+| [X-VLA](https://github.com/2toinf/X-VLA) | 用少量可学习参数适配不同机器人，已接入 LeRobot。 | 代码：可商用<br>权重：可商用 | 活跃 | 769 |
+| [UnifoLM-VLA-0](https://github.com/unitreerobotics/unifolm-vla) | 宇树面向人形机器人操作的 VLA 模型，附 12 个 G1 数据集。 | 代码：不明确<br>权重：不可商用 | 更新放缓 | 663 |
+
+## 数据集
+
+| 项目 | 简介 | 能否商用 | 状态 | 星数 |
+| --- | --- | --- | --- | ---: |
+| [AgiBot World](https://github.com/OpenDriveLab/AgiBot-World) | 智元的双臂操作数据集，约 100 万条轨迹，附 GO-1 模型。 | 代码：不可商用<br>数据：不可商用<br>权重：不可商用 | 更新放缓 | 3,240 |
+| [Open X-Embodiment](https://github.com/google-deepmind/open_x_embodiment) | 把多家机构的机器人数据统一成 RLDS 格式，并提供 RT-1-X 权重。 | 代码：可商用<br>数据：不明确 | 活跃 | 2,207 |
+| [DROID](https://github.com/droid-dataset/droid) | 真实场景机器人操作数据集；这个仓库是采集平台代码。 | 代码：不明确<br>数据：不明确 | 超过一年没更新 | 478 |
+
+## 仿真器
+
+| 项目 | 简介 | 能否商用 | 状态 | 星数 |
+| --- | --- | --- | --- | ---: |
+| [Genesis World](https://github.com/Genesis-Embodied-AI/genesis-world) | 面向机器人和具身智能学习的仿真平台。 | 代码：可商用 | 活跃 | 30,607 |
+| [MuJoCo](https://github.com/google-deepmind/mujoco) | 通用物理仿真器，机器人研究里常用。 | 代码：可商用 | 活跃 | 19,497 |
+| [Isaac Lab](https://github.com/isaac-sim/IsaacLab) | GPU 加速的机器人学习框架，自带 SO-101、G1 等机器人配置。 | 代码：可商用<br>资产：有条件 | 活跃 | 9,021 |
+| [Newton](https://github.com/newton-physics/newton) | 基于 NVIDIA Warp 的 GPU 物理引擎，集成多种求解器。 | 代码：可商用 | 活跃 | 6,321 |
+| [ManiSkill 3](https://github.com/mani-skill/ManiSkill) | 基于 SAPIEN 的操作任务仿真和基准。 | 代码：可商用<br>资产：不可商用 | 活跃 | 3,636 |
+
+## 框架和工具
+
+| 项目 | 简介 | 能否商用 | 状态 | 星数 |
+| --- | --- | --- | --- | ---: |
+| [LeRobot](https://github.com/huggingface/lerobot) | 覆盖数据采集、训练和部署的机器人学习库，接入大量模型和机器人。 | 代码：可商用 | 活跃 | 29,836 |
+| [ROS 2](https://github.com/ros2/ros2) | 机器人通信中间件和工具集；这个仓库是总入口。 | 代码：有条件 | 活跃 | 6,569 |
+| [RLinf](https://github.com/RLinf/RLinf) | 面向具身智能和智能体的强化学习训练框架。 | 代码：可商用 | 活跃 | 5,890 |
+| [Dora](https://github.com/dora-rs/dora) | 用 Rust 写的机器人数据流中间件。 | 代码：可商用 | 活跃 | 4,161 |
+| [StarVLA](https://github.com/starVLA/starVLA) | 模块化的 VLA 模型开发代码库。 | 代码：可商用 | 活跃 | 4,065 |
+| [GR00T Whole-Body Control](https://github.com/NVlabs/GR00T-WholeBodyControl) | 人形机器人全身控制平台，包含用于 G1 的 SONIC 控制器。 | 代码：可商用<br>权重：有条件 | 活跃 | 4,052 |
+| [XR Teleoperate](https://github.com/unitreerobotics/xr_teleoperate) | 用 XR 设备遥操作宇树人形机器人。 | 代码：可商用 | 活跃 | 1,769 |
+| [Unitree RL Lab](https://github.com/unitreerobotics/unitree_rl_lab) | 基于 Isaac Lab 的强化学习环境，支持 Go2、H1 和 G1 29 自由度版。 | 代码：可商用 | 超过一年没更新 | 1,512 |
+
+## 硬件和 SDK
+
+| 项目 | 简介 | 能否商用 | 状态 | 星数 |
+| --- | --- | --- | --- | ---: |
+| [SO-100 / SO-101](https://github.com/TheRobotStudio/SO-ARM100) | 可自己打印和组装的开源机械臂，LeRobot 官方支持。 | 硬件：可商用 | 活跃 | 8,742 |
+| [OpenArm](https://github.com/enactic/openarm) | 7 自由度仿人机械臂，提供 CAD、ROS 2 和仿真模型。 | 代码：可商用<br>硬件：有条件 | 活跃 | 3,812 |
+| [Koch arm (Low-Cost Robot)](https://github.com/AlexanderKoch-Koch/low_cost_robot) | 使用 Dynamixel 舵机的低成本机械臂。 | 硬件：可商用 | 超过一年没更新 | 3,436 |
+| [Berkeley Humanoid Lite](https://github.com/HybridRobotics/berkeley-humanoid-lite) | 使用 3D 打印减速器的开源人形机器人。 | 代码：可商用<br>资产：有条件 | 更新放缓 | 2,499 |
+| [Reachy Mini](https://github.com/pollen-robotics/reachy_mini) | 面向开发者的桌面表情机器人。 | 代码：可商用<br>硬件：不可商用 | 活跃 | 1,761 |
+| [LeKiwi](https://github.com/SIGRobotics-UIUC/LeKiwi) | 带移动底盘的低成本操作机器人，LeRobot 支持。 | 硬件：可商用 | 活跃 | 1,582 |
+| [Unitree SDK2](https://github.com/unitreerobotics/unitree_sdk2) | 宇树机器人的官方 C++ SDK；机器人本体不开源。 | 代码：可商用 | 活跃 | 1,512 |
+| [K-Bot](https://github.com/kscalelabs/kbot) | 开源人形机器人设计，公司已停止运营。 | 代码：不明确<br>硬件：有条件 | 已停止运营 | 417 |
+
+许可证原文、依据和矛盾之处见[许可证明细](zh/licenses.md)。
+
+## 说明
+
+- “能否商用”是我们对许可证的理解，不是法律意见，使用前请读原文。
+- 兼容关系只说明文档里写了支持，不代表安全，也不代表我们实测过。机器人可能伤人，上电前请按厂商要求做好防护。
+- 状态按仓库默认分支最后一次提交计算：半年内为活跃，半年到一年为更新放缓。
+- 数据核实日期：2027-01-01。
+- 各项目的名称和商标归其所有者，本项目与它们没有隶属或合作关系。
+
+发现错误或想推荐项目，见[贡献说明](CONTRIBUTING.md)。本仓库采用 [MIT 许可](LICENSE)，被收录的项目各有自己的许可证。

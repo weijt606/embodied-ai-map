@@ -1,0 +1,39 @@
+{
+  "id": "maniskill",
+  "repo": "mani-skill/ManiSkill",
+  "category": "simulator",
+  "name": "ManiSkill 3",
+  "maintainer": "ManiSkill team",
+  "summary": {
+    "zh": "基于 SAPIEN 的操作任务仿真和基准。",
+    "en": "Manipulation simulation and benchmark built on SAPIEN."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "scope": "assets",
+      "license": "CC BY-NC 4.0",
+      "commercial": "no",
+      "source": "https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/README.md",
+      "note": {
+        "zh": "代码能商用，自带资产不能。",
+        "en": "The code allows commercial use; the bundled assets do not."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 3636,
+    "last_commit": "2026-08-02"
+  },
+  "checked": "2027-01-01"
+}

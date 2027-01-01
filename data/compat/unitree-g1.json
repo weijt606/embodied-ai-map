@@ -1,0 +1,123 @@
+{
+  "id": "unitree-g1",
+  "name": "Unitree G1",
+  "kind": {
+    "zh": "商用人形机器人，本体不开源",
+    "en": "commercial humanoid, not open hardware"
+  },
+  "checked": "2027-01-01",
+  "models": [
+    {
+      "item": "SONIC walk (sonic_walk)",
+      "project": "lerobot",
+      "level": "ready",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/unitree_g1.mdx",
+      "note": {
+        "zh": "LeRobot 文档给出仿真和实机步骤，用的是个人账号发布的权重。只支持 29 自由度版。",
+        "en": "LeRobot documents simulation and on-robot steps, using weights published from a personal account. 29-DoF version only."
+      }
+    },
+    {
+      "item": "GR00T N1.7 + SONIC",
+      "project": "isaac-gr00t",
+      "level": "tutorial",
+      "source": "https://github.com/NVIDIA/Isaac-GR00T/blob/83485ee431d67abd90f3d7032e917df368bef05f/README.md",
+      "note": {
+        "zh": "NVIDIA 有采集、微调、部署的完整流程，需要先微调。",
+        "en": "NVIDIA documents the full collect, fine-tune and deploy workflow. Fine-tuning is required."
+      }
+    },
+    {
+      "item": "UnifoLM-VLA-0",
+      "project": "unifolm-vla",
+      "level": "tutorial",
+      "source": "https://github.com/unitreerobotics/unifolm-vla/blob/ff6c39aeb0454cfb95418c66aef40ca777f935c1/README.md",
+      "note": {
+        "zh": "宇树官方给出 G1 数据集、微调和实机推理步骤。权重仅限非商用。",
+        "en": "Unitree provides G1 datasets plus fine-tuning and on-robot inference steps. Weights are non-commercial."
+      }
+    },
+    {
+      "item": "UnifoLM-WMA-0",
+      "project": "unifolm-wma",
+      "level": "tutorial",
+      "source": "https://github.com/unitreerobotics/unifolm-world-model-action/blob/3e198de68de55f93f24b3ad623dd499390aaee45/README.md",
+      "note": {
+        "zh": "训练数据含 G1，文档有实机部署步骤。代码仅限非商用。",
+        "en": "Training data includes G1, and the docs cover on-robot deployment. Code is non-commercial."
+      }
+    },
+    {
+      "item": "π0.5 (LeRobot)",
+      "project": "lerobot",
+      "level": "tutorial",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/unitree_g1.mdx",
+      "note": {
+        "zh": "LeRobot 的 G1 文档以 π0.5 为训练示例，要用自己的数据训练。",
+        "en": "LeRobot's G1 guide uses π0.5 as its training example; you supply the data."
+      }
+    },
+    {
+      "item": "openpi",
+      "project": "openpi",
+      "level": "none",
+      "source": "https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/README.md",
+      "note": {
+        "zh": "官方仓库的 README 和示例目录里没有 G1。",
+        "en": "G1 is absent from the official README and examples folder."
+      }
+    },
+    {
+      "item": "SmolVLA",
+      "project": "lerobot",
+      "level": "none",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/smolvla.mdx",
+      "note": {
+        "zh": "LeRobot 的 SmolVLA 文档里没有提到 G1。",
+        "en": "LeRobot's SmolVLA page does not mention G1."
+      }
+    },
+    {
+      "item": "OpenVLA",
+      "project": "openvla",
+      "level": "none",
+      "source": "https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/README.md",
+      "note": {
+        "zh": "官方 README 里没有提到。",
+        "en": "Not mentioned in the official README."
+      }
+    }
+  ],
+  "simulators": [
+    {
+      "item": "Isaac Lab",
+      "project": "isaac-lab",
+      "level": "sim",
+      "source": "https://github.com/isaac-sim/IsaacLab/blob/1861999b2eb4625636eb1dc6a79cc680f6683f30/source/isaaclab_assets/isaaclab_assets/robots/unitree.py",
+      "note": {
+        "zh": "自带多种 G1 配置；强化学习可配合 Unitree RL Lab。",
+        "en": "Ships several G1 configurations; pairs with Unitree RL Lab for reinforcement learning."
+      }
+    },
+    {
+      "item": "MuJoCo",
+      "project": "mujoco",
+      "level": "sim",
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/unitree_g1",
+      "note": {
+        "zh": "MuJoCo Menagerie 有 G1 模型；LeRobot 的 MuJoCo 仿真只支持 29 自由度版。",
+        "en": "MuJoCo Menagerie has a G1 model. LeRobot's MuJoCo simulation supports only the 29-DoF version."
+      }
+    },
+    {
+      "item": "ManiSkill 3",
+      "project": "maniskill",
+      "level": "sim",
+      "source": "https://github.com/mani-skill/ManiSkill/tree/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/agents/robots/unitree_g1",
+      "note": {
+        "zh": "自带 G1。",
+        "en": "Ships G1."
+      }
+    }
+  ]
+}

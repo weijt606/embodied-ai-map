@@ -1,0 +1,39 @@
+{
+  "id": "openarm",
+  "repo": "enactic/openarm",
+  "category": "hardware",
+  "name": "OpenArm",
+  "maintainer": "Enactic",
+  "summary": {
+    "zh": "7 自由度仿人机械臂，提供 CAD、ROS 2 和仿真模型。",
+    "en": "A 7-DoF humanoid arm with CAD, ROS 2 and simulation models."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/enactic/openarm/blob/aa9333cdfff2461647667f604b09fd82a6f2d198/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "scope": "hardware",
+      "license": "CERN-OHL-S-2.0",
+      "commercial": "conditional",
+      "source": "https://github.com/enactic/openarm_hardware/blob/main/LICENSE.txt",
+      "note": {
+        "zh": "可商用，但分发修改后的设计要按同一许可公开。",
+        "en": "Commercial use is allowed, but distributed changes to the design must be shared under the same licence."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 3812,
+    "last_commit": "2026-12-31"
+  },
+  "checked": "2027-01-01"
+}

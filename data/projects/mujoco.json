@@ -1,0 +1,29 @@
+{
+  "id": "mujoco",
+  "repo": "google-deepmind/mujoco",
+  "category": "simulator",
+  "name": "MuJoCo",
+  "maintainer": "Google DeepMind",
+  "summary": {
+    "zh": "通用物理仿真器，机器人研究里常用。",
+    "en": "A general-purpose physics simulator widely used in robotics research."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/google-deepmind/mujoco/blob/7cc70c801112f1403d0f6bf2c833f93d506524c7/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 19497,
+    "last_commit": "2026-12-31"
+  },
+  "checked": "2027-01-01"
+}

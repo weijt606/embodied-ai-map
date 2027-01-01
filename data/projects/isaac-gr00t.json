@@ -1,0 +1,39 @@
+{
+  "id": "isaac-gr00t",
+  "repo": "NVIDIA/Isaac-GR00T",
+  "category": "model",
+  "name": "Isaac GR00T N1.7",
+  "maintainer": "NVIDIA",
+  "summary": {
+    "zh": "面向多种机器人本体的 VLA 模型，附 SO-100 微调示例和宇树 G1 全身控制流程。",
+    "en": "A cross-embodiment VLA model with an SO-100 fine-tuning example and a Unitree G1 whole-body workflow."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/NVIDIA/Isaac-GR00T/blob/83485ee431d67abd90f3d7032e917df368bef05f/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "scope": "weights",
+      "license": "NVIDIA Open Model License",
+      "commercial": "conditional",
+      "source": "https://github.com/NVIDIA/Isaac-GR00T/blob/83485ee431d67abd90f3d7032e917df368bef05f/README.md",
+      "note": {
+        "zh": "官方说明可商用，但要遵守该许可的条款。",
+        "en": "NVIDIA states commercial use is allowed, under the terms of that licence."
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 8560,
+    "last_commit": "2026-12-08"
+  },
+  "checked": "2027-01-01"
+}

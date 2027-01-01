@@ -1,0 +1,29 @@
+{
+  "id": "koch-arm",
+  "repo": "AlexanderKoch-Koch/low_cost_robot",
+  "category": "hardware",
+  "name": "Koch arm (Low-Cost Robot)",
+  "maintainer": "Alexander Koch",
+  "summary": {
+    "zh": "使用 Dynamixel 舵机的低成本机械臂。",
+    "en": "A low-cost robot arm using Dynamixel servos."
+  },
+  "licenses": [
+    {
+      "scope": "hardware",
+      "license": "MIT",
+      "commercial": "yes",
+      "source": "https://github.com/AlexanderKoch-Koch/low_cost_robot/blob/0602b0c1e6a67d8f6ab96f81d1378639018d98af/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 3436,
+    "last_commit": "2024-09-21"
+  },
+  "checked": "2027-01-01"
+}

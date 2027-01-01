@@ -1,0 +1,39 @@
+{
+  "id": "x-vla",
+  "repo": "2toinf/X-VLA",
+  "category": "model",
+  "name": "X-VLA",
+  "maintainer": "X-VLA authors",
+  "summary": {
+    "zh": "用少量可学习参数适配不同机器人，已接入 LeRobot。",
+    "en": "Adapts to different robots with a small set of learned prompts; integrated in LeRobot."
+  },
+  "licenses": [
+    {
+      "scope": "code",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://github.com/2toinf/X-VLA/blob/e43cebae92628eb667f4c8b273bffd85e0127c0f/LICENSE",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "scope": "weights",
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "source": "https://huggingface.co/2toINF/X-VLA-Pt",
+      "note": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "snapshot": {
+    "date": "2027-01-01",
+    "stars": 769,
+    "last_commit": "2026-12-08"
+  },
+  "checked": "2027-01-01"
+}
