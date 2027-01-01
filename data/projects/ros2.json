@@ -13,10 +13,10 @@
       "scope": "code",
       "license": "Per package",
       "commercial": "conditional",
-      "source": "https://github.com/ros2/ros2/blob/f248de1fd1c3c2d1807057793df975748bb24e7c/README.md",
+      "source": "https://github.com/ros2/ros2_documentation/blob/fad12483b8f901c221ecb295a8896d63f445a332/source/The-ROS2-Project/Contributing/Developer-Guide.rst",
       "note": {
-        "zh": "没有统一许可证，各软件包分别声明。",
-        "en": "No single licence; each package declares its own."
+        "zh": "没有统一许可证，各软件包分别声明。官方开发指南要求每个包附 LICENSE，通常为 Apache 2.0。",
+        "en": "No single licence; each package declares its own. The official developer guide requires a LICENSE file per package, typically Apache 2.0."
       }
     }
   ],

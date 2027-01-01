@@ -25,15 +25,15 @@
       "commercial": "conditional",
       "source": "https://github.com/kscalelabs/kbot/blob/76aba70e3372fecf3583ed6dbe5f379d44c8511c/README.md",
       "note": {
-        "zh": "",
-        "en": ""
+        "zh": "可商用，但分发修改后的设计要按同一许可公开。",
+        "en": "Commercial use is allowed, but distributed changes to the design must be shared under the same licence."
       }
     }
   ],
   "notice": {
     "status": "discontinued",
-    "zh": "据媒体报道，K-Scale Labs 已于 2025 年 11 月停止运营。",
-    "en": "K-Scale Labs reportedly shut down in November 2025.",
+    "zh": "一家行业博客引用公司发给预订客户的邮件，报道 K-Scale Labs 已于 2025 年 11 月停止运营。",
+    "en": "An industry blog, quoting the company's email to pre-order customers, reported that K-Scale Labs shut down in November 2025.",
     "source": "https://mikekalil.com/blog/k-scale-labs-shuts-down/"
   },
   "snapshot": {

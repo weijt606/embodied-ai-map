@@ -5,8 +5,8 @@
   "name": "OpenVLA",
   "maintainer": "OpenVLA authors",
   "summary": {
-    "zh": "早期有代表性的 70 亿参数开源 VLA，适合作研究参照。",
-    "en": "An influential early 7B open VLA, useful today as a research baseline."
+    "zh": "70 亿参数的开源 VLA 模型，用 Open X-Embodiment 数据训练。",
+    "en": "A 7B open VLA model trained on Open X-Embodiment data."
   },
   "licenses": [
     {
@@ -25,8 +25,8 @@
       "commercial": "conditional",
       "source": "https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/README.md",
       "note": {
-        "zh": "README 说明预训练模型源自 Llama 2，受 Llama 社区许可约束。",
-        "en": "The README says the pre-trained models derive from Llama 2 and are subject to its community licence."
+        "zh": "README 说明预训练模型源自 Llama 2，受 Llama 社区许可约束；模型页标签只写 MIT。",
+        "en": "The README says the pre-trained models derive from Llama 2 and are subject to its community licence. The model page label says only MIT."
       }
     }
   ],

@@ -5,8 +5,8 @@
   "name": "LeRobot",
   "maintainer": "Hugging Face",
   "summary": {
-    "zh": "覆盖数据采集、训练和部署的机器人学习库，接入大量模型和机器人。",
-    "en": "A robot learning library from data collection to deployment, integrating many models and robots."
+    "zh": "覆盖数据采集、训练和部署的机器人学习库，接入多种模型和机器人。",
+    "en": "A robot learning library from data collection to deployment, with support for multiple models and robots."
   },
   "licenses": [
     {
@@ -15,8 +15,8 @@
       "commercial": "yes",
       "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/LICENSE",
       "note": {
-        "zh": "其中 G0.5 集成代码例外，为非商用许可。",
-        "en": "Except the G0.5 integration code, which is non-commercial."
+        "zh": "G0.5 集成代码例外，采用非商用许可，见 LeRobot 的 G0.5 文档。",
+        "en": "Except the G0.5 integration code, which is non-commercial according to LeRobot's own G0.5 page."
       }
     }
   ],

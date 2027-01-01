@@ -23,7 +23,7 @@
       "scope": "hardware",
       "license": "CERN-OHL-S-2.0",
       "commercial": "conditional",
-      "source": "https://github.com/enactic/openarm_hardware/blob/main/LICENSE.txt",
+      "source": "https://github.com/enactic/openarm_hardware/blob/eefc9fa5509562e5e4d630db9a52027afdbc6af1/LICENSE.txt",
       "note": {
         "zh": "可商用，但分发修改后的设计要按同一许可公开。",
         "en": "Commercial use is allowed, but distributed changes to the design must be shared under the same licence."

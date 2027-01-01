@@ -15,8 +15,8 @@
       "commercial": "yes",
       "source": "https://github.com/unitreerobotics/unitree_sdk2/blob/be1afa825809fab7b0f1ebd42db6c25a6e080cdb/LICENSE",
       "note": {
-        "zh": "",
-        "en": ""
+        "zh": "核心库以预编译二进制文件提供，仓库里没有它的源码。",
+        "en": "The core library ships as prebuilt binaries; its source is not in the repository."
       }
     }
   ],

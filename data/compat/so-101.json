@@ -13,8 +13,8 @@
       "level": "ready",
       "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/molmoact2.mdx",
       "note": {
-        "zh": "有 SO-100/101 专用权重。Ai2 只在 SO-100 上做过实测；LeRobot 0.5.0 起关节零位约定不同，要用转换后的权重，否则机械臂可能往错误方向动。",
-        "en": "Has an SO-100/101 checkpoint. Ai2 verified it only on SO-100. Joint conventions changed in LeRobot 0.5.0, so use the converted checkpoint or the arm may move the wrong way."
+        "zh": "有 SO-100/101 专用权重。MolmoAct2 的 README 说只在 SO-100 上验证过。LeRobot 0.5.0 起关节零位约定不同，要用转换后的权重，否则机械臂可能往错误方向动。",
+        "en": "Has an SO-100/101 checkpoint. The MolmoAct2 README says it was verified only on SO-100. Joint conventions changed in LeRobot 0.5.0, so use the converted checkpoint or the arm may move the wrong way."
       }
     },
     {
@@ -25,6 +25,26 @@
       "note": {
         "zh": "有 SO-101 专用权重和运行命令。仅限非商用。",
         "en": "Has an SO-101 checkpoint and run commands. Non-commercial only."
+      }
+    },
+    {
+      "item": "Praxis-1",
+      "project": null,
+      "level": "ready",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/praxis.mdx",
+      "note": {
+        "zh": "有 SO-100/101 专用权重和运行命令，要先转换格式。模型页标 Apache 2.0，下载需登录并同意条件。",
+        "en": "Has an SO-100/101 checkpoint and run commands; you convert the format first. The model page says Apache 2.0. Downloading requires logging in and accepting conditions."
+      }
+    },
+    {
+      "item": "FLUX 3 Action",
+      "project": null,
+      "level": "ready",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/flux3.mdx",
+      "note": {
+        "zh": "有 SO-101 专用权重和推理代码。采用厂商自定的 FLUX Kommunity License，我们没有评估其条款，使用前请读原文。下载需登录并同意条件。",
+        "en": "Has an SO-101 checkpoint and inference code. It uses the vendor's own FLUX Kommunity License, which we have not assessed; read it before use. Downloading requires logging in and accepting conditions."
       }
     },
     {
@@ -78,6 +98,16 @@
       }
     },
     {
+      "item": "TurboVLA (LeRobot plugin)",
+      "project": null,
+      "level": "third",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/third_party_policies.mdx",
+      "note": {
+        "zh": "LeRobot 文档列出的第三方移植版，称有 SO-101 权重并在实机上测试过；我们没有核实。",
+        "en": "A third-party port listed in the LeRobot docs, which say it has SO-101 checkpoints and was tested on a real arm. We have not verified this."
+      }
+    },
+    {
       "item": "openpi",
       "project": "openpi",
       "level": "none",
@@ -123,10 +153,10 @@
       "item": "MuJoCo",
       "project": "mujoco",
       "level": "sim",
-      "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/trs_so_arm100",
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/robotstudio_so101",
       "note": {
-        "zh": "MuJoCo Menagerie 有 SO-ARM100 模型；目录里没看到 SO-101。",
-        "en": "MuJoCo Menagerie has an SO-ARM100 model; we saw no SO-101 folder."
+        "zh": "MuJoCo Menagerie 有 SO-101 模型，另有 SO-ARM100 模型。",
+        "en": "MuJoCo Menagerie has an SO-101 model and a separate SO-ARM100 model."
       }
     },
     {
@@ -135,8 +165,8 @@
       "level": "sim",
       "source": "https://github.com/mani-skill/ManiSkill/tree/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/agents/robots/so100",
       "note": {
-        "zh": "自带 SO-100。",
-        "en": "Ships SO-100."
+        "zh": "自带 SO-100；机器人目录里没看到 SO-101。",
+        "en": "Ships SO-100; we saw no SO-101 in the robot folder."
       }
     }
   ]
