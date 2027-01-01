@@ -177,7 +177,8 @@ def pages(ps, cs, history, ms):
               t(f"- 许可证和兼容资料核实日期：{max(p['checked'] for p in ps)}。", f"- Licences and compatibility checked: {max(p['checked'] for p in ps)}."),
               t("- 各项目的名称和商标归其所有者，本项目与它们没有隶属或合作关系。", "- Names and trademarks belong to their owners. This project is not affiliated with them."),
               t("- 完整说明见[免责声明](DISCLAIMER.md)。", "- See the full [disclaimer](DISCLAIMER.md)."),
-              "", t("发现错误或想推荐项目，见[贡献说明](CONTRIBUTING.md)。本仓库的代码、数据、文字和配图采用 [MIT 许可](../LICENSE)；被收录的项目各有自己的许可证，它们的名称和商标不在此许可范围内。", "To report a mistake or suggest a project, see [Contributing](CONTRIBUTING.md). The code, data, text and images in this repository are under the [MIT licence](LICENSE). The projects listed have their own licences, and their names and trademarks are not covered by ours.")]
+              "", t("发现错误或想推荐项目，见[贡献说明](CONTRIBUTING.md)。本仓库的代码、数据、文字和配图采用 [MIT 许可](../LICENSE)；被收录的项目各有自己的许可证，它们的名称和商标不在此许可范围内，本项目的名称和网站 logo 也不在内，见[免责声明](DISCLAIMER.md)。", "To report a mistake or suggest a project, see [Contributing](CONTRIBUTING.md). The code, data, text and images in this repository are under the [MIT licence](LICENSE). The projects listed have their own licences, and their names and trademarks are not covered by ours. Nor are this project's own names and website logo; see the [disclaimer](DISCLAIMER.md)."),
+              "", t("引用本项目时，请写明名称、网址 https://embodiedaimap.dev 和访问日期，或使用 [CITATION.cff](../CITATION.cff)。引用许可证或兼容结论时，请同时引用我们附的原始来源。", "To cite this project, give its name, the address https://embodiedaimap.dev and the date you accessed it, or use [CITATION.cff](CITATION.cff). For a licence or compatibility claim, also cite the original source we link to.")]
         out[pre + "README.md"] = o
         out[pre + "maintainers.md"] = maintainers(ps, ms, lang)
         out[f"assets/banner-{lang}.svg"] = banner(ps, lang)
