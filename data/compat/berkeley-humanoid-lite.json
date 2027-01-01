@@ -11,14 +11,14 @@
       "item": "Berkeley Humanoid Lite RL policies",
       "project": "berkeley-humanoid-lite",
       "level": "ready",
-      "source": "https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-software/sim2sim-validation",
+      "source": "https://github.com/HybridRobotics/Berkeley-Humanoid-Lite/tree/984741a3623c93b0583ccfdc479f1f8b1c4d900e/configs",
       "note": {
-        "zh": "仓库的 checkpoints 目录带有训练好的策略，文档给出在 MuJoCo 里运行的命令，也有实机步骤。按手柄的速度指令行走，不会按语言指令做任务。",
-        "en": "The checkpoints folder of the repository has trained policies. The docs give the command to run them in MuJoCo, and steps for the real robot. They follow speed commands from a gamepad, not language instructions."
+        "zh": "仓库带有训练好的策略和对应的配置，文档给出在 MuJoCo 里运行的命令，运行时选用一个自带的配置，例如 policy_humanoid.yaml。文档里的训练在 Isaac Lab 仿真中进行，也有实机步骤。按手柄的速度指令行走，不会按语言指令做任务。",
+        "en": "The repository has trained policies with matching configurations. The docs give the command to run them in MuJoCo; choose a supplied configuration such as policy_humanoid.yaml. The documented training runs in Isaac Lab simulation, and there are steps for the real robot. The policies follow speed commands from a gamepad, not language instructions."
       }
     },
     {
-      "item": "LeRobot",
+      "item": "ACT (LeRobot)",
       "project": "lerobot",
       "level": "none",
       "source": "https://berkeley-humanoid-lite.gitbook.io/docs/lerobot-integration",

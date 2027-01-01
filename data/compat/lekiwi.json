@@ -68,5 +68,16 @@
       }
     }
   ],
-  "simulators": []
+  "simulators": [
+    {
+      "item": "LeIsaac",
+      "project": null,
+      "level": "sim",
+      "source": "https://github.com/LightwheelAI/leisaac/blob/24d3bcd3f1e4585740fc79921782c41617237812/docs/docs/resources/available_env.md",
+      "note": {
+        "zh": "有一个 LeKiwi 捡垃圾任务，基于 Isaac Lab，支持遥操作。LeRobot 文档里的 LeIsaac 教程已标为过时。",
+        "en": "Has one LeKiwi task, picking up litter, built on Isaac Lab, with teleoperation. The LeIsaac guide in the LeRobot docs is marked as deprecated."
+      }
+    }
+  ]
 }

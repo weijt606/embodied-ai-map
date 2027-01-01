@@ -194,7 +194,7 @@ def pages(ps, cs, history, ms):
         for c in cs:
             o = [f"# {c['name']}{t(' 能运行哪些模型？', ': which models run on it?')}", "", switch(lang, f"robots/{c['id']}.md"), "",
                  (t("**本表中有现成权重的：**", "**Listed here with a ready checkpoint:** ") + t("、", ", ").join(r["item"] for r in c["models"] if r["level"] == "ready") + t("。", ".")) if any(r["level"] == "ready" for r in c["models"]) else t("**没有找到公开的现成权重，要用自己的数据训练。**", "**We found no public checkpoint; you train on your own data.**"), "",
-                 t("“有现成权重”指已公开用这款机器人（或同系列）的数据训练的权重，官方文档或脚本也写了怎么运行；不保证在你的任务上有效。", "\"Checkpoint available\" means weights trained on data from this robot (or its series) are public and official docs or scripts show how to run them. It does not mean they will work on your task."), "",
+                 t("“有现成权重”指已公开用这款机器人（或同系列）的真实或仿真数据训练的权重，官方文档或脚本也写了怎么运行；不保证在你的任务上有效。", "\"Checkpoint available\" means weights trained on real or simulated data from this robot (or its series) are public and official docs or scripts show how to run them. It does not mean they will work on your task."), "",
                  t("以下依据官方代码和文档，我们没有实测。“未找到资料”只表示在所列来源里没看到，不等于不能用。本表没有列出所有模型。", "Based on official code and documentation; we have not tested it. \"Nothing found\" means the linked source does not cover it, not that it cannot work. This list is not exhaustive.")]
             for key, zh, en in (("models", "模型", "Models"), ("simulators", "仿真平台", "Simulation platforms")):
                 if not c[key]:

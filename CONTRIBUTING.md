@@ -49,9 +49,9 @@ We aim to check claims against their sources and normally say why an issue is cl
 ## Rules for compatibility tables
 
 - One table covers one robot, or close versions of it. A robot is added when official sources say enough about it, never because a maker asks or pays.
-- Checkpoint available: weights trained on data from this robot or its series are public, and official docs or scripts show how to run them.
+- Checkpoint available: weights trained on real or simulated data from this robot or its series are public, and official docs or scripts show how to run them.
 - Needs training or fine-tuning: official documentation shows how, but you train or fine-tune first.
 - Third-party: a port from neither the model's authors nor the framework's official code.
 - Nothing found: the linked source does not show support. It does not mean the model cannot work.
-- Simulation: the simulation platform, its official model library or its official examples include this robot or a close version. If official docs show how to run a model there, say so in the note.
+- Simulation: the simulation platform, its official model library or its official examples include this robot or a close version, or the robot's developer provides the models or tasks for it. If official docs show how to run a model there, say so in the note.
 - List models with nothing found as well. In every note, say what is missing or limited, such as a non-commercial licence or a single tested task.

@@ -6,7 +6,7 @@
 
 **We found no public checkpoint; you train on your own data.**
 
-"Checkpoint available" means weights trained on data from this robot (or its series) are public and official docs or scripts show how to run them. It does not mean they will work on your task.
+"Checkpoint available" means weights trained on real or simulated data from this robot (or its series) are public and official docs or scripts show how to run them. It does not mean they will work on your task.
 
 Based on official code and documentation; we have not tested it. "Nothing found" means the linked source does not cover it, not that it cannot work. This list is not exhaustive.
 
@@ -23,7 +23,9 @@ Based on official code and documentation; we have not tested it. "Nothing found"
 
 ## Simulation platforms
 
-We found no official support.
+| Name | Support | Details | Source |
+| --- | --- | --- | --- |
+| LeIsaac | 🟣 Simulation | Has one LeKiwi task, picking up litter, built on Isaac Lab, with teleoperation. The LeIsaac guide in the LeRobot docs is marked as deprecated. | [Link](https://github.com/LightwheelAI/leisaac/blob/24d3bcd3f1e4585740fc79921782c41617237812/docs/docs/resources/available_env.md) |
 
 Robots can injure people and damage property. Simulate first, keep an emergency stop ready and follow the maker's safety instructions. See the [disclaimer](../DISCLAIMER.md).
 

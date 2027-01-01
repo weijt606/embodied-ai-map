@@ -178,6 +178,16 @@
         "zh": "官方示例场景有 MuJoCo 和 Isaac Sim 两种，文档给出在里面评测和运行模型的命令。Isaac Sim 场景的 README 说明需要 NVIDIA RTX 显卡。",
         "en": "Official example scenes in MuJoCo and Isaac Sim; the docs give commands to evaluate and run a model in them. According to the README of the Isaac Sim scene, it needs an NVIDIA RTX GPU."
       }
+    },
+    {
+      "item": "LeIsaac",
+      "project": null,
+      "level": "sim",
+      "source": "https://github.com/LightwheelAI/leisaac/blob/24d3bcd3f1e4585740fc79921782c41617237812/docs/docs/resources/available_policy.md",
+      "note": {
+        "zh": "基于 Isaac Lab，有多个 SO-101 任务，官方文档给出在里面运行微调后的 GR00T N1.5 等模型的命令。LeRobot 文档里的 LeIsaac 教程已标为过时。",
+        "en": "Built on Isaac Lab, with several SO-101 tasks. Its docs give commands to run fine-tuned models such as GR00T N1.5 in them. The LeIsaac guide in the LeRobot docs is marked as deprecated."
+      }
     }
   ]
 }

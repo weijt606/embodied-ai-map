@@ -11,7 +11,7 @@
       "item": "GR00T N1.7 (OpenArm)",
       "project": "isaac-gr00t",
       "level": "ready",
-      "source": "https://github.com/enactic/Isaac-GR00T/blob/a7772f0709dcf2d43227d8a63908af6aea8dfa0e/openarm_server/README.md",
+      "source": "https://huggingface.co/enactic/GR00T-N1.7-openarm-2-cell-pillow/blob/ece62e5c6eb9c8104ea2e64cbe3371b19791ce2a/README.md",
       "note": {
         "zh": "OpenArm 的开发方 Enactic 发布了双臂微调权重，并给出运行命令。只训练过五个枕头和枕套任务，其他任务要再微调。权重还受 NVIDIA 的模型许可约束，依赖的一个底座模型需要申请访问。",
         "en": "Enactic, the developer of OpenArm, publishes fine-tuned two-arm weights with the command to run them. They were trained on five pillow and pillowcase tasks only; other tasks need more fine-tuning. NVIDIA's model licence also applies, and one base model needs an access request."
@@ -97,6 +97,16 @@
       "note": {
         "zh": "Enactic 提供 OpenArm 2.0 模型和浏览器演示。官方推理教程在这里运行上面的 ACT 模型。",
         "en": "Enactic provides OpenArm 2.0 models and a browser demo. Its inference tutorial runs the ACT model above here."
+      }
+    },
+    {
+      "item": "ManiSkill 3",
+      "project": "maniskill",
+      "level": "sim",
+      "source": "https://github.com/enactic/openarm_maniskill_simulation/blob/3d3615aadabff11ce61ddc2e1608c1447cb3a59d/README.md",
+      "note": {
+        "zh": "Enactic 提供推、拉和抓方块任务，要手动把文件复制到 ManiSkill。仓库没有写明许可证。",
+        "en": "Enactic provides push, pull and pick-cube tasks that you copy into ManiSkill by hand. The repository states no licence."
       }
     }
   ]

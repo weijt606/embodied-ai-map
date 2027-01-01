@@ -6,7 +6,7 @@
 
 **Listed here with a ready checkpoint:** Berkeley Humanoid Lite RL policies.
 
-"Checkpoint available" means weights trained on data from this robot (or its series) are public and official docs or scripts show how to run them. It does not mean they will work on your task.
+"Checkpoint available" means weights trained on real or simulated data from this robot (or its series) are public and official docs or scripts show how to run them. It does not mean they will work on your task.
 
 Based on official code and documentation; we have not tested it. "Nothing found" means the linked source does not cover it, not that it cannot work. This list is not exhaustive.
 
@@ -14,8 +14,8 @@ Based on official code and documentation; we have not tested it. "Nothing found"
 
 | Name | Support | Details | Source |
 | --- | --- | --- | --- |
-| Berkeley Humanoid Lite RL policies | 🟢 Checkpoint available | The checkpoints folder of the repository has trained policies. The docs give the command to run them in MuJoCo, and steps for the real robot. They follow speed commands from a gamepad, not language instructions. | [Link](https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-software/sim2sim-validation) |
-| LeRobot | ⚪ Nothing found | The LeRobot page in the official docs only says "Coming soon". | [Link](https://berkeley-humanoid-lite.gitbook.io/docs/lerobot-integration) |
+| Berkeley Humanoid Lite RL policies | 🟢 Checkpoint available | The repository has trained policies with matching configurations. The docs give the command to run them in MuJoCo; choose a supplied configuration such as policy_humanoid.yaml. The documented training runs in Isaac Lab simulation, and there are steps for the real robot. The policies follow speed commands from a gamepad, not language instructions. | [Link](https://github.com/HybridRobotics/Berkeley-Humanoid-Lite/tree/984741a3623c93b0583ccfdc479f1f8b1c4d900e/configs) |
+| ACT (LeRobot) | ⚪ Nothing found | The LeRobot page in the official docs only says "Coming soon". | [Link](https://berkeley-humanoid-lite.gitbook.io/docs/lerobot-integration) |
 | GR00T N1.7 | ⚪ Nothing found | We found no mention of Berkeley Humanoid Lite in the official repository. | [Link](https://github.com/NVIDIA/Isaac-GR00T/blob/83485ee431d67abd90f3d7032e917df368bef05f/README.md) |
 | openpi | ⚪ Nothing found | We found no mention of Berkeley Humanoid Lite in the official repository. | [Link](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/README.md) |
 | StarVLA | ⚪ Nothing found | We found no mention of Berkeley Humanoid Lite in the official repository. | [Link](https://github.com/starVLA/starVLA/blob/14a6ef9b3042b50285867fab07300a51643b9ece/README.md) |
