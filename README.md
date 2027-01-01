@@ -2,15 +2,28 @@
 
 [![EN](https://img.shields.io/badge/EN-English-2563eb?style=for-the-badge&labelColor=1d4ed8)](README.md)
 [![ZH](https://img.shields.io/badge/ZH-%E4%B8%AD%E6%96%87-dc2626?style=for-the-badge&labelColor=991b1b)](zh/README.md)
+[![WEBSITE](https://img.shields.io/badge/WEBSITE-embodiedaimap.dev-0891b2?style=for-the-badge&labelColor=0e7490)](https://embodiedaimap.dev/)
 [![LICENSE](https://img.shields.io/badge/LICENSE-MIT-16a34a?style=for-the-badge&labelColor=166534)](LICENSE)
+[![ROBOTS](https://img.shields.io/badge/ROBOTS-COMPATIBILITY-d97706?style=for-the-badge&labelColor=92400e)](https://embodiedaimap.dev/robots/)
 
-<img src="assets/banner-en.svg" alt="Embodied AI Map, a robot arm with one joint per project category: Models 12, Datasets 3, Simulators 5, Frameworks and tools 9, Hardware and SDKs 8" width="100%">
+<a href="https://embodiedaimap.dev/"><img src="assets/banner-en.svg" alt="Embodied AI Map, a robot arm with one joint per project category: Models 12, Datasets 3, Simulators 5, Frameworks and tools 9, Hardware and SDKs 8" width="100%"></a>
 
 A bilingual map of embodied AI projects: licences for code, weights, data and hardware, plus robot compatibility.
 
 Starting with open source, it shows what each project is, whether it is maintained, whether its code, weights, data and hardware allow commercial use, and which robots it works with.
 
 37 projects so far.
+
+**Easier to browse on the website:** [embodiedaimap.dev](https://embodiedaimap.dev/) takes its project data from this repository. It works on phones and needs no account.
+
+| Page | What it is for |
+| --- | --- |
+| [Projects](https://embodiedaimap.dev/#projects) | Search and filter, and check the terms for code, weights, data and hardware separately |
+| [Robots](https://embodiedaimap.dev/robots/) | See which models and simulators work with a robot, each with its source |
+| [Star gains](https://embodiedaimap.dev/stars/) | See which projects gained the most stars over the past week |
+| [Weekly](https://embodiedaimap.dev/weekly/) | Read sourced updates on open projects and what to know before using them |
+
+Know a project that belongs here, including your own? [Suggest it](https://github.com/weijt606/embodied-ai-map/issues/new?template=suggest-project.yml). Listing is free and follows the [listing rules](CONTRIBUTING.md#rules-for-listings).
 
 ## Start from a robot
 

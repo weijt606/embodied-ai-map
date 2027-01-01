@@ -2,15 +2,28 @@
 
 [![ZH](https://img.shields.io/badge/ZH-%E4%B8%AD%E6%96%87-dc2626?style=for-the-badge&labelColor=991b1b)](README.md)
 [![EN](https://img.shields.io/badge/EN-English-2563eb?style=for-the-badge&labelColor=1d4ed8)](../README.md)
+[![WEBSITE](https://img.shields.io/badge/WEBSITE-embodiedaimap.dev-0891b2?style=for-the-badge&labelColor=0e7490)](https://embodiedaimap.dev/zh/)
 [![LICENSE](https://img.shields.io/badge/LICENSE-MIT-16a34a?style=for-the-badge&labelColor=166534)](../LICENSE)
+[![ROBOTS](https://img.shields.io/badge/ROBOTS-%E5%85%BC%E5%AE%B9%E8%A1%A8-d97706?style=for-the-badge&labelColor=92400e)](https://embodiedaimap.dev/zh/robots/)
 
-<img src="../assets/banner-zh.svg" alt="具身智能地图，机械臂的五个关节对应五类项目：模型 12、数据集 3、仿真器 5、框架和工具 9、硬件和 SDK 8" width="100%">
+<a href="https://embodiedaimap.dev/zh/"><img src="../assets/banner-zh.svg" alt="具身智能地图，机械臂的五个关节对应五类项目：模型 12、数据集 3、仿真器 5、框架和工具 9、硬件和 SDK 8" width="100%"></a>
 
 具身智能项目的双语地图：代码、权重、数据和硬件的许可证，以及机器人兼容情况。
 
 从开源项目做起，逐个说明：是什么、还在不在维护、代码、权重、数据和硬件分别能不能商用，能和哪些机器人一起用。
 
 现有 37 个项目。
+
+**推荐用网站浏览**：[embodiedaimap.dev](https://embodiedaimap.dev/zh/) 的项目资料来自本仓库，手机也能用，不用注册。
+
+| 网站页面 | 可以做什么 |
+| --- | --- |
+| [项目](https://embodiedaimap.dev/zh/#projects) | 搜索、筛选，并分别查看代码、权重、数据和硬件的许可 |
+| [机器人](https://embodiedaimap.dev/zh/robots/) | 查某款机器人能用哪些模型和仿真器，每条附来源 |
+| [星标榜](https://embodiedaimap.dev/zh/stars/) | 看近一周哪些项目新增星标最多 |
+| [本周动态](https://embodiedaimap.dev/zh/weekly/) | 看附来源的开源更新和使用前要留意的事 |
+
+想推荐项目，包括你自己的？[填写推荐表](https://github.com/weijt606/embodied-ai-map/issues/new?template=suggest-project.yml)。收录不收费，标准见[贡献说明](CONTRIBUTING.md#收录规则)。
 
 ## 从机器人开始找
 
