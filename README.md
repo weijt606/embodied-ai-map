@@ -53,7 +53,7 @@ Stars show attention, not quality, safety or fit.
 | Project | What it is | Commercial use | Status | Stars |
 | --- | --- | --- | --- | ---: |
 | [Genesis World](https://github.com/Genesis-Embodied-AI/genesis-world) | A simulation platform for robotics and embodied AI learning. | Code: Yes | Active | 30,609 |
-| [MuJoCo](https://github.com/google-deepmind/mujoco) | A general-purpose physics simulator for research and development in robotics and other fields. | Code: Yes | Active | 19,506 |
+| [MuJoCo](https://github.com/google-deepmind/mujoco) | A general-purpose physics simulator for research and development in robotics and other fields. | Code: Yes | Active | 19,507 |
 | [Isaac Lab](https://github.com/isaac-sim/IsaacLab) | A GPU-accelerated robot learning framework with configurations for SO-101, G1 and others. | Code: Yes<br>Assets: With conditions | Active | 9,022 |
 | [Newton](https://github.com/newton-physics/newton) | A GPU physics engine built on NVIDIA Warp that brings several solvers together. | Code: Yes | Active | 6,323 |
 | [ManiSkill 3](https://github.com/mani-skill/ManiSkill) | Manipulation simulation and benchmark built on SAPIEN. | Code: Yes<br>Assets: No | Active | 3,636 |
@@ -63,7 +63,7 @@ Stars show attention, not quality, safety or fit.
 | Project | What it is | Commercial use | Status | Stars |
 | --- | --- | --- | --- | ---: |
 | [LeRobot](https://github.com/huggingface/lerobot) | A robot learning library from data collection to deployment, with support for multiple models and robots. | Code: Yes | Active | 29,839 |
-| [ROS 2](https://github.com/ros2/ros2) | Robot middleware and tools; this repository is the entry point. | Code: With conditions | Active | 6,570 |
+| [ROS 2](https://github.com/ros2/ros2) | Robot middleware and tools; this repository is the entry point. | Code: With conditions | Active | 6,571 |
 | [RLinf](https://github.com/RLinf/RLinf) | Reinforcement learning infrastructure for embodied and agentic AI. | Code: Yes<br>Weights: Unclear | Active | 5,892 |
 | [Dora](https://github.com/dora-rs/dora) | Dataflow middleware for robots, written in Rust. | Code: Yes | Active | 4,161 |
 | [StarVLA](https://github.com/starVLA/starVLA) | A modular codebase for developing VLA models. | Code: Yes<br>Weights: Unclear | Active | 4,066 |

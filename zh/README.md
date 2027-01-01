@@ -53,7 +53,7 @@
 | 项目 | 简介 | 能否商用 | 状态 | 星数 |
 | --- | --- | --- | --- | ---: |
 | [Genesis World](https://github.com/Genesis-Embodied-AI/genesis-world) | 面向机器人和具身智能学习的仿真平台。 | 代码：可商用 | 活跃 | 30,609 |
-| [MuJoCo](https://github.com/google-deepmind/mujoco) | 通用物理仿真器，面向机器人等领域的研究和开发。 | 代码：可商用 | 活跃 | 19,506 |
+| [MuJoCo](https://github.com/google-deepmind/mujoco) | 通用物理仿真器，面向机器人等领域的研究和开发。 | 代码：可商用 | 活跃 | 19,507 |
 | [Isaac Lab](https://github.com/isaac-sim/IsaacLab) | GPU 加速的机器人学习框架，自带 SO-101、G1 等机器人配置。 | 代码：可商用<br>资产：有条件 | 活跃 | 9,022 |
 | [Newton](https://github.com/newton-physics/newton) | 基于 NVIDIA Warp 的 GPU 物理引擎，集成多种求解器。 | 代码：可商用 | 活跃 | 6,323 |
 | [ManiSkill 3](https://github.com/mani-skill/ManiSkill) | 基于 SAPIEN 的操作任务仿真和基准。 | 代码：可商用<br>资产：不可商用 | 活跃 | 3,636 |
@@ -63,7 +63,7 @@
 | 项目 | 简介 | 能否商用 | 状态 | 星数 |
 | --- | --- | --- | --- | ---: |
 | [LeRobot](https://github.com/huggingface/lerobot) | 覆盖数据采集、训练和部署的机器人学习库，接入多种模型和机器人。 | 代码：可商用 | 活跃 | 29,839 |
-| [ROS 2](https://github.com/ros2/ros2) | 机器人通信中间件和工具集；这个仓库是总入口。 | 代码：有条件 | 活跃 | 6,570 |
+| [ROS 2](https://github.com/ros2/ros2) | 机器人通信中间件和工具集；这个仓库是总入口。 | 代码：有条件 | 活跃 | 6,571 |
 | [RLinf](https://github.com/RLinf/RLinf) | 面向具身智能和智能体的强化学习训练框架。 | 代码：可商用<br>权重：不明确 | 活跃 | 5,892 |
 | [Dora](https://github.com/dora-rs/dora) | 用 Rust 写的机器人数据流中间件。 | 代码：可商用 | 活跃 | 4,161 |
 | [StarVLA](https://github.com/starVLA/starVLA) | 模块化的 VLA 模型开发代码库。 | 代码：可商用<br>权重：不明确 | 活跃 | 4,066 |
