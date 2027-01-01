@@ -1,0 +1,83 @@
+{
+  "id": "lekiwi",
+  "name": "LeKiwi",
+  "kind": {
+    "zh": "开源移动机器人，带一条机械臂",
+    "en": "open-source mobile robot with one arm"
+  },
+  "checked": "2027-01-01",
+  "models": [
+    {
+      "item": "ACT",
+      "project": "lerobot",
+      "level": "tutorial",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/lekiwi.mdx",
+      "note": {
+        "zh": "文档包含录制数据和评估，示例脚本加载 ACT。文档没有给出现成权重，要用自己的数据训练。",
+        "en": "The docs cover recording and evaluation, and the example script loads ACT. They name no ready weights; you train on your own data."
+      }
+    },
+    {
+      "item": "SmolVLA",
+      "project": "lerobot",
+      "level": "none",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/smolvla.mdx",
+      "note": {
+        "zh": "LeRobot 的 SmolVLA 文档里没有提到 LeKiwi。",
+        "en": "LeRobot's SmolVLA page does not mention LeKiwi."
+      }
+    },
+    {
+      "item": "GR00T N1.7",
+      "project": "isaac-gr00t",
+      "level": "none",
+      "source": "https://github.com/NVIDIA/Isaac-GR00T/blob/83485ee431d67abd90f3d7032e917df368bef05f/README.md",
+      "note": {
+        "zh": "官方仓库里没有找到 LeKiwi。",
+        "en": "We found no mention of LeKiwi in the official repository."
+      }
+    },
+    {
+      "item": "openpi",
+      "project": "openpi",
+      "level": "none",
+      "source": "https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/README.md",
+      "note": {
+        "zh": "官方仓库里没有找到 LeKiwi。",
+        "en": "We found no mention of LeKiwi in the official repository."
+      }
+    },
+    {
+      "item": "StarVLA",
+      "project": "starvla",
+      "level": "none",
+      "source": "https://github.com/starVLA/starVLA/blob/14a6ef9b3042b50285867fab07300a51643b9ece/README.md",
+      "note": {
+        "zh": "官方仓库里没有找到 LeKiwi。",
+        "en": "We found no mention of LeKiwi in the official repository."
+      }
+    },
+    {
+      "item": "OpenVLA",
+      "project": "openvla",
+      "level": "none",
+      "source": "https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/README.md",
+      "note": {
+        "zh": "官方仓库里没有找到 LeKiwi。",
+        "en": "We found no mention of LeKiwi in the official repository."
+      }
+    }
+  ],
+  "simulators": [
+    {
+      "item": "LeIsaac",
+      "project": null,
+      "level": "sim",
+      "source": "https://github.com/LightwheelAI/leisaac/blob/24d3bcd3f1e4585740fc79921782c41617237812/docs/docs/resources/available_env.md",
+      "note": {
+        "zh": "有一个 LeKiwi 捡垃圾任务，基于 Isaac Lab，支持遥操作。LeRobot 文档里的 LeIsaac 教程已标为过时。",
+        "en": "Has one LeKiwi task, picking up litter, built on Isaac Lab, with teleoperation. The LeIsaac guide in the LeRobot docs is marked as deprecated."
+      }
+    }
+  ]
+}

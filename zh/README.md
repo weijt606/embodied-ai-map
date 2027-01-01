@@ -27,6 +27,10 @@
 
 ## 从机器人开始找
 
+- [Berkeley Humanoid Lite](robots/berkeley-humanoid-lite.md) (开源人形机器人)
+- [Koch v1.1](robots/koch-arm.md) (开源机械臂)
+- [LeKiwi](robots/lekiwi.md) (开源移动机器人，带一条机械臂)
+- [OpenArm](robots/openarm.md) (开源机械臂，可单臂或双臂)
 - [SO-101 / SO-100](robots/so-101.md) (开源机械臂)
 - [Unitree G1](robots/unitree-g1.md) (商用人形机器人，本体不开源)
 

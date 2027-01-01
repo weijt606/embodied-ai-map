@@ -27,6 +27,10 @@ Know a project that belongs here, including your own? [Suggest it](https://githu
 
 ## Start from a robot
 
+- [Berkeley Humanoid Lite](robots/berkeley-humanoid-lite.md) (open-source humanoid)
+- [Koch v1.1](robots/koch-arm.md) (open-source arm)
+- [LeKiwi](robots/lekiwi.md) (open-source mobile robot with one arm)
+- [OpenArm](robots/openarm.md) (open-source arm, one or two arms)
 - [SO-101 / SO-100](robots/so-101.md) (open-source arm)
 - [Unitree G1](robots/unitree-g1.md) (commercial humanoid, not open hardware)
 

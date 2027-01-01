@@ -1,0 +1,93 @@
+{
+  "id": "berkeley-humanoid-lite",
+  "name": "Berkeley Humanoid Lite",
+  "kind": {
+    "zh": "开源人形机器人",
+    "en": "open-source humanoid"
+  },
+  "checked": "2027-01-01",
+  "models": [
+    {
+      "item": "Berkeley Humanoid Lite RL policies",
+      "project": "berkeley-humanoid-lite",
+      "level": "ready",
+      "source": "https://github.com/HybridRobotics/Berkeley-Humanoid-Lite/tree/984741a3623c93b0583ccfdc479f1f8b1c4d900e/configs",
+      "note": {
+        "zh": "仓库带有训练好的策略和对应的配置，文档给出在 MuJoCo 里运行的命令，运行时选用一个自带的配置，例如 policy_humanoid.yaml。文档里的训练在 Isaac Lab 仿真中进行，也有实机步骤。按手柄的速度指令行走，不会按语言指令做任务。",
+        "en": "The repository has trained policies with matching configurations. The docs give the command to run them in MuJoCo; choose a supplied configuration such as policy_humanoid.yaml. The documented training runs in Isaac Lab simulation, and there are steps for the real robot. The policies follow speed commands from a gamepad, not language instructions."
+      }
+    },
+    {
+      "item": "ACT (LeRobot)",
+      "project": "lerobot",
+      "level": "none",
+      "source": "https://berkeley-humanoid-lite.gitbook.io/docs/lerobot-integration",
+      "note": {
+        "zh": "官方文档的 LeRobot 页面只写了“即将推出”。",
+        "en": "The LeRobot page in the official docs only says \"Coming soon\"."
+      }
+    },
+    {
+      "item": "GR00T N1.7",
+      "project": "isaac-gr00t",
+      "level": "none",
+      "source": "https://github.com/NVIDIA/Isaac-GR00T/blob/83485ee431d67abd90f3d7032e917df368bef05f/README.md",
+      "note": {
+        "zh": "官方仓库里没有找到 Berkeley Humanoid Lite。",
+        "en": "We found no mention of Berkeley Humanoid Lite in the official repository."
+      }
+    },
+    {
+      "item": "openpi",
+      "project": "openpi",
+      "level": "none",
+      "source": "https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/README.md",
+      "note": {
+        "zh": "官方仓库里没有找到 Berkeley Humanoid Lite。",
+        "en": "We found no mention of Berkeley Humanoid Lite in the official repository."
+      }
+    },
+    {
+      "item": "StarVLA",
+      "project": "starvla",
+      "level": "none",
+      "source": "https://github.com/starVLA/starVLA/blob/14a6ef9b3042b50285867fab07300a51643b9ece/README.md",
+      "note": {
+        "zh": "官方仓库里没有找到 Berkeley Humanoid Lite。",
+        "en": "We found no mention of Berkeley Humanoid Lite in the official repository."
+      }
+    },
+    {
+      "item": "OpenVLA",
+      "project": "openvla",
+      "level": "none",
+      "source": "https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/README.md",
+      "note": {
+        "zh": "官方仓库里没有找到 Berkeley Humanoid Lite。",
+        "en": "We found no mention of Berkeley Humanoid Lite in the official repository."
+      }
+    }
+  ],
+  "simulators": [
+    {
+      "item": "Isaac Lab",
+      "project": "isaac-lab",
+      "level": "sim",
+      "source": "https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-software/training-environment",
+      "note": {
+        "zh": "官方项目提供 Isaac Lab 训练环境，要另外安装，不是 Isaac Lab 自带的。",
+        "en": "The project provides its own Isaac Lab training environment. It is installed separately and does not come with Isaac Lab."
+      }
+    },
+    {
+      "item": "MuJoCo",
+      "project": "mujoco",
+      "level": "sim",
+      "source": "https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-software/sim2sim-validation",
+      "note": {
+        "zh": "官方脚本在这里运行训练好的策略。MuJoCo Menagerie 里的 Berkeley Humanoid 是另一款机器人。",
+        "en": "An official script runs the trained policies here. The Berkeley Humanoid in MuJoCo Menagerie is a different robot."
+      }
+    }
+  ]
+}

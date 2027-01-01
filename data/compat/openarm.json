@@ -1,0 +1,113 @@
+{
+  "id": "openarm",
+  "name": "OpenArm",
+  "kind": {
+    "zh": "开源机械臂，可单臂或双臂",
+    "en": "open-source arm, one or two arms"
+  },
+  "checked": "2027-01-01",
+  "models": [
+    {
+      "item": "GR00T N1.7 (OpenArm)",
+      "project": "isaac-gr00t",
+      "level": "ready",
+      "source": "https://huggingface.co/enactic/GR00T-N1.7-openarm-2-cell-pillow/blob/ece62e5c6eb9c8104ea2e64cbe3371b19791ce2a/README.md",
+      "note": {
+        "zh": "OpenArm 的开发方 Enactic 发布了双臂微调权重，并给出运行命令。只训练过五个枕头和枕套任务，其他任务要再微调。权重还受 NVIDIA 的模型许可约束，依赖的一个底座模型需要申请访问。",
+        "en": "Enactic, the developer of OpenArm, publishes fine-tuned two-arm weights with the command to run them. They were trained on five pillow and pillowcase tasks only; other tasks need more fine-tuning. NVIDIA's model licence also applies, and one base model needs an access request."
+      }
+    },
+    {
+      "item": "ACT (Enactic)",
+      "project": "lerobot",
+      "level": "ready",
+      "source": "https://github.com/enactic/openarm/blob/aa9333cdfff2461647667f604b09fd82a6f2d198/website/docs/tutorial/inference.mdx",
+      "note": {
+        "zh": "Enactic 发布了双臂抓方块的权重，教程在 MuJoCo 仿真里运行它。训练数据全部来自仿真，没有找到实机结果。",
+        "en": "Enactic publishes weights for a two-arm cube pick-up, and its tutorial runs them in MuJoCo. They were trained on simulation data only; we found no result on a real robot."
+      }
+    },
+    {
+      "item": "π0.5 (LeRobot)",
+      "project": "lerobot",
+      "level": "tutorial",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/hil_data_collection.mdx",
+      "note": {
+        "zh": "文档给出在双臂 OpenArm 上运行 π0.5 等模型的命令，用的是自己训练的权重。LeRobot 团队另外公开了叠 T 恤的权重，但那套机械臂加长了上臂并换了夹爪。",
+        "en": "The docs show how to run models such as π0.5 on a two-arm OpenArm with weights you trained. The LeRobot team also publishes T-shirt folding weights, but for arms with a longer upper arm and different grippers."
+      }
+    },
+    {
+      "item": "SmolVLA",
+      "project": "lerobot",
+      "level": "tutorial",
+      "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/hil_data_collection.mdx",
+      "note": {
+        "zh": "同一份文档把 SmolVLA 列为可用的模型，同样要先用自己的数据训练。",
+        "en": "The same page names SmolVLA as a model you can use; you train it on your own data first."
+      }
+    },
+    {
+      "item": "openpi",
+      "project": "openpi",
+      "level": "none",
+      "source": "https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/README.md",
+      "note": {
+        "zh": "官方仓库里没有找到 OpenArm。",
+        "en": "We found no mention of OpenArm in the official repository."
+      }
+    },
+    {
+      "item": "StarVLA",
+      "project": "starvla",
+      "level": "none",
+      "source": "https://github.com/starVLA/starVLA/blob/14a6ef9b3042b50285867fab07300a51643b9ece/README.md",
+      "note": {
+        "zh": "官方仓库里没有找到 OpenArm。",
+        "en": "We found no mention of OpenArm in the official repository."
+      }
+    },
+    {
+      "item": "OpenVLA",
+      "project": "openvla",
+      "level": "none",
+      "source": "https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/README.md",
+      "note": {
+        "zh": "官方仓库里没有找到 OpenArm。",
+        "en": "We found no mention of OpenArm in the official repository."
+      }
+    }
+  ],
+  "simulators": [
+    {
+      "item": "Isaac Lab",
+      "project": "isaac-lab",
+      "level": "sim",
+      "source": "https://github.com/isaac-sim/IsaacLab/blob/1861999b2eb4625636eb1dc6a79cc680f6683f30/source/isaaclab_assets/isaaclab_assets/robots/openarm.py",
+      "note": {
+        "zh": "自带单臂和双臂 OpenArm 配置。",
+        "en": "Ships one-arm and two-arm OpenArm configurations."
+      }
+    },
+    {
+      "item": "MuJoCo",
+      "project": "mujoco",
+      "level": "sim",
+      "source": "https://github.com/enactic/openarm/blob/aa9333cdfff2461647667f604b09fd82a6f2d198/website/docs/simulation/mujoco.mdx",
+      "note": {
+        "zh": "Enactic 提供 OpenArm 2.0 模型和浏览器演示。官方推理教程在这里运行上面的 ACT 模型。",
+        "en": "Enactic provides OpenArm 2.0 models and a browser demo. Its inference tutorial runs the ACT model above here."
+      }
+    },
+    {
+      "item": "ManiSkill 3",
+      "project": "maniskill",
+      "level": "sim",
+      "source": "https://github.com/enactic/openarm_maniskill_simulation/blob/3d3615aadabff11ce61ddc2e1608c1447cb3a59d/README.md",
+      "note": {
+        "zh": "Enactic 提供推、拉和抓方块任务，要手动把文件复制到 ManiSkill。仓库没有写明许可证。",
+        "en": "Enactic provides push, pull and pick-cube tasks that you copy into ManiSkill by hand. The repository states no licence."
+      }
+    }
+  ]
+}
