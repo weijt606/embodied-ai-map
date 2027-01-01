@@ -115,4 +115,6 @@ To browse by company, institution or person, see [maintainers](maintainers.md).
 - Names and trademarks belong to their owners. This project is not affiliated with them.
 - See the full [disclaimer](DISCLAIMER.md).
 
-To report a mistake or suggest a project, see [Contributing](CONTRIBUTING.md). The code, data, text and images in this repository are under the [MIT licence](LICENSE). The projects listed have their own licences, and their names and trademarks are not covered by ours.
+To report a mistake or suggest a project, see [Contributing](CONTRIBUTING.md). The code, data, text and images in this repository are under the [MIT licence](LICENSE). The projects listed have their own licences, and their names and trademarks are not covered by ours. Nor are this project's own names and website logo; see the [disclaimer](DISCLAIMER.md).
+
+To cite this project, give its name, the address https://embodiedaimap.dev and the date you accessed it, or use [CITATION.cff](CITATION.cff). For a licence or compatibility claim, also cite the original source we link to.

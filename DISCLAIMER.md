@@ -8,6 +8,7 @@
 - **Not legal advice.** Licence summaries are our reading. The original licence text prevails. We may not list every licence that applies to a project. Licences change and may differ between versions, files, base models and training data. Consult a lawyer before commercial use.
 - **Not safety advice.** We have not tested the compatibility entries. Robots can cause injury, fire or property damage. Follow the manufacturer's instructions and local rules.
 - **Independent.** This project is not affiliated with, sponsored by or endorsed by the projects and companies listed. Names and trademarks belong to their owners and are used only to identify them.
+- **Our name and logo.** The MIT licence does not cover the names "Embodied AI Map" and "具身智能地图" or the website logo. You may use the names to refer to or credit this project. Do not use the names or the logo in a way that suggests your work is official, or that we endorse it.
 - **No redistribution.** We link to code, weights, data and designs; we do not host them. Their own terms, including access, privacy and export rules, apply to you.
 - **Sources.** We use official repositories, documentation and model pages first. Where only media reports exist, we say so. Each page shows the date checked; later changes may not be reflected.
 - **Corrections.** If something is wrong, or you own a listed project and want a change, open an issue with a source. Do not include personal data.

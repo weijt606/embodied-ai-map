@@ -12,7 +12,7 @@ Pages are generated. Edit the files in `data/`, not the Markdown pages.
 
 Your commits will be public, including the email address in them. GitHub can hide it: turn on "Keep my email addresses private" in your email settings and use the noreply address it gives you.
 
-Contributions are accepted under this repository's [MIT licence](LICENSE). Write in your own words; do not paste text, photos or logos from the projects.
+Contributions are accepted under this repository's [MIT licence](LICENSE). You keep your copyright. By submitting, you confirm that you wrote the contribution or otherwise have the right to submit it under that licence, including where an employer or an AI tool was involved. Write in your own words; do not paste text, photos or logos from the projects.
 
 English is the default language of this repository. English pages sit at the root and Chinese pages under `zh/`. Issues and pull requests are welcome in either language.
 
@@ -25,7 +25,7 @@ Use one of the three forms: correction, project suggestion, or idea or question.
 - For a suggestion, link the public repository and its licences. Meeting the rules below does not guarantee a listing.
 - If you work on the project, or on a competing one, say so. You are welcome to post either way.
 - If you used an AI tool to write the issue, open and check every link yourself first.
-- Discuss the content, not the people. No advertising, harassment or disputes between projects.
+- Discuss the content, not the people. No advertising, harassment or disputes between projects. See the [code of conduct](CODE_OF_CONDUCT.md).
 - For help with a listed project, or to report a security problem in it, contact that project directly. For a security problem in this repository, see [SECURITY.md](SECURITY.md).
 - Issues are public. Do not post personal data, credentials, or confidential or leaked material. We may edit or remove posts that contain them.
 
