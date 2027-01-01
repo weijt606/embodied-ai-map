@@ -3,7 +3,9 @@
   "repo": "RLinf/RLinf",
   "category": "framework",
   "name": "RLinf",
-  "maintainer": "RLinf",
+  "maintainers": [
+    "rlinf"
+  ],
   "summary": {
     "zh": "面向具身智能和智能体的强化学习训练框架。",
     "en": "Reinforcement learning infrastructure for embodied and agentic AI."

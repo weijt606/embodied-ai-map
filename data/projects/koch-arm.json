@@ -3,7 +3,9 @@
   "repo": "AlexanderKoch-Koch/low_cost_robot",
   "category": "hardware",
   "name": "Koch arm (Low-Cost Robot)",
-  "maintainer": "Alexander Koch",
+  "maintainers": [
+    "alexander-koch"
+  ],
   "summary": {
     "zh": "使用 Dynamixel 舵机的低成本机械臂。",
     "en": "A low-cost robot arm using Dynamixel servos."

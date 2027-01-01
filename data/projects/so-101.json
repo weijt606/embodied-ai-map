@@ -3,7 +3,10 @@
   "repo": "TheRobotStudio/SO-ARM100",
   "category": "hardware",
   "name": "SO-100 / SO-101",
-  "maintainer": "TheRobotStudio, Hugging Face",
+  "maintainers": [
+    "therobotstudio",
+    "hugging-face"
+  ],
   "summary": {
     "zh": "可自己打印和组装的开源机械臂，LeRobot 官方支持。",
     "en": "An open robot arm you can print and assemble, officially supported by LeRobot."

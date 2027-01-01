@@ -3,7 +3,9 @@
   "repo": "openvla/openvla",
   "category": "model",
   "name": "OpenVLA",
-  "maintainer": "OpenVLA authors",
+  "maintainers": [
+    "openvla"
+  ],
   "summary": {
     "zh": "70 亿参数的开源 VLA 模型，用 Open X-Embodiment 数据训练。",
     "en": "A 7B open VLA model trained on Open X-Embodiment data."

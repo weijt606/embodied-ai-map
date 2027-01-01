@@ -3,7 +3,9 @@
   "repo": "NVlabs/GR00T-WholeBodyControl",
   "category": "framework",
   "name": "GR00T Whole-Body Control",
-  "maintainer": "NVIDIA",
+  "maintainers": [
+    "nvidia"
+  ],
   "summary": {
     "zh": "人形机器人全身控制平台，包含用于 G1 的 SONIC 控制器。",
     "en": "A humanoid whole-body control platform, including the SONIC controller for G1."

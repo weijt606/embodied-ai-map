@@ -12,6 +12,8 @@ SCOPE = {"code": ("代码", "Code"), "weights": ("权重", "Weights"), "data": (
 LEVEL = {"ready": ("🟢 有现成权重", "🟢 Checkpoint available"), "tutorial": ("🔵 要先训练或微调", "🔵 Needs training or fine-tuning"),
          "sim": ("🟣 仿真", "🟣 Simulation"), "third": ("🟡 第三方实现", "🟡 Third-party"), "none": ("⚪ 未找到资料", "⚪ Nothing found")}
 STATUS = {"active": ("活跃", "Active"), "slow": ("更新放缓", "Slow"), "stale": ("超过一年没更新", "No commits for a year"), "discontinued": ("据报道已停止运营", "Reported closed")}
+KIND = {"company": ("公司", "Company"), "research": ("高校或研究机构", "University or research institute"), "nonprofit": ("非营利组织", "Non-profit"),
+        "team": ("社区或项目团队", "Community or project team"), "individual": ("个人", "Individual")}
 LANGS = ["zh", "en"]
 # Canonical name and one-line description. Reuse them word for word in the GitHub description and on any website.
 NAME = ("具身智能地图", "Embodied AI Map")
@@ -95,7 +97,29 @@ def banner(ps, lang):
     return svg.rstrip("\n").split("\n")
 
 
-def pages(ps, cs, history):
+def check_maintainers(ps, ms):
+    ids = [m["id"] for m in ms]; used = {i for p in ps for i in p.get("maintainers", [])}
+    bad = [f"{p['id']}: unknown or missing maintainer" for p in ps if not p.get("maintainers") or set(p["maintainers"]) - set(ids)]
+    bad += [f"maintainer {m['id']}: bad type, name or url" for m in ms if m["type"] not in KIND or not all(m["name"].get(l) for l in LANGS) or not m["url"].startswith("https://")]
+    return bad + [f"maintainer {i}: duplicate" for i in set(ids) if ids.count(i) > 1] + [f"maintainer {i}: no listed project" for i in ids if i not in used]
+
+
+def maintainers(ps, ms, lang):
+    i = LANGS.index(lang); t = lambda zh, en: zh if lang == "zh" else en
+    cat = {c[0]: t(c[1], c[2]) for c in CATS}
+    o = [f"# {t('维护方目录', 'Maintainers')}", "", switch(lang, "maintainers.md"), "",
+         t("已收录项目由谁发布或维护，按英文名排序，不是排名，也不代表认可。合作项目可能还有其他参与方，这里没有全部列出。",
+           "Who publishes or maintains the listed projects, in alphabetical order. This is not a ranking or an endorsement. Joint projects may have partners not listed here."), "",
+         t("“类型”是我们按公开资料做的简单归类。名称链接到官网或 GitHub 主页。", "\"Type\" is our simple grouping from public information. Names link to an official site or GitHub page."), "",
+         t("| 维护方 | 类型 | 已收录项目 |", "| Maintainer | Type | Listed projects |"), "| --- | --- | --- |"]
+    for m in sorted(ms, key=lambda m: m["name"]["en"].lower()):
+        own = sorted((p for p in ps if m["id"] in p["maintainers"]), key=lambda p: p["name"].lower())
+        links = "<br>".join(f"[{p['name']}](https://github.com/{p['repo']}){t('（', ' (')}{cat[p['category']]}{t('，', ', ') + STATUS[p['notice']['status']][i].lower() if p.get('notice') else ''}{t('）', ')')}" for p in own)
+        o.append(f"| [{m['name'][lang]}]({m['url']}) | {KIND[m['type']][i]} | {links} |")
+    return o + ["", t("信息有误？见[贡献说明](CONTRIBUTING.md)。", "Something wrong? See [Contributing](CONTRIBUTING.md).")]
+
+
+def pages(ps, cs, history, ms):
     out = {}
     for i, lang in enumerate(LANGS):
         z = lang == "zh"; t = lambda zh, en: zh if z else en
@@ -127,6 +151,7 @@ def pages(ps, cs, history):
                 use = "<br>".join(f"{SCOPE[l['scope']][i]}{t('：', ': ')}{USE[l['commercial']][i]}" for l in p["licenses"])
                 o.append(f"| [{p['name']}](https://github.com/{p['repo']}) | {p['summary'][lang]} | {use} | {STATUS[status(p)][i]} | {p['snapshot']['stars']:,} |")
         o += ["", t("许可证原文、依据和矛盾之处见", "For licence names, sources and contradictions, see ") + f"[{t('许可证明细', 'licence details')}](licenses.md){t('。', '.')}", "",
+              t("想按公司、机构或个人查找，见[维护方目录](maintainers.md)。", "To browse by company, institution or person, see [maintainers](maintainers.md)."), "",
               t("## 说明", "## Notes"), "",
               t("- “能否商用”是我们对许可证的理解，不是法律意见，使用前请读原文。标“可商用”的也要遵守署名等条款。", "- \"Commercial use\" is our reading of each licence, not legal advice. Read the original first. \"Yes\" still means following its terms, such as attribution."),
               t("- 收录标准：代码、权重、数据或硬件设计至少有一项公开。公开不等于开源：有些项目禁止商用，有些没写许可证，请看许可证明细。", "- We list projects that publish at least one of these: code, weights, data or hardware designs. Public does not always mean open source: some projects forbid commercial use and some state no licence; see the licence details."),
@@ -140,6 +165,7 @@ def pages(ps, cs, history):
               t("- 完整说明见[免责声明](DISCLAIMER.md)。", "- See the full [disclaimer](DISCLAIMER.md)."),
               "", t("发现错误或想推荐项目，见[贡献说明](CONTRIBUTING.md)。本仓库的代码、数据、文字和配图采用 [MIT 许可](../LICENSE)；被收录的项目各有自己的许可证，它们的名称和商标不在此许可范围内。", "To report a mistake or suggest a project, see [Contributing](CONTRIBUTING.md). The code, data, text and images in this repository are under the [MIT licence](LICENSE). The projects listed have their own licences, and their names and trademarks are not covered by ours.")]
         out[pre + "README.md"] = o
+        out[pre + "maintainers.md"] = maintainers(ps, ms, lang)
         out[f"assets/banner-{lang}.svg"] = banner(ps, lang)
         o = [f"# {t('许可证明细', 'Licence details')}", "", switch(lang, "licenses.md"), "", t("以下是我们对许可证的理解，不是法律意见，以原文为准。见[免责声明](DISCLAIMER.md)。", "This is our reading of each licence, not legal advice. The original text prevails. See the [disclaimer](DISCLAIMER.md)."), "", t("| 项目 | 范围 | 许可证 | 能否商用 | 说明 |", "| Project | Scope | Licence | Commercial use | Notes |"), "| --- | --- | --- | --- | --- |"]
         for p in sorted(ps, key=lambda p: p["name"].lower()):
@@ -167,10 +193,11 @@ def pages(ps, cs, history):
 if __name__ == "__main__":
     ps, cs = load()
     history = json.loads((ROOT / "data/stars.json").read_text("utf-8"))
-    bad = validate(ps, cs)
+    ms = json.loads((ROOT / "data/maintainers.json").read_text("utf-8"))
+    bad = validate(ps, cs) + check_maintainers(ps, ms)
     if bad: sys.exit("\n".join(bad))
     old = []
-    for name, body in pages(ps, cs, history).items():
+    for name, body in pages(ps, cs, history, ms).items():
         f = ROOT / name
         if "--check" in sys.argv:
             if not f.exists() or f.read_text("utf-8") != body: old.append(name)

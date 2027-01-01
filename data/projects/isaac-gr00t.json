@@ -3,7 +3,9 @@
   "repo": "NVIDIA/Isaac-GR00T",
   "category": "model",
   "name": "Isaac GR00T N1.7",
-  "maintainer": "NVIDIA",
+  "maintainers": [
+    "nvidia"
+  ],
   "summary": {
     "zh": "面向多种机器人本体的 VLA 模型，附 SO-100 微调示例和宇树 G1 全身控制流程。",
     "en": "A cross-embodiment VLA model with an SO-100 fine-tuning example and a Unitree G1 whole-body workflow."

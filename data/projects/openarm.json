@@ -3,7 +3,9 @@
   "repo": "enactic/openarm",
   "category": "hardware",
   "name": "OpenArm",
-  "maintainer": "Enactic",
+  "maintainers": [
+    "enactic"
+  ],
   "summary": {
     "zh": "7 自由度仿人机械臂，提供 CAD、ROS 2 和仿真模型。",
     "en": "A 7-DoF humanoid arm with CAD, ROS 2 and simulation models."

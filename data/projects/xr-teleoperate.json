@@ -3,7 +3,9 @@
   "repo": "unitreerobotics/xr_teleoperate",
   "category": "framework",
   "name": "XR Teleoperate",
-  "maintainer": "Unitree / 宇树",
+  "maintainers": [
+    "unitree"
+  ],
   "summary": {
     "zh": "用 XR 设备遥操作宇树人形机器人。",
     "en": "Teleoperation of Unitree humanoids with XR devices."

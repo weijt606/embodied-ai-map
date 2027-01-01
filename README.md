@@ -87,6 +87,8 @@ Stars show attention, not quality, safety or fit.
 
 For licence names, sources and contradictions, see [licence details](licenses.md).
 
+To browse by company, institution or person, see [maintainers](maintainers.md).
+
 ## Notes
 
 - "Commercial use" is our reading of each licence, not legal advice. Read the original first. "Yes" still means following its terms, such as attribution.

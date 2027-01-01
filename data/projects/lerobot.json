@@ -3,7 +3,9 @@
   "repo": "huggingface/lerobot",
   "category": "framework",
   "name": "LeRobot",
-  "maintainer": "Hugging Face",
+  "maintainers": [
+    "hugging-face"
+  ],
   "summary": {
     "zh": "覆盖数据采集、训练和部署的机器人学习库，接入多种模型和机器人。",
     "en": "A robot learning library from data collection to deployment, with support for multiple models and robots."

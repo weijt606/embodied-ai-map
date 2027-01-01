@@ -3,7 +3,9 @@
   "repo": "X-Square-Robot/wall-x",
   "category": "model",
   "name": "Wall-X / WALL-OSS",
-  "maintainer": "X Square Robot / 自变量机器人",
+  "maintainers": [
+    "x-square-robot"
+  ],
   "summary": {
     "zh": "自变量机器人的具身基础模型和训练代码。",
     "en": "X Square Robot's embodied foundation models and training code."

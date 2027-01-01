@@ -3,7 +3,9 @@
   "repo": "Genesis-Embodied-AI/genesis-world",
   "category": "simulator",
   "name": "Genesis World",
-  "maintainer": "Genesis AI",
+  "maintainers": [
+    "genesis-ai"
+  ],
   "summary": {
     "zh": "面向机器人和具身智能学习的仿真平台。",
     "en": "A simulation platform for robotics and embodied AI learning."

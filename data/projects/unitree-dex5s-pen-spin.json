@@ -3,7 +3,9 @@
   "repo": "unitreerobotics/unitree_dex5s_pen_spin",
   "category": "model",
   "name": "Unitree Dex5s Pen Spin",
-  "maintainer": "Unitree / 宇树",
+  "maintainers": [
+    "unitree"
+  ],
   "summary": {
     "zh": "让宇树 Dex5s 灵巧手转笔的强化学习策略，附权重、仿真和实机部署代码。",
     "en": "A reinforcement learning policy that spins a pen with the Unitree Dex5s hand, with a checkpoint, simulation and on-robot deployment code."

@@ -1,0 +1,272 @@
+[
+  {
+    "id": "agibot",
+    "name": {
+      "zh": "AgiBot / 智元",
+      "en": "AgiBot"
+    },
+    "type": "company",
+    "url": "https://www.agibot.com/"
+  },
+  {
+    "id": "ai2",
+    "name": {
+      "zh": "Ai2",
+      "en": "Ai2"
+    },
+    "type": "research",
+    "url": "https://allenai.org/"
+  },
+  {
+    "id": "alexander-koch",
+    "name": {
+      "zh": "Alexander Koch",
+      "en": "Alexander Koch"
+    },
+    "type": "individual",
+    "url": "https://github.com/AlexanderKoch-Koch"
+  },
+  {
+    "id": "dora-rs",
+    "name": {
+      "zh": "dora-rs",
+      "en": "dora-rs"
+    },
+    "type": "team",
+    "url": "https://dora-rs.ai/"
+  },
+  {
+    "id": "droid",
+    "name": {
+      "zh": "DROID 联合团队",
+      "en": "DROID consortium"
+    },
+    "type": "team",
+    "url": "https://droid-dataset.github.io/"
+  },
+  {
+    "id": "enactic",
+    "name": {
+      "zh": "Enactic",
+      "en": "Enactic"
+    },
+    "type": "company",
+    "url": "https://enactic.ai/"
+  },
+  {
+    "id": "galaxea",
+    "name": {
+      "zh": "Galaxea / 星海图",
+      "en": "Galaxea"
+    },
+    "type": "company",
+    "url": "https://github.com/OpenGalaxea"
+  },
+  {
+    "id": "genesis-ai",
+    "name": {
+      "zh": "Genesis AI",
+      "en": "Genesis AI"
+    },
+    "type": "company",
+    "url": "https://www.genesis.ai/"
+  },
+  {
+    "id": "google-deepmind",
+    "name": {
+      "zh": "Google DeepMind",
+      "en": "Google DeepMind"
+    },
+    "type": "company",
+    "url": "https://github.com/google-deepmind"
+  },
+  {
+    "id": "hugging-face",
+    "name": {
+      "zh": "Hugging Face",
+      "en": "Hugging Face"
+    },
+    "type": "company",
+    "url": "https://huggingface.co/"
+  },
+  {
+    "id": "hybrid-robotics",
+    "name": {
+      "zh": "UC Berkeley Hybrid Robotics",
+      "en": "UC Berkeley Hybrid Robotics"
+    },
+    "type": "research",
+    "url": "https://hybrid-robotics.berkeley.edu/"
+  },
+  {
+    "id": "isaac-lab",
+    "name": {
+      "zh": "Isaac Lab 项目组",
+      "en": "Isaac Lab Project"
+    },
+    "type": "team",
+    "url": "https://github.com/isaac-sim"
+  },
+  {
+    "id": "jiayi-weng",
+    "name": {
+      "zh": "Jiayi Weng / 翁家翌",
+      "en": "Jiayi Weng"
+    },
+    "type": "individual",
+    "url": "https://github.com/Trinkle23897"
+  },
+  {
+    "id": "k-scale-labs",
+    "name": {
+      "zh": "K-Scale Labs",
+      "en": "K-Scale Labs"
+    },
+    "type": "company",
+    "url": "https://github.com/kscalelabs"
+  },
+  {
+    "id": "maniskill",
+    "name": {
+      "zh": "ManiSkill 团队",
+      "en": "ManiSkill team"
+    },
+    "type": "team",
+    "url": "https://github.com/mani-skill"
+  },
+  {
+    "id": "newton",
+    "name": {
+      "zh": "Newton 项目（Linux 基金会）",
+      "en": "Newton project (Linux Foundation)"
+    },
+    "type": "team",
+    "url": "https://github.com/newton-physics"
+  },
+  {
+    "id": "nvidia",
+    "name": {
+      "zh": "NVIDIA",
+      "en": "NVIDIA"
+    },
+    "type": "company",
+    "url": "https://www.nvidia.com/"
+  },
+  {
+    "id": "open-robotics",
+    "name": {
+      "zh": "Open Robotics",
+      "en": "Open Robotics"
+    },
+    "type": "nonprofit",
+    "url": "https://www.openrobotics.org/"
+  },
+  {
+    "id": "opendrivelab",
+    "name": {
+      "zh": "OpenDriveLab",
+      "en": "OpenDriveLab"
+    },
+    "type": "research",
+    "url": "https://opendrivelab.com/"
+  },
+  {
+    "id": "openvla",
+    "name": {
+      "zh": "OpenVLA 作者团队",
+      "en": "OpenVLA authors"
+    },
+    "type": "team",
+    "url": "https://openvla.github.io/"
+  },
+  {
+    "id": "physical-intelligence",
+    "name": {
+      "zh": "Physical Intelligence",
+      "en": "Physical Intelligence"
+    },
+    "type": "company",
+    "url": "https://github.com/Physical-Intelligence"
+  },
+  {
+    "id": "pollen-robotics",
+    "name": {
+      "zh": "Pollen Robotics",
+      "en": "Pollen Robotics"
+    },
+    "type": "company",
+    "url": "https://pollen-robotics.com/"
+  },
+  {
+    "id": "rlinf",
+    "name": {
+      "zh": "RLinf",
+      "en": "RLinf"
+    },
+    "type": "team",
+    "url": "https://github.com/RLinf"
+  },
+  {
+    "id": "robbyant",
+    "name": {
+      "zh": "Robbyant / 蚂蚁灵波",
+      "en": "Robbyant"
+    },
+    "type": "company",
+    "url": "https://technology.robbyant.com/"
+  },
+  {
+    "id": "sigrobotics-uiuc",
+    "name": {
+      "zh": "SIGRobotics UIUC",
+      "en": "SIGRobotics UIUC"
+    },
+    "type": "team",
+    "url": "https://github.com/SIGRobotics-UIUC"
+  },
+  {
+    "id": "starvla",
+    "name": {
+      "zh": "StarVLA 团队",
+      "en": "StarVLA team"
+    },
+    "type": "team",
+    "url": "https://starvla.github.io/"
+  },
+  {
+    "id": "therobotstudio",
+    "name": {
+      "zh": "The Robot Studio",
+      "en": "The Robot Studio"
+    },
+    "type": "company",
+    "url": "https://www.therobotstudio.com/"
+  },
+  {
+    "id": "unitree",
+    "name": {
+      "zh": "Unitree / 宇树",
+      "en": "Unitree"
+    },
+    "type": "company",
+    "url": "https://www.unitree.com/"
+  },
+  {
+    "id": "x-square-robot",
+    "name": {
+      "zh": "X Square Robot / 自变量机器人",
+      "en": "X Square Robot"
+    },
+    "type": "company",
+    "url": "https://x2robot.com/"
+  },
+  {
+    "id": "x-vla",
+    "name": {
+      "zh": "X-VLA 作者团队",
+      "en": "X-VLA authors"
+    },
+    "type": "team",
+    "url": "https://github.com/2toinf/X-VLA"
+  }
+]

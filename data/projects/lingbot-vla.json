@@ -3,7 +3,9 @@
   "repo": "Robbyant/lingbot-vla",
   "category": "model",
   "name": "LingBot-VLA",
-  "maintainer": "Robbyant",
+  "maintainers": [
+    "robbyant"
+  ],
   "summary": {
     "zh": "用 9 种双臂机器人的真实数据预训练的 VLA 模型。",
     "en": "A VLA model pre-trained on real data from 9 dual-arm robot configurations."

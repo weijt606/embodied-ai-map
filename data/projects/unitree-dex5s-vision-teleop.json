@@ -3,7 +3,9 @@
   "repo": "unitreerobotics/unitree_dex5s_vision_teleop",
   "category": "framework",
   "name": "Unitree Dex5-S Vision Teleoperation",
-  "maintainer": "Unitree / 宇树",
+  "maintainers": [
+    "unitree"
+  ],
   "summary": {
     "zh": "用普通 USB 摄像头跟踪人手，遥操作宇树 Dex5-S 灵巧手。",
     "en": "Teleoperates the Unitree Dex5-S hand by tracking a human hand with a standard USB camera."
