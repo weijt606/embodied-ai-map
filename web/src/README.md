@@ -4,4 +4,4 @@
 
 After changing `arm.js`, run `npm install` and `npm run build` in this folder.
 
-The arm is an original generic design. The steel, torn edge and screw images in `web/img/` were also rendered with three.js for this project. Without WebGL the page shows a still picture instead.
+The arm is an original generic design. Without WebGL the page shows `web/arm.webp`, a still of the same scene without the numbers, which the page adds as text. If the arm changes, render that picture again and update `JOINTS` in `scripts/web.py`.

@@ -4,14 +4,15 @@
 python3 scripts/web.py          build
 python3 scripts/web.py --serve  build, then preview on http://127.0.0.1:8765
 """
-import base64, functools, hashlib, html, http.server, json, re, shutil, sys
+import functools, hashlib, html, http.server, json, re, shutil, sys
 from build import CATS, KIND, LANGS, LEVEL, NAME, ROOT, SCOPE, STATUS, TAGLINE, USE, gains, load, status
 
 SITE = "https://embodiedaimap.dev"
 REPO = "https://github.com/weijt606/embodied-ai-map"
 OUT = ROOT / "_site"
 e = functools.partial(html.escape, quote=True)
-JOINTS = {"model": (570.7, 124.7, 62), "dataset": (693.4, 192, 262), "simulator": (805, 123.6, 62), "framework": (914.9, 194.2, 262), "hardware": (1023.8, 125.2, 62)}
+JOINTS = {"model": (15.1, 55.19, 8.71), "dataset": (30.41, 37.33, 7.91), "simulator": (45.09, 53.2, 7.05), "framework": (58.67, 37.04, 6.4), "hardware": (71.52, 50.63, 5.76)}  # left, top and width in percent of the stage, rest pose
+SHORT = {"yes": ("可以", "Yes"), "conditional": ("有条件", "Conditions"), "no": ("不可以", "No"), "unclear": ("不明确", "Unclear")}
 ZH_LICENCE = {"Not stated": "未说明", "Varies by model": "各模型不同", "BSD-3-Clause (package metadata only)": "BSD-3-Clause（仅包元数据）", "Per package": "各软件包分别声明", "See model LICENSE": "见模型附带的 LICENSE"}
 
 
@@ -51,11 +52,10 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta name="theme-color" content="#e9ebec">
+<meta name="theme-color" content="#f1f1ef">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset('style.css')}">
-<script src="{asset('metal.js')}" defer></script>
 {ld}
 </head>
 <body>
@@ -77,20 +77,20 @@ def page(t, path, title, desc, body, kind="page", crumbs=()):
 """
 
 
-JOINT = '<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#d5d9dc"/><circle cx="16" cy="16" r="13.4" fill="#f4f5f5"/><circle cx="16" cy="16" r="9.5" fill="#c2410c"/><circle cx="16" cy="16" r="3" fill="#f4f5f5"/></svg>'
+JOINT = '<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#111"/><circle cx="16" cy="16" r="4.2" fill="#ff5a14"/></svg>'
 
 
-def verdict(t, l): return f'<li class="v {l["commercial"]}"><b>{SCOPE[l["scope"]][t.i]}</b> {USE[l["commercial"]][t.i]}</li>'
+def verdict(t, k, words=USE): return f'<span class="g {k}">{words[k][t.i]}</span>'
 
 
-def row(t, p, cat):
-    tags = " ".join(f"{l['scope']}-{l['commercial']}" for l in p["licenses"])
-    if all(l["commercial"] == "yes" for l in p["licenses"]): tags += " all-yes"
+def row(t, p):
+    have = {l["scope"]: l["commercial"] for l in p["licenses"]}; tags = " ".join(f"{k}-{v}" for k, v in have.items())
+    if all(v == "yes" for v in have.values()): tags += " all-yes"
     s = status(p)
+    cells = "".join(f'<dd class="{"" if k in have else "off"}"><b>{v[t.i]}</b>{verdict(t, have[k], SHORT) if k in have else ""}</dd>' for k, v in SCOPE.items())
     return f"""<li class="row" data-cat="{p['category']}" data-use="{tags}" data-status="{s}" data-text="{e((p['name'] + ' ' + p['repo'] + ' ' + ' '.join(p['summary'].values()) + ' ' + ' '.join(p['who'])).lower())}">
-<div><h4><a href="{t.pre}/projects/{p['id']}/">{e(p['name'])}</a></h4><p>{e(p['summary'][t.lang])}</p></div>
-<ul class="vs" aria-label="{t('能否商用', 'Commercial use')}">{''.join(verdict(t, l) for l in p['licenses'])}</ul>
-<div class="meta"><span class="st {s}">{STATUS[s][t.i]}</span><span>★ {p['snapshot']['stars']:,}</span></div>
+<div class="what"><h4><a href="{t.pre}/projects/{p['id']}/">{e(p['name'])}</a></h4><p>{e(p['summary'][t.lang])}</p></div>
+<dl>{cells}</dl><p class="meta"><span class="st {s}">{STATUS[s][t.i]}</span><span>{p['snapshot']['stars']:,} <span class="u">{t('星', 'stars')}</span></span></p>
 </li>"""
 
 
@@ -106,32 +106,33 @@ def board_html(t, ps, history):
 
 def home(t, ps, cs, history):
     n = {c: sum(p["category"] == c for p in ps) for c, *_ in CATS}
-    joints = "".join(f'<a class="joint" href="#{c}" style="left:{(JOINTS[c][0] - 480) / 7.2:.2f}%;top:{JOINTS[c][1] / 3.2:.2f}%"><b>{n[c]}</b><span class="{"up" if JOINTS[c][2] < 100 else "down"}">{t({"framework": "框架工具", "hardware": "硬件"}.get(c, zh), {"framework": "Frameworks", "hardware": "Hardware"}.get(c, en))}</span></a>' for c, zh, en in CATS)
+    joints = "".join(f'<a class="joint" href="#{c}" style="left:{JOINTS[c][0]}%;top:{JOINTS[c][1]}%;width:{JOINTS[c][2]}%"><b>{n[c]}</b><span>{t({"framework": "框架工具", "hardware": "硬件"}.get(c, zh), {"framework": "Frameworks", "hardware": "Hardware"}.get(c, en))}</span></a>' for c, zh, en in CATS)
     robots = ""
     for c in cs:
         ready = [m["item"] for m in c["models"] if m["level"] == "ready"]
-        robots += f'<a class="plate robot" href="{t.pre}/robots/{c["id"]}/"><h3>{e(c["name"])}</h3><p>{e(c["kind"][t.lang])}</p><p class="big"><b>{len(ready)}</b> {t("个模型有现成权重", "models with a ready checkpoint")}</p><p class="names">{e(t("、", ", ").join(ready))}</p></a>'
+        robots += f'<a class="robot" href="{t.pre}/robots/{c["id"]}/"><h3>{e(c["name"])}</h3><p>{e(c["kind"][t.lang])}</p><p class="big">{len(ready)}</p><p class="cap">{t("个模型有现成权重", "models with a ready checkpoint")}</p><ul>{"".join(f"<li>{e(x)}</li>" for x in ready)}</ul><span class="more">{t("查看兼容表", "See the full table")}</span></a>'
     opt = lambda v, s: f'<option value="{v}">{s}</option>'
     yes = lambda k: t(f"{SCOPE[k][0]}可商用", f"{SCOPE[k][1]}: yes")
-    filters = f"""<form class="plate filters" role="search" hidden>
+    filters = f"""<form class="filters" role="search" hidden>
+<fieldset><legend>{t('类别', 'Category')}</legend>{''.join(f'<label><input type="radio" name="cat" value="{v}"{" checked" if not v else ""}><span>{s}</span></label>' for v, s in [("", t("全部", "All")), *((c, t({"framework": "框架工具"}.get(c, zh), {"framework": "Frameworks", "hardware": "Hardware"}.get(c, en))) for c, zh, en in CATS)])}</fieldset>
 <label>{t('搜索', 'Search')}<input type="search" name="q" autocomplete="off" placeholder="{t('名称、厂商或用途', 'Name, maker or purpose')}"></label>
-<label>{t('类别', 'Category')}<select name="cat">{opt('', t('全部', 'All'))}{''.join(opt(c, t(zh, en)) for c, zh, en in CATS)}</select></label>
 <label>{t('能否商用', 'Commercial use')}<select name="use">{opt('', t('不限', 'Any'))}{opt('all-yes', t('所列部分都可商用', 'Every listed part: yes'))}{''.join(opt(k + '-yes', yes(k)) for k in ('code', 'weights', 'data', 'hardware'))}</select></label>
 <label>{t('维护状态', 'Maintenance')}<select name="status">{opt('', t('不限', 'Any'))}{''.join(opt(k, v[t.i]) for k, v in STATUS.items())}</select></label>
 <p class="count" aria-live="polite" data-one="{t('{n} 个项目', '{n} project')}" data-many="{t('{n} 个项目', '{n} projects')}"></p>
 <button type="reset">{t('清除', 'Clear')}</button>
 </form>"""
-    groups = "".join(f'<section class="group" id="{c}"><h3>{t(zh, en)} <small>{n[c]}</small></h3><ul class="plate rows">{"".join(row(t, p, c) for p in sorted((p for p in ps if p["category"] == c), key=lambda p: -p["snapshot"]["stars"]))}</ul></section>' for c, zh, en in CATS)
+    groups = "".join(f'<section class="group" id="{c}"><h3>{t(zh, en)} <small>{n[c]}</small></h3><ul class="rows">{"".join(row(t, p) for p in sorted((p for p in ps if p["category"] == c), key=lambda p: -p["snapshot"]["stars"]))}</ul></section>' for c, zh, en in CATS)
     body = f"""<section class="hero"><div class="wrap">
-<div class="say"><h1>{NAME[t.i]}</h1><p>{t('每个项目的代码、权重、数据和硬件能不能商用，能配哪些机器人，一处查清。', 'See whether the code, weights, data and hardware of each project allow commercial use, and which robots they work with.')}</p>
+<h1>{NAME[t.i]}</h1>
+<div class="say"><p>{t('每个项目的代码、权重、数据和硬件能不能商用，能配哪些机器人，一处查清。', 'See whether the code, weights, data and hardware of each project allow commercial use, and which robots they work with.')}</p>
 <p class="go"><a class="btn main" href="#projects">{t('浏览项目', 'Browse projects')}</a><a class="btn" href="#robots">{t('从机器人找模型', 'Start from a robot')}</a></p></div>
-<div class="arm"><div class="pic"><img src="{asset('arm.webp')}" alt="" width="2400" height="640"></div><nav aria-label="{t('按类别浏览', 'Browse by category')}">{joints}</nav></div>
+<div class="arm"><img class="pic" src="{asset('arm.webp')}" alt="" width="1600" height="960"><nav aria-label="{t('按类别浏览', 'Browse by category')}">{joints}</nav></div>
 </div></section>
-<section class="wrap" id="robots"><h2>{t('从机器人开始找', 'Start from a robot')}</h2><div class="two">{robots}</div></section>
+<section class="dark" id="robots"><div class="wrap"><h2>{t('你的机器人能跑什么模型？', 'What runs on your robot?')}</h2><div class="two">{robots}</div></div></section>
 <section class="wrap" id="projects"><h2>{t('项目', 'Projects')}</h2>
-<p class="lead">{t('同类项目按星数排列，不是质量排名。“可商用”也要遵守署名等条款。', 'Sorted by stars within each category, which is not a quality ranking. “Yes” still means following terms such as attribution.')}</p>
+<p class="lead">{t('各列写的是能否商用。“可以”也要遵守署名等条款。同类项目按星数排列，不是质量排名。', 'Columns show whether commercial use is allowed. “Yes” still means following terms such as attribution. Sorted by stars within each category, which is not a quality ranking.')}</p>
 {filters}{groups}<p class="empty" hidden>{t('没有符合条件的项目，试试放宽筛选。', 'No project matches. Try fewer filters.')}</p></section>
-<section class="wrap" id="gains"><h2>{t('新增星标榜', 'Star gains')}</h2><div class="plate pad">{board_html(t, ps, history)}<p class="fine">{t('星标反映关注度，不代表质量、安全或适用性。', 'Stars show attention, not quality, safety or fit.')}</p></div></section>
+<section class="wrap" id="gains"><h2>{t('新增星标榜', 'Star gains')}</h2><div>{board_html(t, ps, history)}<p class="fine">{t('星标反映关注度，不代表质量、安全或适用性。', 'Stars show attention, not quality, safety or fit.')}</p></div></section>
 <script src="{asset('app.js')}" defer></script>
 <script src="{asset('arm.js')}" type="module"></script>"""
     return page(t, "/", t(f"{NAME[0]}：具身智能项目、许可证与机器人兼容", f"{NAME[1]}: projects, licences and robot compatibility"), TAGLINE[t.i], body, "home")
@@ -140,24 +141,23 @@ def home(t, ps, cs, history):
 def project(t, p, cs, ms):
     i = t.i; s = status(p); cat = {c[0]: t(c[1], c[2]) for c in CATS}[p["category"]]
     who = t("、", ", ").join(f'<a href="{e(ms[m]["url"])}">{e(ms[m]["name"][t.lang])}</a>' for m in p["maintainers"])
-    lic = "".join(f"""<li class="plate lic"><div class="top"><h3>{SCOPE[l['scope']][i]}</h3><span class="v {l['commercial']}">{USE[l['commercial']][i]}</span></div>
-<p class="name">{e(ZH_LICENCE.get(l['license'], l['license']) if t.lang == 'zh' else l['license'])}</p>{f"<p>{e(l['note'][t.lang])}</p>" if l['note'][t.lang] else ''}<p class="src"><a href="{e(l['source'])}">{t('查看依据', 'View source')}</a></p></li>""" for l in p["licenses"])
+    lic = "".join(f"""<li><h3>{SCOPE[l['scope']][i]}</h3><p class="is">{verdict(t, l['commercial'])}</p><div><p class="name">{e(ZH_LICENCE.get(l['license'], l['license']) if t.lang == 'zh' else l['license'])}</p>{f"<p>{e(l['note'][t.lang])}</p>" if l['note'][t.lang] else ''}<p><a href="{e(l['source'])}">{t('查看依据', 'View source')}</a></p></div></li>""" for l in p["licenses"])
     uses = [(c, r) for c in cs for r in c["models"] + c["simulators"] if r["project"] == p["id"]]
     fit = "".join(f'<li><a href="{t.pre}/robots/{c["id"]}/">{e(c["name"])}</a><span>{e(r["item"])}</span><span class="lv {r["level"]}">{LEVEL[r["level"]][i].split(" ", 1)[1]}</span></li>' for c, r in uses)
     note = f'<p class="alert">{e(p["notice"][t.lang])} <a href="{e(p["notice"]["source"])}">{t("来源", "Source")}</a></p>' if p.get("notice") else ""
     body = f"""<article class="wrap detail"><p class="crumb"><a href="{t.pre}/#{p['category']}">{cat}</a></p>
 <h1>{e(p['name'])}</h1><p class="lead">{e(p['summary'][t.lang])}</p>{note}
-<dl class="plate spec"><div><dt>{t('维护方', 'Maintainer')}</dt><dd>{who}</dd></div><div><dt>{t('状态', 'Status')}</dt><dd><span class="st {s}">{STATUS[s][i]}</span></dd></div><div><dt>{t('最近提交', 'Last commit')}</dt><dd>{p['snapshot']['last_commit']}</dd></div><div><dt>{t('GitHub 星数', 'GitHub stars')}</dt><dd>{p['snapshot']['stars']:,}</dd></div></dl>
+<dl class="spec"><div><dt>{t('维护方', 'Maintainer')}</dt><dd>{who}</dd></div><div><dt>{t('状态', 'Status')}</dt><dd><span class="st {s}">{STATUS[s][i]}</span></dd></div><div><dt>{t('最近提交', 'Last commit')}</dt><dd>{p['snapshot']['last_commit']}</dd></div><div><dt>{t('GitHub 星数', 'GitHub stars')}</dt><dd>{p['snapshot']['stars']:,}</dd></div></dl>
 <p class="go"><a class="btn main" href="https://github.com/{e(p['repo'])}">{t('打开 GitHub 仓库', 'Open on GitHub')}</a></p>
 <h2>{t('能否商用', 'Commercial use')}</h2><ul class="lics">{lic}</ul>
-{f'<h2>{t("机器人兼容", "Robot compatibility")}</h2><ul class="plate fit">{fit}</ul>' if fit else ''}
+{f'<h2>{t("机器人兼容", "Robot compatibility")}</h2><ul class="fit">{fit}</ul>' if fit else ''}
 <p class="fine">{t(f'许可证核实日期：{p["checked"]}。这是我们的理解，不是法律意见，以原文为准。', f'Licences checked on {p["checked"]}. This is our reading, not legal advice; the original text prevails.')} <a href="{REPO}/issues/new/choose">{t('报告错误', 'Report a mistake')}</a></p></article>"""
     return page(t, f"/projects/{p['id']}/", t(f"{p['name']} 能商用吗？许可证与兼容 | {NAME[0]}", f"{p['name']}: licence and commercial use | {NAME[1]}"), p["summary"][t.lang], body, crumbs=[(p["name"], f"{t.pre}/projects/{p['id']}/")])
 
 
 def robot(t, c, ids):
     def table(rows):
-        return '<ul class="plate compat">' + "".join(f"""<li><div><h3>{f'<a href="{t.pre}/projects/{r["project"]}/">{e(r["item"])}</a>' if r["project"] in ids else e(r["item"])}</h3><span class="lv {r['level']}">{LEVEL[r['level']][t.i].split(' ', 1)[1]}</span></div><p>{e(r['note'][t.lang])} <a href="{e(r['source'])}">{t('依据', 'Source')}</a></p></li>""" for r in rows) + "</ul>"
+        return '<ul class="compat">' + "".join(f"""<li><div><h3>{f'<a href="{t.pre}/projects/{r["project"]}/">{e(r["item"])}</a>' if r["project"] in ids else e(r["item"])}</h3><span class="lv {r['level']}">{LEVEL[r['level']][t.i].split(' ', 1)[1]}</span></div><p>{e(r['note'][t.lang])} <a href="{e(r['source'])}">{t('依据', 'Source')}</a></p></li>""" for r in rows) + "</ul>"
     ready = [m["item"] for m in c["models"] if m["level"] == "ready"]
     title = t(f"{c['name']} 能运行哪些模型？", f"Which models run on {c['name']}?")
     body = f"""<article class="wrap detail"><p class="crumb"><a href="{t.pre}/#robots">{t('机器人', 'Robots')}</a></p><h1>{e(title)}</h1>
@@ -181,7 +181,7 @@ def about(t, ps, ms):
     body = f"""<article class="wrap detail"><h1>{t('说明', 'About')}</h1><p class="lead">{TAGLINE[t.i]}</p>
 <h2>{t('怎么收录', 'What is listed')}</h2><p>{t('代码、权重、数据或硬件设计至少有一项公开的项目。公开不等于开源：有些项目禁止商用，有些没写许可证。个人和公司用同一标准。', 'Projects that publish at least one of these: code, weights, data or hardware designs. Public does not always mean open source: some forbid commercial use and some state no licence. Individuals and companies follow the same standard.')}</p>
 <p>{t('全部数据和依据都在', 'All data and sources are on')} <a href="{REPO}">GitHub</a>{t('，采用 MIT 许可。', ' under the MIT licence.')}</p>
-<h2 id="maintainers">{t('维护方', 'Maintainers')}</h2><p>{t('按英文名排序，不是排名，也不代表认可。', 'In alphabetical order. Not a ranking or an endorsement.')}</p><ul class="plate who">{who}</ul>
+<h2 id="maintainers">{t('维护方', 'Maintainers')}</h2><p>{t('按英文名排序，不是排名，也不代表认可。', 'In alphabetical order. Not a ranking or an endorsement.')}</p><ul class="who">{who}</ul>
 <h2 id="disclaimer">{t('免责声明', 'Disclaimer')}</h2><ul class="terms">{items}</ul></article>"""
     return page(t, "/about/", f"{t('说明与免责声明', 'About and disclaimer')} | {NAME[t.i]}", t("收录标准、维护方目录和免责声明。", "What is listed, who maintains it, and the disclaimer."), body)
 
@@ -192,8 +192,6 @@ def main():
     for p in ps: p["who"] = [n for m in p["maintainers"] for n in ms[m]["name"].values()]
     if OUT.exists(): shutil.rmtree(OUT)
     shutil.copytree(ROOT / "web", OUT, ignore=shutil.ignore_patterns("src"))
-    art = re.search(r"data:image/webp;base64,([A-Za-z0-9+/=]+)", (ROOT / "assets/templates/banner-en.svg").read_text("utf-8"))[1]
-    (OUT / "arm.webp").write_bytes(base64.b64decode(art))
     (OUT / "icon.svg").write_text(JOINT.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1), "utf-8")
     paths = []
     def put(t, path, text):
@@ -201,7 +199,7 @@ def main():
     for t in (Lang("en"), Lang("zh")):
         put(t, "/", home(t, ps, cs, history)); put(t, "/about/", about(t, ps, ms))
         put(t, "/stars/", page(t, "/stars/", f"{t('新增星标榜', 'Star gains')} | {NAME[t.i]}", t("具身智能项目每周净新增的 GitHub 星数。", "Net GitHub stars gained each week by embodied AI projects."),
-            f'<article class="wrap detail"><h1>{t("新增星标榜", "Star gains")}</h1><div class="plate pad">{board_html(t, ps, history)}</div><p class="fine">{t("每周自动更新。星标反映关注度，不代表质量、安全或适用性。有的仓库还包含与机器人无关的内容，星数按整个仓库计。", "Updated automatically every week. Stars show attention, not quality, safety or fit. Some repositories also hold work unrelated to robots; stars cover the whole repository.")}</p></article>'))
+            f'<article class="wrap detail"><h1>{t("新增星标榜", "Star gains")}</h1><div>{board_html(t, ps, history)}</div><p class="fine">{t("每周自动更新。星标反映关注度，不代表质量、安全或适用性。有的仓库还包含与机器人无关的内容，星数按整个仓库计。", "Updated automatically every week. Stars show attention, not quality, safety or fit. Some repositories also hold work unrelated to robots; stars cover the whole repository.")}</p></article>'))
         for p in ps: put(t, f"/projects/{p['id']}/", project(t, p, cs, ms))
         for c in cs: put(t, f"/robots/{c['id']}/", robot(t, c, ids))
     t = Lang("en"); (OUT / "404.html").write_text(re.sub(r'<link rel="(canonical|alternate)"[^>]*>\n', "", page(t, "/", "Page not found | " + NAME[1], "Page not found.", '<article class="wrap detail"><h1>Page not found</h1><p class="lead">找不到页面</p><p class="go"><a class="btn main" href="/">Home</a><a class="btn" href="/zh/">中文首页</a></p></article>')).replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1), "utf-8")

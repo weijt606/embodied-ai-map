@@ -6,7 +6,7 @@ const links = [...document.querySelectorAll('.joint')];
 
 function studio(renderer) {
   // Softboxes and dark flags, like a product shoot: this is what the metal reflects.
-  const s = new T.Scene(); s.background = new T.Color(0x8f9296);
+  const s = new T.Scene(); s.background = new T.Color(0x96979a);
   const card = (w, h, x, y, z, v, tint = 0xffffff) => {
     const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(tint).multiplyScalar(v), side: T.DoubleSide }));
     m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
@@ -29,8 +29,8 @@ function materials() {
   }));
   const P = o => new T.MeshPhysicalMaterial(o);
   return {
-    paint: P({ color: 0xe6e3dc, roughness: .42, metalness: 0, clearcoat: .55, clearcoatRoughness: .22, bumpMap: fine, bumpScale: .12 }),
-    cast: P({ color: 0x62676c, roughness: .5, metalness: .6, bumpMap: cast, bumpScale: .9 }),
+    paint: P({ color: 0xf0f0ee, roughness: .42, metalness: 0, clearcoat: .55, clearcoatRoughness: .22, bumpMap: fine, bumpScale: .12 }),
+    cast: P({ color: 0x4a4c4f, roughness: .5, metalness: .6, bumpMap: cast, bumpScale: .9 }),
     alu: P({ color: 0xd3d6d8, roughness: .27, metalness: 1, anisotropy: .75, bumpMap: turned, bumpScale: .25 }),
     steel: P({ color: 0x9a9fa4, roughness: .3, metalness: 1 }), dark: P({ color: 0x15171a, roughness: .7, metalness: .3 }),
     rubber: P({ color: 0x1b1d1f, roughness: .82, metalness: 0, sheen: .25 }), turned,
@@ -57,15 +57,15 @@ function bolts(M, n, R, r, z, off = 0) {
 
 function cap(M, r, number) {
   const face = tex(canvas(512, 512, (g, w) => {
-    g.fillStyle = '#d04a10'; g.fillRect(0, 0, w, w);
-    for (let q = 4; q < 360; q += 1.1) { g.strokeStyle = `rgba(${rnd() > .5 ? '255,190,150' : '70,12,0'},${.03 + rnd() * .07})`; g.beginPath(); g.arc(w / 2, w / 2, q, 0, TAU); g.stroke(); }
-    g.fillStyle = '#fff'; g.font = '600 250px Barlow, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.fillStyle = '#08090a'; g.fillRect(0, 0, w, w); g.fillStyle = '#fff'; g.font = '450 212px Archivo, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     const m = g.measureText(number); g.fillText(number, w / 2, w / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
   })); face.colorSpace = T.SRGBColorSpace;
-  const metal = { roughness: .38, metalness: .22, clearcoat: .4, clearcoatRoughness: .28 }, g = new T.Group();
-  g.add(mesh(turn([[r, -.08], [r, .055, .03], [r * .92, .055]]), new T.MeshPhysicalMaterial({ ...metal, color: 0xd04a10 })));
-  const disc = mesh(new T.CircleGeometry(r * .94, 96), new T.MeshPhysicalMaterial({ ...metal, map: face, bumpMap: M.turned, bumpScale: .2 }), 0, 0, .055); disc.castShadow = false; g.add(disc);
-  return g;
+  const glass = { color: 0x08090a, roughness: .12, metalness: 0, clearcoat: 1, clearcoatRoughness: .04 }, g = new T.Group();
+  g.add(mesh(turn([[r, -.08], [r, .06, .045], [r * .9, .06]]), new T.MeshPhysicalMaterial(glass)));
+  const disc = mesh(new T.CircleGeometry(r * .93, 96), new T.MeshPhysicalMaterial({ ...glass, color: 0xffffff, map: face, emissiveMap: face, emissive: 0xffffff, emissiveIntensity: .55 }), 0, 0, .06); disc.castShadow = false; g.add(disc);
+  const lamp = new T.Mesh(new T.TorusGeometry(r * .84, r * .022, 12, 96), new T.MeshBasicMaterial({ color: 0xff5a14, transparent: true, opacity: 0 })); lamp.position.z = .064; g.add(lamp);
+  const dot = new T.Mesh(new T.CircleGeometry(r * .055, 24), new T.MeshBasicMaterial({ color: 0xff5a14 })); dot.position.set(0, r * .66, .066); g.add(dot);
+  g.userData.lamp = lamp; return g;
 }
 
 function housing(M, r, d, number) {
@@ -112,9 +112,9 @@ function start() {
   const R = new T.WebGLRenderer({ canvas: view, antialias: true, alpha: true, powerPreference: 'low-power' });
   R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = .92; R.shadowMap.enabled = true; R.shadowMap.type = T.VSMShadowMap;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(20, 2, 1, 60), M = materials(); scene.environment = studio(R);
-  const key = new T.DirectionalLight(0xfff6ea, 1.5); key.position.set(-3.5, 9, 6.5); key.target.position.set(3, 1, 0); key.castShadow = true;
-  Object.assign(key.shadow.camera, { left: -6, right: 7, top: 6, bottom: -5, near: 1, far: 24 }); key.shadow.mapSize.set(1536, 1536); key.shadow.radius = 16; key.shadow.blurSamples = 25; key.shadow.bias = -.0006; key.shadow.normalBias = .02; scene.add(key, key.target);
-  const floor = new T.Mesh(new T.PlaneGeometry(40, 20).rotateX(-Math.PI / 2), new T.ShadowMaterial({ color: 0x2b2a28, opacity: .3 })); floor.receiveShadow = true; scene.add(floor);
+  const key = new T.DirectionalLight(0xffffff, 1.35); key.position.set(-3.5, 9, 6.5); key.target.position.set(3, 1, 0); key.castShadow = true;
+  Object.assign(key.shadow.camera, { left: -6, right: 7, top: 6, bottom: -5, near: 1, far: 24 }); key.shadow.mapSize.set(1536, 1536); key.shadow.radius = 22; key.shadow.blurSamples = 25; key.shadow.bias = -.0006; key.shadow.normalBias = .02; scene.add(key, key.target);
+  const floor = new T.Mesh(new T.PlaneGeometry(40, 20).rotateX(-Math.PI / 2), new T.ShadowMaterial({ color: 0x2b2a28, opacity: .2 })); floor.receiveShadow = true; scene.add(floor);
   const blob = new T.Mesh(new T.PlaneGeometry(2.9, 2.3).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, map: tex(canvas(256, 256, g => { const a = g.createRadialGradient(128, 128, 40, 128, 128, 126); a.addColorStop(0, 'rgba(25,24,22,.6)'); a.addColorStop(.45, 'rgba(25,24,22,.25)'); a.addColorStop(1, 'rgba(25,24,22,0)'); g.fillStyle = a; g.fillRect(0, 0, 256, 256); })) })); blob.position.y = .004; scene.add(blob);
 
   // Base
@@ -154,7 +154,7 @@ function start() {
   }
   function size() {
     const w = box.clientWidth, h = box.clientHeight; R.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1.6), 2)); R.setSize(w, h, false); cam.aspect = w / h;
-    const wide = 11.2; cam.position.set(1.3, 4.2, 0); const dist = wide / 2 / Math.tan(T.MathUtils.degToRad(cam.fov / 2)) / cam.aspect; cam.position.z = dist; cam.lookAt(3.5, 1.78, 0); cam.updateProjectionMatrix(); wake();
+    const wide = 10.7; cam.position.set(.6, 3.9, 0); const dist = wide / 2 / Math.tan(T.MathUtils.degToRad(cam.fov / 2)) / cam.aspect; cam.position.z = dist; cam.lookAt(3.72, 1.9, 0); cam.updateProjectionMatrix(); wake();
   }
   let raf = 0, seen = true, last = 0;
   function frame(now) {
@@ -162,7 +162,7 @@ function start() {
     goal.x += (aim.x - goal.x) * k; goal.y += (aim.y - goal.y) * k; grip += (gripTo - grip) * (1 - Math.pow(.82, dt)); yaw += (aim.x * .05 - yaw) * k;
     let moving = Math.hypot(aim.x - goal.x, aim.y - goal.y) > .002 || Math.abs(gripTo - grip) > .003;
     solve(); arm.rotation.y = yaw; let turnSum = 0;
-    hubs.forEach((o, i) => { const before = o.node.rotation.z; o.node.rotation.z = q[i]; turnSum += q[i]; o.h.userData.cap.rotation.z = -turnSum; if (Math.abs(before - q[i]) > 2e-4) moving = true; o.v += ((o.want - o.push) * .22 - o.v * .32) * dt; o.push += o.v * dt; if (Math.abs(o.v) > 1e-4 || Math.abs(o.want - o.push) > 1e-3) moving = true; o.h.userData.cap.position.z = o.h.userData.z + o.push; });
+    hubs.forEach((o, i) => { const before = o.node.rotation.z; o.node.rotation.z = q[i]; turnSum += q[i]; o.h.userData.cap.rotation.z = -turnSum; if (Math.abs(before - q[i]) > 2e-4) moving = true; o.v += ((o.want - o.push) * .22 - o.v * .32) * dt; o.push += o.v * dt; if (Math.abs(o.v) > 1e-4 || Math.abs(o.want - o.push) > 1e-3) moving = true; o.h.userData.cap.position.z = o.h.userData.z + o.push; const lamp = o.h.userData.cap.userData.lamp.material, lit = o.want ? 1 : 0; lamp.opacity += (lit - lamp.opacity) * k * 1.6; if (Math.abs(lit - lamp.opacity) > .01) moving = true; });
     hand.userData.jaws.forEach((j, i) => { j.position.y = (i ? -1 : 1) * (.3 - grip * .15); });
     scene.updateMatrixWorld(); place(); R.render(scene, cam);
     if (moving && seen) wake();
@@ -180,4 +180,4 @@ function start() {
   }
 }
 
-if (box && links.length === 5) (document.fonts ? document.fonts.load('600 40px Barlow', '0123456789') : Promise.resolve()).catch(() => 0).then(() => { try { start(); } catch (e) { console.warn('3D view unavailable, showing the picture instead.', e); } });
+if (box && links.length === 5) (document.fonts ? document.fonts.load('450 40px Archivo', '0123456789') : Promise.resolve()).catch(() => 0).then(() => { try { start(); } catch (e) { console.warn('3D view unavailable, showing the picture instead.', e); } });
