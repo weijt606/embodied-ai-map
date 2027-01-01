@@ -11,7 +11,7 @@ USE = {"yes": ("可商用", "Yes"), "conditional": ("有条件", "With condition
 SCOPE = {"code": ("代码", "Code"), "weights": ("权重", "Weights"), "data": ("数据", "Data"), "assets": ("资产", "Assets"), "hardware": ("硬件", "Hardware")}
 LEVEL = {"ready": ("🟢 有现成权重", "🟢 Checkpoint available"), "tutorial": ("🔵 要先训练或微调", "🔵 Needs training or fine-tuning"),
          "sim": ("🟣 仿真", "🟣 Simulation"), "third": ("🟡 第三方实现", "🟡 Third-party"), "none": ("⚪ 未找到资料", "⚪ Nothing found")}
-STATUS = {"active": ("活跃", "Active"), "slow": ("更新放缓", "Slow"), "stale": ("超过一年没更新", "No commits for a year"), "discontinued": ("已停止运营", "Discontinued")}
+STATUS = {"active": ("活跃", "Active"), "slow": ("更新放缓", "Slow"), "stale": ("超过一年没更新", "No commits for a year"), "discontinued": ("据报道已停止运营", "Reported closed")}
 LANGS = ["zh", "en"]
 MOVING = re.compile(r"https://((www\.)?github\.com|raw\.githubusercontent\.com|huggingface\.co|hf\.co)/(?!.*/[0-9a-f]{40}([/#?]|$))")  # not pinned to a commit
 

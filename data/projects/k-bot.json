@@ -5,8 +5,8 @@
   "name": "K-Bot",
   "maintainer": "K-Scale Labs",
   "summary": {
-    "zh": "开源人形机器人设计，公司已停止运营。",
-    "en": "Open humanoid robot design; the company has closed."
+    "zh": "开源人形机器人设计；据报道，公司已于 2025 年 11 月停止运营。",
+    "en": "Open humanoid robot design; the company was reported to have shut down in November 2025."
   },
   "licenses": [
     {

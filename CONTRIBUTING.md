@@ -10,6 +10,10 @@ Pages are generated. Edit the files in `data/`, not the Markdown pages.
 2. Run `python3 scripts/build.py`.
 3. Open a pull request with the data and the generated pages.
 
+Your commits will be public, including the email address in them. GitHub can hide it: turn on "Keep my email addresses private" in your email settings and use the noreply address it gives you.
+
+Contributions are accepted under this repository's [MIT licence](LICENSE). Write in your own words; do not paste text from the projects.
+
 English is the default language of this repository. English pages sit at the root and Chinese pages under `zh/`. Issues and pull requests are welcome in either language.
 
 ## Rules

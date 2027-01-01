@@ -25,8 +25,8 @@
       "commercial": "conditional",
       "source": "https://github.com/NVIDIA/Isaac-GR00T/blob/83485ee431d67abd90f3d7032e917df368bef05f/README.md",
       "note": {
-        "zh": "官方说明可商用，但要遵守该许可的条款。",
-        "en": "NVIDIA states commercial use is allowed, under the terms of that licence."
+        "zh": "官方说明可商用，但要遵守该许可的条款。所有权重都要加载 nvidia/Cosmos-Reason2-2B，需先在 Hugging Face 申请访问。",
+        "en": "NVIDIA states commercial use is allowed, under the terms of that licence. Every checkpoint loads nvidia/Cosmos-Reason2-2B, which requires requesting access on Hugging Face."
       }
     }
   ],

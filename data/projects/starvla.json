@@ -18,6 +18,16 @@
         "zh": "",
         "en": ""
       }
+    },
+    {
+      "scope": "weights",
+      "license": "Varies by model",
+      "commercial": "unclear",
+      "source": "https://github.com/starVLA/starVLA/blob/14a6ef9b3042b50285867fab07300a51643b9ece/docs/model_zoo.md",
+      "note": {
+        "zh": "核实当日，StarVLA 在 Hugging Face 公开的 45 个模型中有 26 个没有许可标签。各模型的底座也不同，底座许可可能另有限制，请逐个核对。",
+        "en": "On the day we checked, 26 of the 45 public StarVLA models on Hugging Face had no licence label. Base models differ and may add their own restrictions. Check each one."
+      }
     }
   ],
   "snapshot": {

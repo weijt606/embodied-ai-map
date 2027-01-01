@@ -10,6 +10,10 @@
 2. 运行 `python3 scripts/build.py`。
 3. 把数据和生成的页面一起提交 PR。
 
+提交记录是公开的，其中包括你的邮箱。可以在 GitHub 邮箱设置里打开 “Keep my email addresses private”，并使用它提供的 noreply 地址。
+
+贡献内容按本仓库的 [MIT 许可](../LICENSE)发布。请用自己的话写，不要粘贴项目原文。
+
 本仓库默认语言是英文：英文页面在根目录，中文页面在 `zh/`。issue 和 PR 用中文或英文都可以。
 
 ## 规则

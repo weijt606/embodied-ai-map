@@ -15,8 +15,8 @@
       "commercial": "yes",
       "source": "https://github.com/unitreerobotics/unitree_dex5s_pen_spin/blob/3f11f6ecd60caf33df4acaa15f22f1a0933143ef/LICENSE",
       "note": {
-        "zh": "仅指本项目自己的代码。实机部署要另装 FoundationPose：仓库附带的许可只允许非商用，部署文档却指向 NVIDIA 另一个采用 Apache 2.0 的实现，其权重采用 NVIDIA Open Model License。商用前请逐一核对。",
-        "en": "This covers the project's own code only. On-robot deployment also needs FoundationPose: the licence included here is non-commercial, but the deployment guide points to a separate NVIDIA implementation under Apache 2.0, with weights under the NVIDIA Open Model License. Check each before commercial use."
+        "zh": "仅指本项目自己的代码。实机部署还需要宇树的闭源硬件桥接程序和 FoundationPose。FoundationPose 有两种许可：仓库附带的许可只允许非商用，部署文档却指向 NVIDIA 另一个采用 Apache 2.0 的实现，其权重采用 NVIDIA Open Model License。商用前请逐一核对。",
+        "en": "This covers the project's own code only. On-robot deployment also needs Unitree's closed-source hardware bridge and FoundationPose. For FoundationPose, the licence included here is non-commercial, but the deployment guide points to a separate NVIDIA implementation under Apache 2.0, with weights under the NVIDIA Open Model License. Check each before commercial use."
       }
     },
     {

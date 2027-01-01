@@ -15,8 +15,8 @@
       "commercial": "yes",
       "source": "https://github.com/isaac-sim/IsaacLab/blob/1861999b2eb4625636eb1dc6a79cc680f6683f30/README.md",
       "note": {
-        "zh": "isaaclab_mimic 扩展为 Apache 2.0，但它依赖的 cuRobo 采用 NVIDIA 专有许可，仅限与 Isaac Lab 一起在装有 NVIDIA GPU 的系统上使用。",
-        "en": "The isaaclab_mimic extension is Apache 2.0, but it requires cuRobo, which has a proprietary NVIDIA licence limited to use with Isaac Lab on systems with NVIDIA GPUs."
+        "zh": "isaaclab_mimic 扩展为 Apache 2.0，但它依赖的 cuRobo 采用 NVIDIA 专有许可，仅限与 Isaac Lab 一起在装有 NVIDIA GPU 的系统上使用。随附的 cuRobo 许可文本写明 2026 年 7 月 31 日到期，现行条款请向 NVIDIA 确认。",
+        "en": "The isaaclab_mimic extension is Apache 2.0, but it requires cuRobo, which has a proprietary NVIDIA licence limited to use with Isaac Lab on systems with NVIDIA GPUs. The bundled cuRobo licence text gives an end date of 31 July 2026; check the current terms with NVIDIA."
       }
     },
     {

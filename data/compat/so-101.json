@@ -13,8 +13,8 @@
       "level": "ready",
       "source": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/docs/source/molmoact2.mdx",
       "note": {
-        "zh": "有 SO-100/101 专用权重。MolmoAct2 的 README 说只在 SO-100 上验证过。LeRobot 0.5.0 起关节零位约定不同，要用转换后的权重，否则机械臂可能往错误方向动。",
-        "en": "Has an SO-100/101 checkpoint. The MolmoAct2 README says it was verified only on SO-100. Joint conventions changed in LeRobot 0.5.0, so use the converted checkpoint or the arm may move the wrong way."
+        "zh": "有 SO-100/101 专用权重。MolmoAct2 的 README 说，这两款机械臂中只验证过 SO-100。LeRobot 0.5.0 起关节零位约定不同，要用转换后的权重，否则机械臂可能往错误方向动。",
+        "en": "Has an SO-100/101 checkpoint. Of these two arms, the MolmoAct2 README reports verification only on SO-100. Joint conventions changed in LeRobot 0.5.0, so use the converted checkpoint or the arm may move the wrong way."
       }
     },
     {
